@@ -44,8 +44,8 @@ namespace PhewaValley
         static readonly Color[] Tin = { C(.42f, .1f, .07f), C(.13f, .27f, .2f), C(.15f, .2f, .35f), C(.4f, .4f, .38f) };
         static readonly Color[] Awnings = { C(.6f, .06f, .05f), C(.06f, .22f, .55f), C(.75f, .52f, .05f), C(.08f, .4f, .2f) };
         static Color C(float r, float g, float b) => new Color(r, g, b, 1);
-        // Hand-painted signboards of a 2000s Nepali bazaar.
-        static readonly string[] ShopSigns = { "STD  ISD  FAX", "KIRANA PASAL\nकिराना पसल", "PHOTOCOPY & LAMINATION", "NEW FASHION TAILORS", "MOMO CENTER\nमम सेन्टर", "VCD / DVD / CASSETTE CENTER", "RECHARGE CARD AVAILABLE", "MOBILE REPAIRING CENTER", "HIMALAYAN BOOK DEPOT", "SAJHA KHAJA GHAR\nखाजा घर", "DRY CLEANERS", "SHANTI MEDICAL HALL\nऔषधि पसल", "COLOR LAB  ·  PHOTO STUDIO", "NAULO SWEETS & BAKERY", "COMPUTER INSTITUTE\nBASIC · TYPING · INTERNET" };
+        // Weathered Texas town signboards: roadside BBQ, auto shops, supplies and a county market.
+        static readonly string[] ShopSigns = { "TEXAS BBQ · SMOKED DAILY", "GENERAL STORE", "AUTO REPAIR", "PHOTO & LAMINATION", "BLUEBONNET DINER", "VIDEO · DVD · MUSIC", "PHONE CARDS", "MOBILE PHONE REPAIR", "CANYON COUNTY BOOKS", "RANCH SUPPLY", "DRY CLEANERS", "CEDAR LAKE PHARMACY", "PHOTO LAB", "BAKERY & SWEETS", "COMPUTER REPAIR" };
         static readonly Color[] SignBoards = { C(.85f, .7f, .1f), C(.75f, .1f, .08f), C(.1f, .3f, .65f), C(.12f, .45f, .2f), C(.9f, .88f, .82f) };
 
         readonly WorldData data; readonly HashSet<string> replaced;
@@ -100,12 +100,19 @@ namespace PhewaValley
             var plan = Describe(cx, cz); var g = new MeshBuilder(); var ground = new MeshBuilder(); var result = new ChunkResult { plan = plan };
             var random = new SeededRandom(World.Hash(cx, cz, 771));
             var green = plan.district.id == "rural" ? C(.23f, .29f, .16f) : C(.25f, .29f, .23f);
-            int steps = plan.district.id == "rural" ? 8 : 1;
+            int steps = plan.district.id == "rural" ? 16 : 1;
             for (int zi = 0; zi < steps; zi++) for (int xi = 0; xi < steps; xi++)
             {
                 float a = xi * 80f / steps, b = zi * 80f / steps, c = (xi + 1) * 80f / steps, d = (zi + 1) * 80f / steps;
                 Vector3 P(float px, float pz) => new Vector3(px, World.TerrainHeight(plan.ox + px, plan.oz + pz) - .03f, pz);
-                if (plan.ox + a < World.LakeEdge) ground.Facing(new Vector3((a + c) / 2, -50, (b + d) / 2), P(a, b), P(a, d), P(c, d), P(c, b), green, Surface.Matte);
+                if (plan.ox + a < World.LakeEdge)
+                {
+                    var p00 = P(a, b); var p01 = P(a, d); var p11 = P(c, d); var p10 = P(c, b);
+                    float height = (p00.y + p01.y + p11.y + p10.y) * .25f;
+                    float slope = Mathf.Max(Mathf.Abs(p10.y - p00.y), Mathf.Abs(p01.y - p00.y)) / Mathf.Max(.1f, 80f / steps);
+                    var color = plan.district.id == "rural" ? TerrainGenerator.SurfaceColor(height, slope) : green;
+                    ground.Facing(new Vector3((a + c) / 2, -50, (b + d) / 2), p00, p01, p11, p10, color, Surface.Matte);
+                }
             }
             Roads(g, plan, detailed);
             if (detailed) Poles(g, plan);
@@ -133,7 +140,7 @@ namespace PhewaValley
                     g.Box(60, 1.9f, 60.5f, 2.6f, 1.9f, .1f, C(.8f, .72f, .55f)); g.Box(57.4f, 1.9f, 62, .1f, 1.9f, 1.6f, C(.8f, .72f, .55f)); g.Box(62.6f, 1.9f, 62, .1f, 1.9f, 1.6f, C(.8f, .72f, .55f));
                     for (int i = 0; i < 3; i++) { g.Box(58.5f + i * 1.5f, .8f, 61.2f, .55f, .04f, .4f, C(.6f, .45f, .25f)); g.Box(58.5f + i * 1.5f, 1.1f, 61.1f, .22f, .2f, .2f, C(.85f, .82f, .72f)); }
                     g.Box(60, 4.2f, 63.7f, 2.6f, .45f, .05f, C(.85f, .7f, .1f));
-                    result.signs.Add(new SignInfo { position = new Vector3(60, 4.2f, 63.76f), yaw = 0, text = "PHEWA CYBER  ·  INTERNET Rs 20", ink = C(.6f, .05f, .05f), size = .6f });
+                    result.signs.Add(new SignInfo { position = new Vector3(60, 4.2f, 63.76f), yaw = 0, text = "CEDAR COUNTY INTERNET  ·  $5 / HOUR", ink = C(.6f, .05f, .05f), size = .6f });
                 }
             }
             pendingSigns = result.signs;
@@ -161,11 +168,22 @@ namespace PhewaValley
                     g.Box(x, y + .5f, z, 1.8f, .12f, .48f, C(.25f, .16f, .09f)); g.Box(x, y + .95f, z + .43f, 1.8f, .45f, .08f, C(.25f, .16f, .09f));
                 }
             }
-            int count = plan.publicSpace ? 8 : plan.district.id == "rural" ? 7 : 3;
+            int count = plan.publicSpace ? 8 : plan.district.id == "rural" ? 18 : 3;
             for (int i = 0; i < count; i++)
             {
-                float x = plan.publicSpace ? (i % 2 == 1 ? 62 : 18) : random.Pick(new[] { 12.5f, 67.5f }), z = 15 + (i * 13 % 52);
-                if (plan.ox + x < 430) Tree(g, x, z, World.Hash(cx, cz, i + 5), World.TerrainHeight(plan.ox + x, plan.oz + z), detailed);
+                float x = plan.publicSpace ? (i % 2 == 1 ? 62 : 18) : plan.district.id == "rural" ? random.Range(14, 66) : random.Pick(new[] { 12.5f, 67.5f });
+                float z = plan.district.id == "rural" ? random.Range(14, 66) : 15 + (i * 13 % 52);
+                float worldX = plan.ox + x, worldZ = plan.oz + z;
+                if (worldX >= 430) continue;
+                float y = World.TerrainHeight(worldX, worldZ);
+                if (plan.district.id != "rural") { Tree(g, x, z, World.Hash(cx, cz, i + 5), y, detailed); continue; }
+                if (WaterSystem.TrySample(new Vector3(worldX, y, worldZ), out var water) && y < water.surface) continue;
+                float roadX = Mathf.Min(Mathf.Abs((worldX % 80 + 80) % 80), 80 - (worldX % 80 + 80) % 80);
+                float roadZ = Mathf.Min(Mathf.Abs((worldZ % 80 + 80) % 80), 80 - (worldZ % 80 + 80) % 80);
+                if (Mathf.Min(roadX, roadZ) < 11) continue;
+                uint seed = World.Hash(cx, cz, i + 5);
+                if (y < TerrainGenerator.TreeLine) PineTree(g, x, y, z, seed, detailed);
+                else if (seed % 3 == 0) Boulder(g, x, y, z, seed);
             }
             if (plan.ox >= 400 && plan.ox < 440)
             {
@@ -191,6 +209,30 @@ namespace PhewaValley
             var r = new SeededRandom(seed); float h = r.Range(2.8f, 4.4f);
             g.Box(x, y + h * .5f, z, .16f, h * .5f, .16f, C(.18f, .12f, .075f));
             g.Sphere(x, y + h + .5f, z, 1.55f, 2f, 1.5f, r.Pick(new[] { C(.12f, .24f, .13f), C(.2f, .3f, .13f), C(.14f, .26f, .1f), C(.55f, .1f, .12f) }), new Surface(.95f), detailed ? 8 : 6);
+        }
+
+        static void PineTree(MeshBuilder g, float x, float y, float z, uint seed, bool detailed)
+        {
+            var random = new SeededRandom(seed);
+            float height = random.Range(10f, 22f);
+            float radius = random.Range(2.2f, 4f);
+            var trunk = C(.22f, .15f, .09f);
+            var needles = random.Pick(new[] { C(.08f, .2f, .15f), C(.12f, .27f, .19f), C(.18f, .3f, .2f) });
+            g.Cylinder(x, y + height * .32f, z, .24f, height * .32f, trunk, Surface.Matte, 7);
+            int tiers = detailed ? 5 : 3;
+            for (int i = 0; i < tiers; i++)
+            {
+                float t = (float)i / tiers;
+                g.Pyramid(x, y + height * (.18f + t * .58f), z, radius * (1f - t * .72f), height * .38f, radius * (1f - t * .72f), needles, new Surface(.95f));
+            }
+        }
+
+        static void Boulder(MeshBuilder g, float x, float y, float z, uint seed)
+        {
+            var random = new SeededRandom(seed);
+            float size = random.Range(1.2f, 3.2f);
+            var rock = random.Pick(new[] { C(.38f, .37f, .33f), C(.48f, .45f, .4f), C(.34f, .35f, .33f) });
+            g.Sphere(x, y + size * .42f, z, size, size * .7f, size * .8f, rock, new Surface(.95f), 8);
         }
 
         /// <summary>Fishbone TV antennas, DTH dishes, unfinished floors with rebar and laundry lines.</summary>

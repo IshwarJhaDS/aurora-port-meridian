@@ -40,7 +40,7 @@ namespace PhewaValley
             FirstStep.Move => "Get your bearings",
             FirstStep.MeetMaya => "A friendly face",
             FirstStep.FindTeaShop => "Follow the tea-shop route",
-            FirstStep.MeetLaxman => "Namaste, Laxman dai",
+            FirstStep.MeetLaxman => "Meet Buck at the diner",
             FirstStep.ReturnToMaya => "Bring the news home",
             FirstStep.FindCar => "Take your first drive",
             FirstStep.Drive => "A gentle lap of the tole",

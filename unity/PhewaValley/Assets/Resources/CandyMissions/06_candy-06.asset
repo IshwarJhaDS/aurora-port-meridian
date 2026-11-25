@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1047e00803f764b62a157c997655b19d, type: 3}
+  m_Name: 06_candy-06
+  m_EditorClassIdentifier: Assembly-CSharp::PhewaValley.DeliveryJob
+  sequence: 6
+  id: candy-06
+  customer: Benji Walker
+  location: Shoreline Cabin
+  story: Benji's family is celebrating their first summer at Cedar Lake. A box of fruit drops is the surprise dessert.
+  greeting: We can see the lake from the porch. What a day for a delivery.
+  thanks: The kids are already choosing their favorite colors. Much appreciated!
+  destinationX: 410
+  destinationZ: 190
+  reward: 175
+  reputation: 4
+  timeLimitSeconds: 210

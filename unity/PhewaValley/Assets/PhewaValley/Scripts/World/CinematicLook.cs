@@ -15,14 +15,14 @@ namespace PhewaValley
     {
         PostProcessVolume volume; ColorGrading grading; Bloom bloom; Vignette vignette; AmbientOcclusion ao; Grain grain; ChromaticAberration fringe;
         PostProcessLayer layer; Camera cam; ReflectionProbe probe; float probeTimer, probeEvery = 6; int quality = 1;
-        public static readonly string[] QualityNames = { "Performance", "Balanced", "Cinematic" };
+        public static readonly string[] QualityNames = { "Low", "Medium", "High", "Ultra" };
         public static readonly string[] FilmNames = { "2000s Kodak", "Natural", "Kurosawa B&W" };
         /// <summary>0 = 2000s Kodak (warm film, faded blacks) Â· 1 = Natural Â· 2 = Kurosawa black and white.</summary>
         public int film;
 
         public void Init(Camera cam, int quality = 1)
         {
-            this.cam = cam; QualitySettings.shadowProjection = ShadowProjection.StableFit; QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable; QualitySettings.lodBias = 2; cam.allowHDR = true;
+            this.cam = cam; QualitySettings.shadowProjection = ShadowProjection.StableFit; QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable; cam.allowHDR = true;
 
             // Reflections of the current sky for metal, glass and wet roads.
             probe = new GameObject("Sky Reflections").AddComponent<ReflectionProbe>(); probe.transform.SetParent(transform, false);
@@ -50,14 +50,16 @@ namespace PhewaValley
         /// <summary>0 Performance Â· 1 Balanced (default) Â· 2 Cinematic.</summary>
         public void Apply(int q)
         {
-            quality = Mathf.Clamp(q, 0, 2);
-            QualitySettings.shadowCascades = quality == 2 ? 4 : 2; QualitySettings.shadowDistance = new[] { 70f, 110f, 170f }[quality];
-            QualitySettings.shadowResolution = quality == 2 ? ShadowResolution.VeryHigh : ShadowResolution.High;
-            QualitySettings.antiAliasing = quality == 2 ? 4 : 0; if (cam) cam.allowMSAA = quality == 2; probeEvery = quality == 2 ? 3 : 8;
+            quality = Mathf.Clamp(q, 0, 3);
+            QualitySettings.lodBias = new[] { .7f, 1f, 1.5f, 2f }[quality];
+            QualitySettings.shadowCascades = quality == 3 ? 4 : quality >= 2 ? 2 : 0;
+            QualitySettings.shadowDistance = new[] { 50f, 85f, 125f, 180f }[quality];
+            QualitySettings.shadowResolution = quality == 3 ? ShadowResolution.VeryHigh : quality >= 2 ? ShadowResolution.High : ShadowResolution.Medium;
+            QualitySettings.antiAliasing = quality == 3 ? 4 : 0; if (cam) cam.allowMSAA = quality == 3; probeEvery = quality == 3 ? 3 : quality == 2 ? 5 : 8;
             if (layer) layer.antialiasingMode = quality == 0 ? PostProcessLayer.Antialiasing.FastApproximateAntialiasing : PostProcessLayer.Antialiasing.SubpixelMorphologicalAntialiasing;
-            if (ao != null) { ao.enabled.Override(quality == 2); ao.mode.Override(quality == 2 ? AmbientOcclusionMode.MultiScaleVolumetricObscurance : AmbientOcclusionMode.ScalableAmbientObscurance); ao.intensity.Override(quality == 2 ? .75f : .55f); ao.quality.Override(AmbientOcclusionQuality.Low); }
+            if (ao != null) { ao.enabled.Override(quality >= 2); ao.mode.Override(quality == 3 ? AmbientOcclusionMode.MultiScaleVolumetricObscurance : AmbientOcclusionMode.ScalableAmbientObscurance); ao.intensity.Override(quality == 3 ? .75f : .55f); ao.quality.Override(quality == 3 ? AmbientOcclusionQuality.Medium : AmbientOcclusionQuality.Low); }
             if (grain != null) grain.enabled.Override(quality > 0 || film == 2);
-            if (fringe != null) fringe.enabled.Override(quality > 0);
+            if (fringe != null) fringe.enabled.Override(quality >= 2);
         }
 
         // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ Time-of-day grade â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€

@@ -23,9 +23,9 @@ This pass focuses on the Unity Phewa Valley game, where Kiran and his animated c
 
 Current validation: **93 Unity checks and 77 web tests pass**. New checks cover jump consistency, the opening-to-parking sequence, tutorial reloads and veteran saves, footstep signal limits/surface selection, and backdrop bounds/seams. [Updated scene](verification/polish-day.png), [opening HUD](verification/intro-ui.png), and [Kiran jumping against the new ridges](verification/polish-jump.png) were rendered and visually inspected. The Windows UI helper reported `foreground window did not report a process id` while activating the review window; the game's own normal-window screenshot provided the HUD check. Keyboard toggles were not independently exercised through that helper.
 
-## Follow-up: rain removed
+## Current update: dynamic weather restored
 
-Rain particles, storm transitions, wet-road effects and rain-driven audio/colour grading are disabled in the Unity game at the user's request. Old saved rainfall and wetness no longer reactivate them. Day/night lighting and normal atmospheric haze remain. The playable preview has been updated.
+The later open-world feature request supersedes the earlier rain-disabled setting. The current source adds clear, cloudy, rain and fog transitions, local rain particles, wetness-driven road response, and weather-driven audio/colour grading. The initial state remains clear; weather changes over time.
 
 ## Original repair changes
 
@@ -43,7 +43,7 @@ Rain particles, storm transitions, wet-road effects and rain-driven audio/colour
 - **51 JavaScript modules passed syntax checks.** Runtime C# and editor helper C# compile successfully against the local Unity assemblies. Existing warnings concern unused fields and JSON-populated fields.
 - Day and night scenes rendered through Direct3D 11 with all **21 installed models loaded**. Screenshots: [day](verification/valley-day.png), [night](verification/valley-night.png). These captures render the game camera without the HUD.
 
-The full editor asset build is blocked by **“No valid Unity Editor license found.”** Therefore the new Lake shader has **not** been imported or visually verified. The isolated preview uses the existing shipped asset bundle and Standard water fallback. Shader verification is explicitly skipped during existing-player checks; a normal fresh-build verification requires it. This is a focused repair pass, not a claim that every possible game state has been exhaustively tested.
+The Unity 6000.6.6f1 batch import and C# compilation completed successfully, and the rebuilt Mac development player passed all 102 automated runtime checks with 0 failures. The new gameplay has not yet been visually verified in a playable Editor session.
 
 ## Run
 

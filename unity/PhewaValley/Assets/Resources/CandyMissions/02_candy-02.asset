@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1047e00803f764b62a157c997655b19d, type: 3}
+  m_Name: 02_candy-02
+  m_EditorClassIdentifier: Assembly-CSharp::PhewaValley.DeliveryJob
+  sequence: 2
+  id: candy-02
+  customer: Mateo Ruiz
+  location: Cedar Lake Cabin
+  story: Mateo is repairing his fishing boat and asked for a box of caramel chews to keep the crew cheerful.
+  greeting: You made it across town before the afternoon breeze.
+  thanks: These will be perfect for the boat crew. Thanks, courier!
+  destinationX: 410
+  destinationZ: 40
+  reward: 105
+  reputation: 2
+  timeLimitSeconds: 150

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1047e00803f764b62a157c997655b19d, type: 3}
+  m_Name: 05_candy-05
+  m_EditorClassIdentifier: Assembly-CSharp::PhewaValley.DeliveryJob
+  sequence: 5
+  id: candy-05
+  customer: Elena Torres
+  location: Red Mesa Lodge
+  story: Elena manages a mountain lodge and wants a welcome basket for hikers reaching the ridge.
+  greeting: The lodge guests have been asking about the local candy.
+  thanks: The hikers found the basket right as the sun came out.
+  destinationX: 120
+  destinationZ: 430
+  reward: 165
+  reputation: 3
+  timeLimitSeconds: 0

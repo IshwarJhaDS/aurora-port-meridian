@@ -1,6 +1,7 @@
 // Run a development player with -phewa-verify. Isolated scene; never reads or writes a visit save.
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace PhewaValley
@@ -107,8 +108,11 @@ namespace PhewaValley
             car.Launch(20); car.Recover(new Vector3(-1000, 0, 0));
             Check(Mathf.Abs(car.speed) < .01f && car.transform.position.x >= -476, "recovery clears velocity inside valley boundaries");
             var weather = new GameObject("Check weather").AddComponent<DayNight>(); weather.Init();
-            Check(weather.GetComponentInChildren<ParticleSystem>() == null, "rain particle effects are removed");
-            Check(weather.Rain == 0 && weather.Wetness == 0 && Shader.GetGlobalFloat("_PhewaWet") == 0, "rain and wet-road effects stay disabled");
+            Check(weather.RainParticles && weather.RainParticles.emission.rateOverTime.constant == 0 && weather.Rain == 0, "rain emitter starts idle in clear weather");
+            var forecast = new WeatherSystem(new Progress()); forecast.SetWeather(ValleyWeather.Rain, 2); forecast.Tick(2, 1, 600);
+            Check(forecast.Rain > .5f && forecast.Wetness > 0 && forecast.Cloudiness > .5f, "rain transitions in with clouds and wet surfaces");
+            forecast.SetWeather(ValleyWeather.Fog, 2); forecast.Tick(2, 1, 602);
+            Check(forecast.Fog > .5f && forecast.Name == "Mountain fog", "fog weather transitions and reports its state");
             if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-phewa-skip-shader-check") >= 0)
             { results.Add("[verify] SKIP lake shader: existing-player validation cannot import new shaders"); Debug.Log(results[results.Count - 1]); }
             else Check(Shader.Find("PhewaValley/Lake") && Shader.Find("PhewaValley/Lake").isSupported, "lake shader included and supported");
@@ -116,8 +120,29 @@ namespace PhewaValley
             Check(schedule.on && schedule.until == "20:00" && !DayNight.Schedule(2, 20 * 60).on, "load shedding interval boundaries");
             var progress = JsonUtility.FromJson<Progress>("{\"version\":1,\"hero\":999,\"missions\":null,\"heroPositions\":null,\"graphics\":-10}");
             typeof(Progress).GetMethod("Sanitized", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(progress, null);
-            Check(progress.hero == 2 && progress.graphics == 0 && progress.missions != null && progress.heroPositions != null, "partial saves sanitize indices and missing lists");
+            Check(progress.hero == Protagonists.Roster.Count - 1 && progress.graphics == 0 && progress.missions != null
+                && progress.candyJobs != null && progress.heroPositions != null, "partial saves sanitize indices and missing lists");
             var data = WorldData.Load();
+            Check(WaterSystem.TrySample(new Vector3(700, -1, 0), out var lake) && lake.name == "Cedar Lake", "lake water-height query covers the lake");
+            Check(WaterSystem.TrySample(new Vector3(300, 7, 250), out var river) && river.current.sqrMagnitude > 0, "river query reports a downstream current");
+            Check(!WaterSystem.TrySample(Vector3.zero, out _), "dry valley ground is not water");
+            Check(World.TerrainHeight(35, 355) > 0, "seeded mountain terrain raises the north valley beyond flat ground");
+            var starterJobs = MissionManager.CreateStarterJobs();
+            Check(starterJobs.Length == 8 && starterJobs.All(job => !string.IsNullOrEmpty(job.customer) && !string.IsNullOrEmpty(job.story)), "eight authored candy delivery jobs contain story and customer data");
+            foreach (var job in starterJobs) Destroy(job);
+            var candyRoot = new GameObject("Candy delivery isolated test"); candyRoot.SetActive(false);
+            var candyGame = candyRoot.AddComponent<Game>(); candyGame.data = data; candyGame.progress = new Progress { sessionOnly = true };
+            candyGame.ui = candyRoot.AddComponent<GameUI>(); candyGame.economy = new EconomyManager(candyGame);
+            candyGame.candyMissions = new MissionManager(candyGame); candyGame.candyMissions.Init();
+            var depot = data.PoiPosition("depot");
+            bool offered = candyGame.candyMissions.PromptAt(depot) != null && candyGame.candyMissions.Interact(depot);
+            var firstCandyJob = candyGame.candyMissions.ActiveJob;
+            bool delivered = firstCandyJob && candyGame.candyMissions.Interact(firstCandyJob.Position);
+            Check(offered && delivered && candyGame.progress.candyJobs[0].status == "completed" && candyGame.progress.cash > 250, "first candy pickup completes and pays once");
+            foreach (var state in candyGame.progress.candyJobs) state.status = "completed";
+            bool randomStarted = candyGame.candyMissions.Interact(depot) && candyGame.candyMissions.ActiveJob.id.StartsWith("random-");
+            Check(randomStarted, "completed route generates a reproducible random delivery");
+            Destroy(candyRoot);
             var introVisit = new Progress { sessionOnly = true };
             var opening = new Missions(data, introVisit, (text, success) => { });
             var guide = new FirstVisitGuide(introVisit);

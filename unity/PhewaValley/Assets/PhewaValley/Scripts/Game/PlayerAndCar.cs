@@ -15,7 +15,7 @@ namespace PhewaValley
     public class PlayerController : MonoBehaviour
     {
         public CharacterController body; public Figure figure; public bool inputEnabled = true; public CarController car;
-        FootstepAudio footsteps; float gravityDelta;
+        FootstepAudio footsteps; SwimController swimming; float gravityDelta;
         float vertical; public float Speed { get; private set; }
         /// <summary>Smoke tests: walk straight ahead at this speed without input.</summary>
         public float autoMove;
@@ -30,6 +30,8 @@ namespace PhewaValley
         readonly RaycastHit[] groundHits = new RaycastHit[24];
         const float Gravity = 15, JumpSpeed = 5.2f;
         public bool Busy => state != State.Normal;
+        public bool IsSwimming => swimming && swimming.IsSwimming;
+        public SwimController Swim => swimming;
 
         // All relocation paths must discard momentum and action state, including disabled climb capsules.
         public void Teleport(Vector3 position)
@@ -40,6 +42,7 @@ namespace PhewaValley
             knockImmunity = .6f;
             jumpNow = diveNow = false; lastFlags = CollisionFlags.None; lastY = position.y;
             figure.ResetPose(); footsteps?.ResetStride();
+            swimming?.Reset();
         }
 
         public bool CanStand(Vector3 feet)
@@ -59,6 +62,8 @@ namespace PhewaValley
             SetFigure(model, outfit ?? new Color(.17f, .23f, .26f), height);
             lastY = transform.position.y;
             footsteps = gameObject.AddComponent<FootstepAudio>();
+            swimming = gameObject.AddComponent<SwimController>();
+            swimming.Init(this);
         }
         /// <summary>Swaps the visible body (used when switching protagonists).</summary>
         public void SetFigure(string model, Color outfit, float height)
@@ -77,6 +82,7 @@ namespace PhewaValley
             float dt = Time.deltaTime; if (dt <= 0 || !body.enabled && state != State.Climb) return;
             var G = Game.Instance; var cam = Camera.main ? Camera.main.transform : transform;
             if (G && (!G.Ready || G.Paused || G.heroes != null && G.heroes.Switching)) return;
+            if (state == State.Normal && swimming && swimming.Tick(dt, cam, ref vertical, ref planar)) return;
             groundedBeforeMove = body.enabled && body.isGrounded && vertical <= 0;
             coyote = groundedBeforeMove ? .1f : Mathf.Max(0, coyote - dt);
             gravityDelta = 0;
@@ -121,6 +127,16 @@ namespace PhewaValley
         }
 
         CollisionFlags lastFlags;
+        internal void MoveSwimming(Vector3 velocity, float dt)
+        {
+            var before = transform.position;
+            body.Move(velocity * dt);
+            var actual = Vector3.ProjectOnPlane(transform.position - before, Vector3.up) / dt;
+            Speed = actual.magnitude;
+            figure.Speed = Mathf.MoveTowards(figure.Speed, Speed, 8f * dt);
+            footsteps?.ResetStride();
+        }
+
         void Move(float dt)
         {
             var before = transform.position;
@@ -151,6 +167,7 @@ namespace PhewaValley
             // Walk by default, Shift to run, C to stroll. Speeds sit inside the walk/run clips' natural
             // range (Tripo walk ~1.2 m/s, run ~4.2 m/s) so the feet match the ground.
             float speed = (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)) ? 5.8f : Input.GetKey(KeyCode.C) ? 1.2f : 1.8f;
+            if (Game.Instance && Game.Instance.economy != null && Game.Instance.economy.Has("scooter")) speed *= 1.2f;
             if (autoMove > 0) { move = transform.forward; speed = autoMove; } // smoke tests only
             if (figure.Busy && !figure.Airborne) move *= .3f; // staggering or flinching: you cannot just walk on
             // Momentum: a body takes time to get going and to stop; running turns are wider.
