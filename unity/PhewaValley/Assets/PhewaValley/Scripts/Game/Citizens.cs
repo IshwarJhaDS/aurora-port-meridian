@@ -10,31 +10,55 @@ namespace PhewaValley
     public class Figure : MonoBehaviour
     {
         Transform armL, armR, legL, legR, body; ClipAnimator clips; ProceduralAnimator anim;
+        // Humanoid motion capture (Kevin Iglesias packs) through Mecanim, when the model has an avatar.
+        Animator humanoid; HumanoidLook look; string queuedTrigger; float queuedAt;
+        /// <summary>True when this character plays Humanoid motion capture.</summary>
+        public bool IsHumanoid => humanoid != null;
+        /// <summary>Fighting stance (guards in a brawl).</summary>
+        public bool Combat;
+
+        /// <summary>Which Humanoid trigger stands in for a clip the game asks for (null if none fits).</summary>
+        static string TriggerFor(string clip) => clip switch
+        {
+            "box_01" or "box_02" or "box_03" or "front_kick_01" or "front_kick_02" or "chop" or "attack_light" => "Attack",
+            "attack_heavy" => "Heavy",
+            "hit_to_side" or "hit_to_body_02" or "hit_light" or "guard_impact" or "land_heavy" => "Hit",
+            "guard_hold" => "Block",
+            "fall" or "knockdown_back" => "Die",
+            "dive" or "get_up_back" => "GetUp",
+            "jump" => "Jump",
+            "bow_release" => "Bow",
+            "look_around" => "Fidget",
+            _ => null
+        };
+        bool Fire(string clip) { var t = TriggerFor(clip); if (humanoid == null || t == null) return false; humanoid.SetTrigger(t); return true; }
         /// <summary>Set while in conversation: drives gestures. LookAt turns the head toward a point.</summary>
         public bool Talking; public Vector3? LookAt; float phase;
         /// <summary>True when the model brought its own animation clips (emotes are available).</summary>
         public IReadOnlyList<string> ClipNames => clips?.ClipNames;
-        public bool HasClip(string name) => clips != null && clips.Find(name) != null;
+        public bool HasClip(string name) => clips != null ? clips.Find(name) != null : humanoid != null && TriggerFor(name) != null;
         public float ClipDuration(string name) => clips?.Duration(name) ?? 0;
-        public bool PlayClip(string name, Act flags, float speed = 1) => clips != null && clips.PlayClip(name, flags, speed);
-        public bool QueueClip(string name, Act flags, float speed = 1) => clips != null && clips.QueueClip(name, flags, speed);
+        public bool PlayClip(string name, Act flags, float speed = 1) => clips != null ? clips.PlayClip(name, flags, speed) : Fire(name);
+        public bool QueueClip(string name, Act flags, float speed = 1) => clips != null ? clips.QueueClip(name, flags, speed) : Queue(name);
         public bool Crouching;
         public bool HasClips => clips != null;
         /// <summary>Plays a one-off clip such as "Nepali namaste"; false if this model cannot.</summary>
-        public bool Emote(string clip) => clips != null && clips.Emote(clip);
+        public bool Emote(string clip) => clips != null ? clips.Emote(clip) : Fire(clip);
         /// <summary>Off the ground (jumping or falling); set by the player controller.</summary>
         public bool Airborne;
         /// <summary>Take-off: plays a hop timed to the expected time in the air.</summary>
-        public void Jump(float airTime) => clips?.Jump(airTime);
+        public void Jump(float airTime) { if (clips != null) clips.Jump(airTime); else Fire("jump"); }
         /// <summary>Plays part of a clip as an action (dive, climb, knock-down...). False if this model has no such clip.</summary>
-        public bool Action(string clip, float from, float to, float speed, Act flags) => clips != null && clips.Action(clip, from, to, speed, flags);
+        public bool Action(string clip, float from, float to, float speed, Act flags) => clips != null ? clips.Action(clip, from, to, speed, flags) : Fire(clip);
         /// <summary>Queues a clip after the current action.</summary>
-        public bool Then(string clip, float from, float to, float speed, Act flags) => clips != null && clips.Then(clip, from, to, speed, flags);
+        public bool Then(string clip, float from, float to, float speed, Act flags) => clips != null ? clips.Then(clip, from, to, speed, flags) : Queue(clip);
+        // Humanoid: a follow-up (e.g. getting up after a fall) fires once the current action has had time to play.
+        bool Queue(string clip) { if (humanoid == null || TriggerFor(clip) == null) return false; queuedTrigger = TriggerFor(clip); queuedAt = Time.time + 1.8f; return true; }
         /// <summary>Going up steps or a steep slope (switches to the stair run).</summary>
         public bool Climbing;
         public bool Busy => clips != null && clips.Busy;
         public bool Emoting => clips != null && clips.Emoting;
-        public void ResetPose() { clips?.ResetPose(); Speed = 0; Airborne = Climbing = Crouching = false; }
+        public void ResetPose() { clips?.ResetPose(); if (humanoid) { humanoid.Rebind(); humanoid.Update(0); } queuedTrigger = null; Speed = 0; Airborne = Climbing = Crouching = Combat = false; }
         public float Speed { get; set; }
         /// <summary>Degrees the arms lift from the sides (used for waving, kite flying, playing).</summary>
         public float ArmOut { get; set; }
@@ -43,7 +67,7 @@ namespace PhewaValley
         {
             var go = new GameObject("Figure"); go.transform.SetParent(parent, false); var f = go.AddComponent<Figure>();
             var model = models?.InstantiateCharacter(modelId, go.transform, height);
-            if (model != null) { var a = model.GetComponentInChildren<Animation>(); if (a != null && a.GetClipCount() > 0) f.clips = new ClipAnimator(model.transform, a); var rig = model.GetComponent<RigBones>(); if (rig) f.anim = new ProceduralAnimator(rig); f.body = model.transform; return f; }
+            if (model != null) { var a = model.GetComponentInChildren<Animation>(); if (a != null && a.GetClipCount() > 0) f.clips = new ClipAnimator(model.transform, a); var rig = model.GetComponent<RigBones>(); if (rig) f.anim = new ProceduralAnimator(rig); var h = model.GetComponent<Animator>(); if (h && h.avatar && h.runtimeAnimatorController) { f.humanoid = h; f.look = model.GetComponent<HumanoidLook>(); } f.body = model.transform; return f; }
             var mat = Materials.VertexLit; var pants = new Color(.07f, .09f, .105f);
             Transform Part(string name, Vector3 pivot, System.Action<MeshBuilder> draw)
             {
@@ -67,6 +91,13 @@ namespace PhewaValley
 
         void Update()
         {
+            if (humanoid != null)
+            {
+                humanoid.SetFloat("Speed", Speed, .12f, Time.deltaTime); humanoid.SetBool("Talking", Talking); humanoid.SetBool("Combat", Combat);
+                if (look) look.Target = LookAt;
+                if (queuedTrigger != null && Time.time >= queuedAt) { humanoid.SetTrigger(queuedTrigger); queuedTrigger = null; }
+                return;
+            }
             if (clips != null) { clips.Crouching = Crouching; clips.LookAt = LookAt; clips.Airborne = Airborne; clips.Climbing = Climbing; clips.Tick(Time.deltaTime, Speed, Talking); return; }
             phase += Time.deltaTime * (2 + Speed * 2.4f);
             float swing = Mathf.Sin(phase) * Mathf.Clamp01(Speed / 3) * 40;

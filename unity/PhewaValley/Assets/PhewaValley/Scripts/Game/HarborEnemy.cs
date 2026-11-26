@@ -31,7 +31,7 @@ namespace PhewaValley
             if (!Alive) return;
             Health = Mathf.Max(0, Health - amount); Aware = true; windUp = 0; flinch = .35f; cooldown = Mathf.Max(cooldown, .5f);
             if (Health > 0) { figure.Action("hit_to_side", 0, 1.25f, 1.6f, Act.WhileMoving); return; }
-            figure.Speed = 0; deadTime = 0;
+            figure.Speed = 0; figure.Combat = false; deadTime = 0;
             figure.Action("fall", .3f, 2.9f, 1.2f, Act.PinXZ | Act.NoPlant);
         }
 
@@ -50,6 +50,7 @@ namespace PhewaValley
                             HarborCombat.ClearPath(transform.position + Vector3.up * 1.6f, player + Vector3.up * 1.4f, transform, G.player.transform);
                 if (seen || delay <= 0) Aware = true; else { figure.Speed = 0; return; }
             }
+            figure.Combat = true; // guard up once the fight is on
 
             if (distance > .1f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), dt * 6);
             flinch -= dt; cooldown -= dt;

@@ -87,7 +87,9 @@ namespace PhewaValley
             }
             else if (character)
             {
-                if (holder.GetComponentInChildren<SkinnedMeshRenderer>(true) != null)
+                if (holder.GetComponentInChildren<SkinnedMeshRenderer>(true) != null && HumanoidAvatar.TryAttach(root.transform, id))
+                    Debug.Log($"[models] {id}: humanoid avatar playing Kevin Iglesias motion capture");
+                else if (holder.GetComponentInChildren<SkinnedMeshRenderer>(true) != null)
                 { if (RigRetarget.Apply(root.transform) == null) Debug.Log($"[models] {id}: rig bones not recognised, shown in its rest pose"); else Debug.Log($"[models] {id}: Tripo rig driven by the procedural animator"); }
                 else if (AutoRig.Apply(root.transform) == null) Debug.Log($"[models] {id}: not a T-pose, shown without a rig");
             }

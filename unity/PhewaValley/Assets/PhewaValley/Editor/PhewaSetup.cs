@@ -45,6 +45,7 @@ namespace PhewaValley.EditorTools
                 }
             }
             PlayerSettings.productName = "Phewa Valley"; PlayerSettings.companyName = "Aurora"; PlayerSettings.runInBackground = true;
+            KevinAnimations.Ensure(); // humanoid motion-capture controllers, when the Kevin Iglesias packs are installed
         }
 
         static void IncludeShaders()

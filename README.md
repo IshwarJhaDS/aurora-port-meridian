@@ -102,6 +102,10 @@ A native Unity 6 build lives in `unity/PhewaValley` (built-in render pipeline, g
 **Characters:**
 - Rigged Tripo exports work with either Mixamo or Unreal-mannequin bone names. Their bones are driven by the procedural walk, run, idle and talk animator.
 - Unrigged T-pose models are given a 13-bone skeleton automatically.
+- **Kevin Iglesias motion capture (optional, local only).** The free Human Basic Motions, Melee and Archer packs from the Unity Asset Store can be installed in `Assets/PhewaValley/ThirdParty/KevinIglesias/`:
+  - **Import:** the files import as Humanoid clips, and the editor builds `Resources/KevinHumanoid_M` and `KevinHumanoid_F`. To rebuild them, use **Phewa Valley ▸ Rebuild Kevin Iglesias animators**.
+  - **Who uses them:** rigged Tripo townspeople get a Humanoid avatar at load time (Mixamo or Unreal bone names) and play the motion capture: idle, walk, run, sprint, talk, combat stance, attacks, block, hits, death, jump, bow, and head look-at.
+  - **Licence:** the packs are Asset Store content, so they are git-ignored and must not be pushed to the public repository. Without them, characters fall back to the procedural animator.
 - Models that include their own animation clips play those clips instead. Kiran (`player.glb`) is a Tripo Animation export with 26 clips:
   - Walk and run blend by speed, with their root motion cancelled. The run's loop seam (a 19.5° arm pop) is smoothed.
   - Idle uses `standing_relax`, with an occasional `look_around`.

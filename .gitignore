@@ -6,3 +6,9 @@
 assets/generated/**/*.tmp
 node_modules/
 /docs/verification/*.log
+
+# Kevin Iglesias animation packs (Unity Asset Store): licensed for use in the game, not for
+# redistribution in this public repository. Keep them local; the game falls back without them.
+/unity/PhewaValley/Assets/PhewaValley/ThirdParty/
+/unity/PhewaValley/Assets/PhewaValley/ThirdParty.meta
+/unity/PhewaValley/Assets/PhewaValley/Resources/KevinHumanoid_*
