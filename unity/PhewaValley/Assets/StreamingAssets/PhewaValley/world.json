@@ -3,37 +3,37 @@
   "pois": [
     {
       "id": "plaza",
-      "name": "Durbar Square",
+      "name": "Courthouse Square",
       "kind": "community",
       "x": 40,
       "z": 40,
-      "description": "The old palace square, its pagoda, and the heart of the tole.",
+      "description": "The old limestone courthouse, its clock tower, and the heart of Aurora.",
       "openFrom": 0,
       "openTo": 24
     },
     {
       "id": "cafe",
-      "name": "Himalayan Chiya Pasal",
+      "name": "Bluebonnet Diner",
       "kind": "work",
       "x": 104,
       "z": 40,
-      "description": "A busy tea shop. Brew milk chiya, pack momos and chat with Laxman dai.",
+      "description": "Neon sign, bottomless coffee and pecan pie. Earl always needs a hand at the counter.",
       "openFrom": 7,
       "openTo": 22
     },
     {
       "id": "clinic",
-      "name": "Valley Health Post",
+      "name": "Prairie Rose Clinic",
       "kind": "clinic",
       "x": -56,
       "z": 106,
-      "description": "Dr. Anjali is waiting for essential medicine deliveries.",
+      "description": "Dr. Annie Shaw is waiting on an essential medicine delivery.",
       "openFrom": 6,
       "openTo": 23
     },
     {
       "id": "depot",
-      "name": "Sajha Courier",
+      "name": "Lone Star Courier",
       "kind": "work",
       "x": 184,
       "z": 106,
@@ -43,17 +43,17 @@
     },
     {
       "id": "harbor",
-      "name": "Ghat Workshop",
+      "name": "Lakeside Boat Works",
       "kind": "work",
       "x": 344,
       "z": 106,
-      "description": "Sanjay dai fixes boats, wiring and anything else by the ghats.",
+      "description": "Sam Rourke fixes outboards, wiring and anything else on the water.",
       "openFrom": 6,
       "openTo": 22
     },
     {
       "id": "warehouse",
-      "name": "Godam 08",
+      "name": "Grain Elevator No. 8",
       "kind": "story",
       "x": 344,
       "z": -56,
@@ -63,51 +63,51 @@
     },
     {
       "id": "market",
-      "name": "Asan Haat Bazaar",
+      "name": "Oak Hollow Trade Days",
       "kind": "shop",
       "x": -216,
       "z": 40,
-      "description": "Spices, brass pots, fresh vegetables and every bit of neighborhood gossip.",
+      "description": "Boots, brisket, old records and every bit of town gossip, every Saturday.",
       "openFrom": 0,
       "openTo": 24
     },
     {
       "id": "park",
-      "name": "Shanti Stupa Garden",
+      "name": "Cemetery Hill",
       "kind": "park",
       "x": -120,
       "z": 200,
-      "description": "Walk clockwise around the stupa and spin the prayer wheels.",
+      "description": "A live-oak hill above town. Locals say the airship pilot of 1897 is buried up here.",
       "openFrom": 0,
       "openTo": 24
     },
     {
       "id": "lookout",
-      "name": "Sarangkot Viewpoint",
+      "name": "Water Tower Ridge",
       "kind": "vista",
       "x": 40,
       "z": 360,
-      "description": "Climb the south road for the Himalaya at sunrise and the valley below.",
+      "description": "Take the ridge road to the water tower for the whole town and the lake at sunset.",
       "openFrom": 0,
       "openTo": 24
     },
     {
       "id": "waterfront",
-      "name": "Phewa Ghat",
+      "name": "Cedar Lake Pier",
       "kind": "vista",
       "x": 410,
       "z": 40,
-      "description": "Painted doongas, still water and the mountains reflected at dusk.",
+      "description": "Fishing boats, still water, and strange lights over the lake on certain nights.",
       "openFrom": 0,
       "openTo": 24
     },
     {
       "id": "garage",
-      "name": "Valley Motorworks",
+      "name": "Route 9 Motors",
       "kind": "garage",
       "x": 104,
       "z": -56,
-      "description": "Your car is parked near Durbar Square.",
+      "description": "Your pickup is parked near Courthouse Square.",
       "openFrom": 0,
       "openTo": 24
     }
@@ -115,8 +115,8 @@
   "citizens": [
     {
       "id": "mira",
-      "name": "Maya Gurung",
-      "role": "Tole organizer",
+      "name": "Maya Reyes",
+      "role": "Town organizer",
       "place": "plaza",
       "x": 34,
       "z": 26,
@@ -125,13 +125,13 @@
         0.08,
         0.12
       ],
-      "line": "A tole is made by the people who show up for each other.",
+      "line": "A town is made by the people who show up for each other.",
       "topi": []
     },
     {
       "id": "leo",
-      "name": "Laxman Thapa",
-      "role": "Chiya pasal owner",
+      "name": "Earl Whitaker",
+      "role": "Diner owner",
       "place": "cafe",
       "x": 104,
       "z": 38,
@@ -140,7 +140,7 @@
         0.26,
         0.22
       ],
-      "line": "My chiya is strong, but my regulars are stronger.",
+      "line": "My coffee is strong, but my regulars are stronger.",
       "topi": [
         0.42,
         0.1,
@@ -149,8 +149,8 @@
     },
     {
       "id": "anika",
-      "name": "Dr. Anjali Shrestha",
-      "role": "Health post doctor",
+      "name": "Dr. Annie Shaw",
+      "role": "Town doctor",
       "place": "clinic",
       "x": -56,
       "z": 106,
@@ -159,12 +159,12 @@
         0.74,
         0.68
       ],
-      "line": "One small delivery can make a very big difference up here.",
+      "line": "One small delivery can make a very big difference out here.",
       "topi": []
     },
     {
       "id": "tess",
-      "name": "Tashi Sherpa",
+      "name": "Tess Delgado",
       "role": "Courier dispatcher",
       "place": "depot",
       "x": 184,
@@ -174,13 +174,13 @@
         0.31,
         0.4
       ],
-      "line": "A good courier is someone the whole tole can count on.",
+      "line": "A good courier is someone the whole town can count on.",
       "topi": []
     },
     {
       "id": "sanjay",
-      "name": "Sanjay Rai",
-      "role": "Ghat electrician",
+      "name": "Sam Rourke",
+      "role": "Marina electrician",
       "place": "harbor",
       "x": 344,
       "z": 106,
@@ -189,13 +189,13 @@
         0.36,
         0.09
       ],
-      "line": "Monsoon damp gets into every wire. It keeps me employed.",
+      "line": "Lake damp gets into every wire. It keeps me employed.",
       "topi": []
     },
     {
       "id": "rosa",
-      "name": "Rasmila Maharjan",
-      "role": "Bazaar shopkeeper",
+      "name": "Rosa Montoya",
+      "role": "Market vendor",
       "place": "market",
       "x": -216,
       "z": 40,
@@ -204,13 +204,13 @@
         0.16,
         0.23
       ],
-      "line": "Newa Tole has its own rhythm. Take the time to notice it.",
+      "line": "Trade Days has its own rhythm. Take the time to notice it.",
       "topi": []
     },
     {
       "id": "eli",
-      "name": "Bikash Tamang",
-      "role": "Stupa gardener",
+      "name": "Eli Hargrove",
+      "role": "Cemetery caretaker",
       "place": "park",
       "x": -120,
       "z": 196,
@@ -219,12 +219,12 @@
         0.14,
         0.06
       ],
-      "line": "Walk around the stupa clockwise. A quiet mind is a useful thing to have.",
+      "line": "Folks still leave pennies on the airship pilot’s stone. A quiet hill is a useful thing to have.",
       "topi": []
     },
     {
       "id": "juno",
-      "name": "Junu Limbu",
+      "name": "Juno Park",
       "role": "Photographer",
       "place": "waterfront",
       "x": 410,
@@ -234,37 +234,37 @@
         0.22,
         0.34
       ],
-      "line": "Watch the mountains turn gold when the sun gets low.",
+      "line": "Watch the lake when the sun gets low. And keep your camera ready after dark.",
       "topi": []
     }
   ],
   "dialogue": {
     "greetings": {
-      "again": "Namaste! Good to see you again.",
-      "morning": "Namaste, good morning. Welcome to the tole.",
-      "afternoon": "Namaste! Good to meet you.",
-      "evening": "Namaste. A nice evening for a walk."
+      "again": "Hey there, good to see you again.",
+      "morning": "Mornin’. Welcome to Aurora.",
+      "afternoon": "Howdy! Good to meet you.",
+      "evening": "Evenin’. Nice night for a walk."
     },
     "lines": {
-      "fleeing": "Aama! That was a little too close for comfort.",
-      "idle": "I am heading between work and home. There is always something happening around here.",
-      "later": "Come back when you have a little more experience in the tole.",
-      "thanks": "Thank you for helping.",
-      "rain": "The monsoon makes the roads slippery. I would keep to the footpaths and wait under a shop awning until it eases.",
-      "evening": "People are finishing their shifts. The ghat looks beautiful under the lights.",
-      "day": "The chiya pasal, the health post, the courier office and the ghat all keep this valley running.",
-      "jobsFallback": "Tashi has delivery routes, Laxman dai needs help at the chiya pasal, and Sanjay dai has repairs along the ghat.",
-      "weatherRain": "Monsoon showers move through the valley quickly. Take it slowly on the wet roads.",
-      "weatherClear": "Clear skies for now. You can see Machhapuchhre from Sarangkot.",
-      "askOthers": "Ask Tashi at the courier office or Sanjay dai at the ghat workshop. They know what happened.",
-      "welcome": "Dhanyabad. Nice to have another friendly face around here.",
-      "topics": "You can ask me about work, directions, the weather, or the ghat.",
-      "unknown": "I mostly know this tole and the places I work."
+      "fleeing": "Whoa! That was a little too close for comfort.",
+      "idle": "Just heading between work and home. Always something going on around here.",
+      "later": "Come back when you have a little more experience around town.",
+      "thanks": "Thanks for helping.",
+      "rain": "Storms roll in fast out here. I would stay off the low roads and wait under an awning until it passes.",
+      "evening": "Folks are finishing their shifts. The pier looks pretty under the lights.",
+      "day": "The diner, the clinic, the courier office and the marina keep this town running.",
+      "jobsFallback": "Tess has delivery routes, Earl needs help at the diner, and Sam has repairs down at the marina.",
+      "weatherRain": "Spring storms blow through quick. Take it slow on the wet roads.",
+      "weatherClear": "Clear skies for now. From Water Tower Ridge you can see three counties.",
+      "askOthers": "Ask Tess at the courier office or Sam at the boat works. They know what happened.",
+      "welcome": "Well, thank you kindly. Nice to have another friendly face around here.",
+      "topics": "You can ask me about work, directions, the weather, or the lights over the lake.",
+      "unknown": "I mostly know this town and the places I work."
     },
     "voices": [
       {
         "id": "rosa",
-        "text": "Those ghat lamps went dark right after the monsoon storm. Sanjay dai said he could fix them if someone carried his tools."
+        "text": "Those pier lamps went dark right after the big storm. Sam said he could fix them if someone carried his tools."
       },
       {
         "id": "eli",
@@ -272,19 +272,19 @@
       },
       {
         "id": "juno",
-        "text": "I photographed a courier van near Godam 08. The health post labels were swapped with a routine ghat order."
+        "text": "I photographed a courier van near Grain Elevator No. 8. The clinic labels were swapped with a routine marina order."
       },
       {
         "id": "sanjay",
-        "text": "That health post consignment never left the ghat. The crate number is right, but the destination label is wrong. Tell Tashi to check manifest 08."
+        "text": "That clinic consignment never left the marina. The crate number is right, but the destination label is wrong. Tell Tess to check manifest 08."
       },
       {
         "id": "tess",
-        "text": "Godam 08 logged the medicine consignment under the ghat repair order. Check the paperwork by the service entrance."
+        "text": "Elevator 8 logged the medicine consignment under the marina repair order. Check the paperwork by the service entrance."
       },
       {
         "id": "mira",
-        "text": "Start with Laxman dai at the chiya pasal. Then meet the people in Newa Tole, at the stupa garden, and along Phewa Ghat. They know what this valley needs."
+        "text": "Start with Earl at the Bluebonnet Diner. Then meet folks at Oak Hollow Trade Days, up on Cemetery Hill, and down at the pier. They know what this town needs."
       }
     ],
     "jobs": [
@@ -337,9 +337,9 @@
   "missions": [
     {
       "id": "arrival",
-      "title": "First steps in the valley",
+      "title": "First day in Aurora",
       "category": "STORY",
-      "description": "Find your feet in Durbar Square, greet Maya didi, follow the footpath to the tea shop and bring Laxman dai’s news home. Then take your Maruti for a gentle first drive.",
+      "description": "Find your feet on Courthouse Square, say hey to Maya, walk over to the Bluebonnet Diner and bring Earl’s news back. Then take your pickup for an easy first drive.",
       "reward": 120,
       "reputation": 4,
       "giver": "mira",
@@ -353,7 +353,7 @@
               "target": "mira",
               "targets": [],
               "place": "plaza",
-              "text": "Meet Maya didi in Durbar Square. Walk up and press E to introduce yourself.",
+              "text": "Meet Maya on Courthouse Square. Walk up and press E to introduce yourself.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -363,7 +363,7 @@
               "target": "cafe",
               "targets": [],
               "place": "cafe",
-              "text": "Follow the footpath to Himalayan Chiya Pasal. M opens the map; J shows this story.",
+              "text": "Follow the sidewalk to the Bluebonnet Diner. M opens the map; J shows this story.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -373,7 +373,7 @@
               "target": "leo",
               "targets": [],
               "place": "cafe",
-              "text": "Press E beside Laxman dai at the tea shop and say namaste.",
+              "text": "Press E beside Earl at the diner and say howdy.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -383,7 +383,7 @@
               "target": "mira",
               "targets": [],
               "place": "plaza",
-              "text": "Return to Maya didi in Durbar Square and tell her you met Laxman dai.",
+              "text": "Return to Maya on Courthouse Square and tell her you met Earl.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -396,7 +396,7 @@
       "id": "courier",
       "title": "The neighborhood route",
       "category": "WORK",
-      "description": "Collect a parcel at Sajha Courier and deliver it safely. Routes change between shifts.",
+      "description": "Collect a parcel at Lone Star Courier and deliver it safely. Routes change between shifts.",
       "reward": 95,
       "reputation": 2,
       "giver": "tess",
@@ -410,7 +410,7 @@
               "target": "depot",
               "targets": [],
               "place": "depot",
-              "text": "Collect your parcel at Sajha Courier.",
+              "text": "Collect your parcel at Lone Star Courier.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -420,7 +420,7 @@
               "target": "clinic",
               "targets": [],
               "place": "clinic",
-              "text": "Deliver the parcel to Valley Health Post.",
+              "text": "Deliver the parcel to Prairie Rose Clinic.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -434,7 +434,7 @@
               "target": "depot",
               "targets": [],
               "place": "depot",
-              "text": "Collect your parcel at Sajha Courier.",
+              "text": "Collect your parcel at Lone Star Courier.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -444,7 +444,7 @@
               "target": "market",
               "targets": [],
               "place": "market",
-              "text": "Deliver the parcel to Asan Haat Bazaar.",
+              "text": "Deliver the parcel to Oak Hollow Trade Days.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -458,7 +458,7 @@
               "target": "depot",
               "targets": [],
               "place": "depot",
-              "text": "Collect your parcel at Sajha Courier.",
+              "text": "Collect your parcel at Lone Star Courier.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -468,7 +468,7 @@
               "target": "harbor",
               "targets": [],
               "place": "harbor",
-              "text": "Deliver the parcel to Ghat Workshop.",
+              "text": "Deliver the parcel to Lakeside Boat Works.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -479,9 +479,9 @@
     },
     {
       "id": "cafe",
-      "title": "The chiya rush",
+      "title": "The breakfast rush",
       "category": "WORK",
-      "description": "Work a three-order shift at the tea shop: brew milk chiya, pack the momos, and serve each order before the shift ends.",
+      "description": "Work a three-order shift at the diner: pour the coffee, plate the pie, and serve each order before the shift ends.",
       "reward": 85,
       "reputation": 2,
       "giver": "leo",
@@ -495,7 +495,7 @@
               "target": "brew",
               "targets": [],
               "place": "cafe",
-              "text": "Order 1 of 3 · brew the milk chiya.",
+              "text": "Order 1 of 3 · pour the coffee.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -505,7 +505,7 @@
               "target": "pack",
               "targets": [],
               "place": "cafe",
-              "text": "Order 1 of 3 · pack the momos.",
+              "text": "Order 1 of 3 · plate the pie.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -525,7 +525,7 @@
               "target": "brew",
               "targets": [],
               "place": "cafe",
-              "text": "Order 2 of 3 · brew the milk chiya.",
+              "text": "Order 2 of 3 · pour the coffee.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -535,7 +535,7 @@
               "target": "pack",
               "targets": [],
               "place": "cafe",
-              "text": "Order 2 of 3 · pack the momos.",
+              "text": "Order 2 of 3 · plate the pie.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -555,7 +555,7 @@
               "target": "brew",
               "targets": [],
               "place": "cafe",
-              "text": "Order 3 of 3 · brew the milk chiya.",
+              "text": "Order 3 of 3 · pour the coffee.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -565,7 +565,7 @@
               "target": "pack",
               "targets": [],
               "place": "cafe",
-              "text": "Order 3 of 3 · pack the momos.",
+              "text": "Order 3 of 3 · plate the pie.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -586,9 +586,9 @@
     },
     {
       "id": "voices",
-      "title": "Voices of the tole",
+      "title": "Voices of Aurora",
       "category": "STORY",
-      "description": "Listen to Rasmila, Bikash and Junu. What happened to the ghat lights?",
+      "description": "Listen to Rosa, Eli and Juno. What happened to the pier lights?",
       "reward": 150,
       "reputation": 4,
       "giver": "mira",
@@ -606,7 +606,7 @@
                 "juno"
               ],
               "place": "market",
-              "text": "Speak with Rasmila, Bikash and Junu about the ghat.",
+              "text": "Speak with Rosa, Eli and Juno about the pier.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -616,7 +616,7 @@
               "target": "mira",
               "targets": [],
               "place": "plaza",
-              "text": "Tell Maya didi what you learned.",
+              "text": "Tell Maya what you learned.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -629,7 +629,7 @@
       "id": "repair",
       "title": "Keep the lights on",
       "category": "WORK",
-      "description": "Collect Sanjay dai’s tools, repair three damaged streetlights, and light up the evening ghat.",
+      "description": "Collect Sam’s tools, repair three damaged streetlights, and light up the evening pier.",
       "reward": 180,
       "reputation": 5,
       "giver": "sanjay",
@@ -643,7 +643,7 @@
               "target": "harbor",
               "targets": [],
               "place": "harbor",
-              "text": "Collect Sanjay dai’s tool kit at the ghat workshop.",
+              "text": "Collect Sam’s tool kit at the boat works.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -683,7 +683,7 @@
               "target": "sanjay",
               "targets": [],
               "place": "harbor",
-              "text": "Return the tool kit to Sanjay dai.",
+              "text": "Return the tool kit to Sam.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -696,12 +696,12 @@
       "id": "shipment",
       "title": "The missing manifest",
       "category": "STORY",
-      "description": "Help Tashi trace a misrouted health post shipment through Godam 08.",
+      "description": "Help Tess trace a misrouted clinic shipment through Grain Elevator No. 8.",
       "reward": 250,
       "reputation": 6,
       "giver": "tess",
       "repeatable": false,
-      "requirement": "Build 4 reputation to earn Tashi’s trust.",
+      "requirement": "Build 4 reputation to earn Tess’s trust.",
       "variants": [
         {
           "steps": [
@@ -710,7 +710,7 @@
               "target": "tess",
               "targets": [],
               "place": "depot",
-              "text": "Ask Tashi about the missing shipment.",
+              "text": "Ask Tess about the missing shipment.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -720,7 +720,7 @@
               "target": "warehouse",
               "targets": [],
               "place": "warehouse",
-              "text": "Inspect the shipping manifest at Godam 08.",
+              "text": "Inspect the shipping manifest at Grain Elevator No. 8.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -730,7 +730,7 @@
               "target": "sanjay",
               "targets": [],
               "place": "harbor",
-              "text": "Ask Sanjay dai what arrived at the ghat.",
+              "text": "Ask Sam what arrived at the marina.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -740,7 +740,7 @@
               "target": "tess",
               "targets": [],
               "place": "depot",
-              "text": "Bring the corrected manifest back to Tashi.",
+              "text": "Bring the corrected manifest back to Tess.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -751,9 +751,9 @@
     },
     {
       "id": "lookout",
-      "title": "The valley from above",
+      "title": "The town from above",
       "category": "EXPLORATION",
-      "description": "Climb to Sarangkot and frame a postcard of the Himalaya.",
+      "description": "Climb Water Tower Ridge and frame a postcard of Aurora at sunset.",
       "reward": 80,
       "reputation": 1,
       "giver": "juno",
@@ -767,7 +767,7 @@
               "target": "lookout",
               "targets": [],
               "place": "lookout",
-              "text": "Reach Sarangkot Viewpoint.",
+              "text": "Reach Water Tower Ridge.",
               "x": 0,
               "z": 0,
               "hasPosition": false

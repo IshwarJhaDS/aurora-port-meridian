@@ -40,9 +40,9 @@ namespace PhewaValley
                 if (state?.status == "completed" && !def.repeatable) continue;
                 options.Add(new DialogueOption { id = "mission:" + id, text = state?.status == "active" ? $"About “{def.title}”…" : $"{(def.category == "WORK" ? "Take a job" : "Help out")} · {def.title}", disabled = !missions.Unlocked(id) });
             }
-            options.Add(new DialogueOption { id = "local", text = "Ke chha? What is happening around here?" });
+            options.Add(new DialogueOption { id = "local", text = "What’s happening around here?" });
             options.Add(new DialogueOption { id = "directions", text = "Point me toward somewhere useful." });
-            options.Add(new DialogueOption { id = "goodbye", text = "Pheri bhetaula · see you around." });
+            options.Add(new DialogueOption { id = "goodbye", text = "See you around." });
             Current.options = options.GetRange(0, Math.Min(6, options.Count));
         }
 
@@ -80,10 +80,10 @@ namespace PhewaValley
                 Current.text = found != null ? $"I can help you with “{missions.Definition(found).title}”. Choose the job below and I will explain the next step." : L.jobsFallback;
             }
             else if (Has("weather|rain|storm|sun")) Current.text = rain() > .3f ? L.weatherRain : L.weatherClear;
-            else if (Has("shipment|manifest|light|harbor|ghat|lake")) { Current.text = data.VoiceLine(a.Id) ?? L.askOthers; missions.Event("talk", a.Id, a.place); }
-            else if (Has("where|direction|map|cafe|chiya|tea|clinic|stupa|temple")) { Choose("directions"); return; }
-            else if (Has("bye|goodbye|bhetaula")) { Close(); return; }
-            else if (Has("hi|hello|hey|namaste|namaskar|thanks|thank|dhanyabad|dhanyavad")) Current.text = L.welcome;
+            else if (Has("shipment|manifest|light|lights|harbor|marina|pier|lake|airship")) { Current.text = data.VoiceLine(a.Id) ?? L.askOthers; missions.Event("talk", a.Id, a.place); }
+            else if (Has("where|direction|map|cafe|diner|coffee|pie|clinic|cemetery|courthouse")) { Choose("directions"); return; }
+            else if (Has("bye|goodbye|later")) { Close(); return; }
+            else if (Has("hi|hello|hey|howdy|thanks|thank")) Current.text = L.welcome;
             else Current.text = $"{(string.IsNullOrEmpty(a.line) ? L.unknown : a.line)} {L.topics}";
             Changed?.Invoke(Current);
         }

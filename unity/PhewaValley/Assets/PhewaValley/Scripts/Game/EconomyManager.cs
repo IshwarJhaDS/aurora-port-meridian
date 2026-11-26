@@ -49,7 +49,7 @@ namespace PhewaValley
             if (cost <= 0) return false;
             if (game.progress.cash < cost)
             {
-                game.Notify($"You need Rs {cost} for the {UpgradeName(id)}.", false);
+                game.Notify($"You need ${cost} for the {UpgradeName(id)}.", false);
                 return false;
             }
 
@@ -73,7 +73,7 @@ namespace PhewaValley
             if (game.progress.Reward(receipt, reward, reputation))
             {
                 game.progress.Save();
-                game.Notify($"Candy delivered · +Rs {Mathf.RoundToInt(game.progress.cash - before)} · +{reputation} reputation", true);
+                game.Notify($"Candy delivered · +${Mathf.RoundToInt(game.progress.cash - before)} · +{reputation} reputation", true);
             }
         }
     }

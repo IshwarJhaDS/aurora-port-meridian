@@ -4,14 +4,14 @@ import { material } from '../world/geometry.js';
 
 // Ids stay stable for saves; voice selects the ElevenLabs cast in src/assets/catalog.js.
 export const NAMED_CITIZENS = Object.freeze([
-  { id: 'mira', name: 'Maya Gurung', role: 'Tole organizer', place: 'plaza', x: 34, z: 26, outfit: [.55, .08, .12], line: 'A tole is made by the people who show up for each other.' },
-  { id: 'leo', topi: [.42, .1, .09], name: 'Laxman Thapa', role: 'Chiya pasal owner', place: 'cafe', x: 104, z: 38, outfit: [.1, .26, .22], line: 'My chiya is strong, but my regulars are stronger.' },
-  { id: 'anika', name: 'Dr. Anjali Shrestha', role: 'Health post doctor', place: 'clinic', x: -56, z: 106, outfit: [.7, .74, .68], line: 'One small delivery can make a very big difference up here.' },
-  { id: 'tess', name: 'Tashi Sherpa', role: 'Courier dispatcher', place: 'depot', x: 184, z: 106, outfit: [.2, .31, .4], line: 'A good courier is someone the whole tole can count on.' },
-  { id: 'sanjay', name: 'Sanjay Rai', role: 'Ghat electrician', place: 'harbor', x: 344, z: 106, outfit: [.6, .36, .09], line: 'Monsoon damp gets into every wire. It keeps me employed.' },
-  { id: 'rosa', name: 'Rasmila Maharjan', role: 'Bazaar shopkeeper', place: 'market', x: -216, z: 40, outfit: [.37, .16, .23], line: 'Newa Tole has its own rhythm. Take the time to notice it.' },
-  { id: 'eli', name: 'Bikash Tamang', role: 'Stupa gardener', place: 'park', x: -120, z: 196, outfit: [.5, .14, .06], line: 'Walk around the stupa clockwise. A quiet mind is a useful thing to have.' },
-  { id: 'juno', name: 'Junu Limbu', role: 'Photographer', place: 'waterfront', x: 410, z: 37, outfit: [.13, .22, .34], line: 'Watch the mountains turn gold when the sun gets low.' }
+  { id: 'mira', name: 'Maya Reyes', role: 'Town organizer', place: 'plaza', x: 34, z: 26, outfit: [.55, .08, .12], line: 'A town is made by the people who show up for each other.' },
+  { id: 'leo', topi: [.42, .1, .09], name: 'Earl Whitaker', role: 'Diner owner', place: 'cafe', x: 104, z: 38, outfit: [.1, .26, .22], line: 'My coffee is strong, but my regulars are stronger.' },
+  { id: 'anika', name: 'Dr. Annie Shaw', role: 'Town doctor', place: 'clinic', x: -56, z: 106, outfit: [.7, .74, .68], line: 'One small delivery can make a very big difference out here.' },
+  { id: 'tess', name: 'Tess Delgado', role: 'Courier dispatcher', place: 'depot', x: 184, z: 106, outfit: [.2, .31, .4], line: 'A good courier is someone the whole town can count on.' },
+  { id: 'sanjay', name: 'Sam Rourke', role: 'Marina electrician', place: 'harbor', x: 344, z: 106, outfit: [.6, .36, .09], line: 'Lake damp gets into every wire. It keeps me employed.' },
+  { id: 'rosa', name: 'Rosa Montoya', role: 'Market vendor', place: 'market', x: -216, z: 40, outfit: [.37, .16, .23], line: 'Trade Days has its own rhythm. Take the time to notice it.' },
+  { id: 'eli', name: 'Eli Hargrove', role: 'Cemetery caretaker', place: 'park', x: -120, z: 196, outfit: [.5, .14, .06], line: 'Folks still leave pennies on the airship pilot’s stone. A quiet hill is a useful thing to have.' },
+  { id: 'juno', name: 'Juno Park', role: 'Photographer', place: 'waterfront', x: 410, z: 37, outfit: [.13, .22, .34], line: 'Watch the lake when the sun gets low. And keep your camera ready after dark.' }
 ]);
 
 export class CitizenSystem {
@@ -20,10 +20,10 @@ export class CitizenSystem {
     const random = new Random(seed), skins = [[.58, .36, .23], [.45, .27, .16], [.66, .46, .31], [.52, .33, .21], [.72, .52, .37]], outfits = [[.12, .22, .3], [.35, .19, .12], [.26, .29, .14], [.25, .17, .3], [.16, .32, .31], [.57, .44, .25]];
     const make = data => ({ ...data, position: new Vec3(data.x, terrainHeight(data.x, data.z) + .1, data.z), yaw: random.range(-Math.PI, Math.PI), speed: 0, walkSpeed: random.range(1, 1.45), phase: random.range(0, 6.28), skin: random.pick(skins), hair: random.pick([[.02, .018, .015], [.045, .035, .025], [.03, .025, .02], [.18, .16, .13]]), state: data.named ? 'Working' : 'Idle', path: [], pathIndex: 0, targetKey: '', destination: null, wait: random.range(1, 4), panic: 0, talking: false, relations: 0, thought: '', lastUpdate: 0 });
     for (const data of NAMED_CITIZENS) this.agents.push(make({ ...data, named: true }));
-    const femaleNames = ['Sita', 'Sarita', 'Pema', 'Anita', 'Kabita', 'Dolma', 'Sunita', 'Pratima'], maleNames = ['Ram', 'Hari', 'Bishal', 'Suman', 'Prakash', 'Dawa', 'Rajesh', 'Nabin'];
+    const femaleNames = ['Maria', 'Sarah', 'Jessica', 'Ana', 'Brittany', 'Lupe', 'Kayla', 'Dolores'], maleNames = ['Jose', 'Bobby', 'Travis', 'Luis', 'Wade', 'Dale', 'Ray', 'Hector'];
     const firstNames = femaleNames.flatMap((f, i) => [f, maleNames[i]]);
-    const lastNames = ['Shrestha', 'Gurung', 'Tamang', 'Magar', 'Adhikari', 'Rai', 'Karki', 'Bajracharya'];
-    const jobs = ['Office worker', 'Shopkeeper', 'Nurse', 'Courier', 'Boatman', 'Student', 'Trekking guide', 'Tailor'];
+    const lastNames = ['Garcia', 'Miller', 'Nguyen', 'Hernandez', 'Johnson', 'Patel', 'Brooks', 'Ramirez'];
+    const jobs = ['Office worker', 'Shopkeeper', 'Nurse', 'Courier', 'Fishing guide', 'Student', 'Rancher', 'Mechanic'];
     const destinations = ['cafe', 'clinic', 'depot', 'market', 'harbor', 'park'];
     const all = [...graph.nodes.values()].filter(n => n.cx >= -3 && n.cx <= 4 && n.cz >= -2 && n.cz <= 3);
     for (let i = 0; i < 72; i++) {
@@ -118,7 +118,7 @@ export function drawPerson(boxes, spheres, person, time = 0, player = false) {
   spheres.add(headCenter, root, new Vec3(.18, .22, .17), skin, material(.92));
   part(0, 1.52, 0, .09, .18, .1, skin);
   part(0, 1.93, .015, .17, .085, .17, person.hair || [.08, .07, .06]);
-  if (person.topi) { part(0, 2.04, .015, .165, .075, .16, person.topi); part(0, 2.11, .01, .12, .03, .14, person.topi.map(c => c * 1.4)); } // dhaka / bhadgaunle topi
+  if (person.topi) { part(0, 2.04, .015, .165, .075, .16, person.topi); part(0, 2.11, .01, .12, .03, .14, person.topi.map(c => c * 1.4)); } // ball cap / cowboy hat
   part(0, 1.78, .13, .08, .06, .045, skin);
   part(0, 1.66, -.178, .05, .06, .04, skin);
   part(-.09, 1.74, -.085, .028, .05, .018, [.08, .08, .09]);

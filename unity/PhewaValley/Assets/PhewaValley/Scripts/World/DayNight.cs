@@ -16,7 +16,7 @@ namespace PhewaValley
         public ParticleSystem RainParticles => rainParticles; public WeatherSystem Weather => weather;
         public float Night { get; private set; }
         public bool PowerCut { get; private set; } public string PowerCutUntil { get; private set; }
-        public string WeatherName => PowerCut ? "Load shedding · बत्ती गयो" : weather == null ? "Clear skies" : weather.Name;
+        public string WeatherName => PowerCut ? "Power outage" : weather == null ? "Clear skies" : weather.Name;
         static readonly int NightId = Shader.PropertyToID("_PhewaNight"), PowerId = Shader.PropertyToID("_PhewaPower"), WetId = Shader.PropertyToID("_PhewaWet");
 
         public void Init()

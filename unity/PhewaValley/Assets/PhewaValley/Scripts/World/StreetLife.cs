@@ -93,7 +93,7 @@ namespace PhewaValley
             go.AddComponent<MeshFilter>().sharedMesh = M(id); go.AddComponent<MeshRenderer>().sharedMaterial = Materials.VertexLit;
             var box = go.AddComponent<BoxCollider>(); box.size = half * 2; box.center = new Vector3(0, cy, 0);
             var rb = go.AddComponent<Rigidbody>(); rb.isKinematic = true;
-            if (id == "truck") Plate(go.transform, new Vector3(0, 1.8f, -3.33f), "HORN OK PLEASE\nहर्न बजाउनुहोस्");
+            if (id == "truck") Plate(go.transform, new Vector3(0, 1.8f, -3.33f), "DRIVE FRIENDLY\nTHE TEXAS WAY");
             if (id == "bus") Plate(go.transform, new Vector3(0, 1.95f, 2.33f), "PRITHVI CHOWK - LAKESIDE", true);
             return go;
         }
@@ -220,13 +220,13 @@ namespace PhewaValley
 
         void Respawn(Vehicle v, Vector3 around)
         {
-            // Nepal drives on the left: with Unity's +x to the right, the left lane is at -x of the direction of travel.
+            // Texas drives on the right: with Unity's +x to the right, the right lane is at +x of the direction of travel.
             v.alongX = Random.value < .5f; v.dir = Random.value < .5f ? 1 : -1;
             float across = v.alongX ? around.z : around.x; int k = Mathf.RoundToInt((across + Random.Range(-Range, Range) * .7f) / 80);
             k = Mathf.Clamp(k, -5, v.alongX ? 6 : 5); float road = k * 80;
             float along = (v.alongX ? around.x : around.z) + Random.Range(-Range, Range) * .9f;
-            if (v.alongX) { v.line = road + 2.2f * v.dir; along = Mathf.Clamp(along, -460, 420); v.t.SetPositionAndRotation(new Vector3(along, World.TerrainHeight(along, v.line), v.line), Quaternion.LookRotation(Vector3.right * v.dir)); }
-            else { v.line = road - 2.2f * v.dir; along = Mathf.Clamp(along, -460, 540); v.t.SetPositionAndRotation(new Vector3(v.line, World.TerrainHeight(v.line, along), along), Quaternion.LookRotation(Vector3.forward * v.dir)); }
+            if (v.alongX) { v.line = road - 2.2f * v.dir; along = Mathf.Clamp(along, -460, 420); v.t.SetPositionAndRotation(new Vector3(along, World.TerrainHeight(along, v.line), v.line), Quaternion.LookRotation(Vector3.right * v.dir)); }
+            else { v.line = road + 2.2f * v.dir; along = Mathf.Clamp(along, -460, 540); v.t.SetPositionAndRotation(new Vector3(v.line, World.TerrainHeight(v.line, along), along), Quaternion.LookRotation(Vector3.forward * v.dir)); }
             v.speed = v.cruise * .7f; v.honk = Random.Range(0, 8);
             if ((v.t.position - Game.Instance.player.transform.position).sqrMagnitude < 30 * 30) v.t.position += v.t.forward * -60; // never pop in next to the player
         }

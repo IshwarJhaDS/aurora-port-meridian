@@ -26,7 +26,8 @@ namespace PhewaValley
         readonly List<int> indices = new List<int>(8192);
         public int VertexCount => positions.Count;
 
-        public static readonly Color[] PrayerColors = { new Color(.04f, .18f, .62f), new Color(.85f, .85f, .82f), new Color(.72f, .06f, .04f), new Color(.05f, .42f, .12f), new Color(.88f, .7f, .05f) };
+        // Festival bunting across the streets: red, white and blue.
+        public static readonly Color[] PrayerColors = { new Color(.72f, .08f, .1f), new Color(.92f, .92f, .88f), new Color(.06f, .18f, .5f), new Color(.72f, .08f, .1f), new Color(.92f, .92f, .88f) };
 
         public MeshBuilder Facing(Vector3 inside, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color color, Surface s)
         {

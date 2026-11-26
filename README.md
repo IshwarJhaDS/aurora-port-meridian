@@ -80,6 +80,14 @@ Both scripts skip anything that already exists, so re-running only fills gaps. `
 
 A native Unity 6 build lives in `unity/PhewaValley` (built-in render pipeline, glTFast for models). It reads the same places, people, dialogue and missions as the web game.
 
+**Setting: AURORA.** The game takes place in Aurora, the county seat of Cedar Mesa County, Texas, on Cedar Lake. The town's legend is an airship that crashed there in 1897, and strange lights still show over the lake.
+- The project folder and code namespace keep the old `PhewaValley` name, so builds and save files keep working.
+- The UI kit (`Scripts/UI/Retro.cs`) draws everything in code:
+  - midnight-glass panels with an aurora edge-glow and neon buttons;
+  - a green highway-sign location, an amber dash clock and a gas-station cash board;
+  - an aurora-over-the-prairie title screen.
+- Traffic drives on the right.
+
 1. Run `npm run unity:data` after changing game content or generating ElevenLabs audio. It exports `world.json` and copies `assets/generated` into Unity's StreamingAssets.
 2. Open `unity/PhewaValley` in Unity Hub (6000.6.6f1) and open **Assets/PhewaValley/Scenes/Main.unity**, then press **Play**. The scene is empty on purpose: the game builds itself at runtime.
 3. For Tripo models downloaded by hand, follow `docs/TRIPO_PROMPTS.md`. Save each `.glb` in `Assets/StreamingAssets/PhewaValley/models/` using the file name given there.

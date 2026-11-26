@@ -2,29 +2,29 @@ import { POIS, clockText } from '../world/util.js';
 
 // Fixed lines are exported so tools/generate-audio.mjs can voice every one of them.
 export const VOICES = {
-  rosa: 'Those ghat lamps went dark right after the monsoon storm. Sanjay dai said he could fix them if someone carried his tools.',
+  rosa: 'Those pier lamps went dark right after the big storm. Sam said he could fix them if someone carried his tools.',
   eli: 'The lights matter to people walking home after a late shift. A practical kindness goes a long way.',
-  juno: 'I photographed a courier van near Godam 08. The health post labels were swapped with a routine ghat order.',
-  sanjay: 'That health post consignment never left the ghat. The crate number is right, but the destination label is wrong. Tell Tashi to check manifest 08.',
-  tess: 'Godam 08 logged the medicine consignment under the ghat repair order. Check the paperwork by the service entrance.',
-  mira: 'Start with Laxman dai at the chiya pasal. Then meet the people in Newa Tole, at the stupa garden, and along Phewa Ghat. They know what this valley needs.'
+  juno: 'I photographed a courier van near Grain Elevator No. 8. The clinic labels were swapped with a routine marina order.',
+  sanjay: 'That clinic consignment never left the marina. The crate number is right, but the destination label is wrong. Tell Tess to check manifest 08.',
+  tess: 'Elevator 8 logged the medicine consignment under the marina repair order. Check the paperwork by the service entrance.',
+  mira: 'Start with Earl at the Bluebonnet Diner. Then meet folks at Oak Hollow Trade Days, up on Cemetery Hill, and down at the pier. They know what this town needs.'
 };
-export const GREETINGS = Object.freeze({ again: 'Namaste! Good to see you again.', morning: 'Namaste, good morning. Welcome to the tole.', afternoon: 'Namaste! Good to meet you.', evening: 'Namaste. A nice evening for a walk.' });
+export const GREETINGS = Object.freeze({ again: 'Hey there, good to see you again.', morning: 'Mornin’. Welcome to Aurora.', afternoon: 'Howdy! Good to meet you.', evening: 'Evenin’. Nice night for a walk.' });
 export const LINES = Object.freeze({
-  fleeing: 'Aama! That was a little too close for comfort.',
-  idle: 'I am heading between work and home. There is always something happening around here.',
-  later: 'Come back when you have a little more experience in the tole.',
-  thanks: 'Thank you for helping.',
-  rain: 'The monsoon makes the roads slippery. I would keep to the footpaths and wait under a shop awning until it eases.',
-  evening: 'People are finishing their shifts. The ghat looks beautiful under the lights.',
-  day: 'The chiya pasal, the health post, the courier office and the ghat all keep this valley running.',
-  jobsFallback: 'Tashi has delivery routes, Laxman dai needs help at the chiya pasal, and Sanjay dai has repairs along the ghat.',
-  weatherRain: 'Monsoon showers move through the valley quickly. Take it slowly on the wet roads.',
-  weatherClear: 'Clear skies for now. You can see Machhapuchhre from Sarangkot.',
-  askOthers: 'Ask Tashi at the courier office or Sanjay dai at the ghat workshop. They know what happened.',
-  welcome: 'Dhanyabad. Nice to have another friendly face around here.',
-  topics: 'You can ask me about work, directions, the weather, or the ghat.',
-  unknown: 'I mostly know this tole and the places I work.'
+  fleeing: 'Whoa! That was a little too close for comfort.',
+  idle: 'Just heading between work and home. Always something going on around here.',
+  later: 'Come back when you have a little more experience around town.',
+  thanks: 'Thanks for helping.',
+  rain: 'Storms roll in fast out here. I would stay off the low roads and wait under an awning until it passes.',
+  evening: 'Folks are finishing their shifts. The pier looks pretty under the lights.',
+  day: 'The diner, the clinic, the courier office and the marina keep this town running.',
+  jobsFallback: 'Tess has delivery routes, Earl needs help at the diner, and Sam has repairs down at the marina.',
+  weatherRain: 'Spring storms blow through quick. Take it slow on the wet roads.',
+  weatherClear: 'Clear skies for now. From Water Tower Ridge you can see three counties.',
+  askOthers: 'Ask Tess at the courier office or Sam at the boat works. They know what happened.',
+  welcome: 'Well, thank you kindly. Nice to have another friendly face around here.',
+  topics: 'You can ask me about work, directions, the weather, or the lights over the lake.',
+  unknown: 'I mostly know this town and the places I work.'
 });
 const JOBS = { mira: ['arrival', 'voices'], leo: ['cafe'], tess: ['courier', 'shipment'], sanjay: ['repair'], juno: ['lookout'] };
 export const jobsFor = id => JOBS[id] || [];
@@ -50,7 +50,7 @@ export class DialogueSystem {
       if (state?.status === 'completed' && !def.repeatable) continue;
       options.push({ id: `mission:${id}`, text: state?.status === 'active' ? `About “${def.title}”…` : `${def.category === 'WORK' ? 'Take a job' : 'Help out'} · ${def.title}`, disabled: !this.missions.unlocked(id) });
     }
-    options.push({ id: 'local', text: 'Ke chha? What is happening around here?' }, { id: 'directions', text: 'Point me toward somewhere useful.' }, { id: 'goodbye', text: 'Pheri bhetaula · see you around.' });
+    options.push({ id: 'local', text: 'What’s happening around here?' }, { id: 'directions', text: 'Point me toward somewhere useful.' }, { id: 'goodbye', text: 'See you around.' });
     this.current.options = options.slice(0, 6);
   }
   choose(id) {
@@ -77,10 +77,10 @@ export class DialogueSystem {
       const id = JOBS[a.id]?.find(id => this.missions.unlocked(id));
       this.current.text = id ? `I can help you with “${this.missions.definition(id).title}”. Choose the job below and I will explain the next step.` : LINES.jobsFallback;
     } else if (/\b(weather|rain|storm|sun)\b/.test(input)) this.current.text = this.current.weather.rain > .3 ? LINES.weatherRain : LINES.weatherClear;
-    else if (/\b(shipment|manifest|light|harbor|ghat|lake)\b/.test(input)) { this.current.text = VOICES[a.id] || LINES.askOthers; this.missions.event('talk', a.id, { place: a.place }); }
-    else if (/\b(where|direction|map|cafe|chiya|tea|clinic|stupa|temple)\b/.test(input)) { this.choose('directions'); return; }
-    else if (/\b(bye|goodbye|bhetaula)\b/.test(input)) { this.close(); return; }
-    else if (/\b(hi|hello|hey|namaste|namaskar|thanks|thank|dhanyabad|dhanyavad)\b/.test(input)) this.current.text = LINES.welcome;
+    else if (/\b(shipment|manifest|light|lights|harbor|marina|pier|lake|airship)\b/.test(input)) { this.current.text = VOICES[a.id] || LINES.askOthers; this.missions.event('talk', a.id, { place: a.place }); }
+    else if (/\b(where|direction|map|cafe|diner|coffee|pie|clinic|cemetery|courthouse)\b/.test(input)) { this.choose('directions'); return; }
+    else if (/\b(bye|goodbye|later)\b/.test(input)) { this.close(); return; }
+    else if (/\b(hi|hello|hey|howdy|thanks|thank)\b/.test(input)) this.current.text = LINES.welcome;
     else this.current.text = `${a.line || LINES.unknown} ${LINES.topics}`;
     this.changed(this.current);
   }

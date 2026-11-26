@@ -3,7 +3,7 @@
 //  · Dynamic street events that can be taken up or ignored.
 //  · A car radio with 2000s FM stations and a DJ/news ticker.
 //  · An honest passenger (tempo/taxi) job whose pay grows with reputation.
-//  · Samjhana: hidden memories of 2000s Nepal that reward exploring every corner.
+//  · Polaroids: hidden small-town memories that reward exploring every corner.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -125,14 +125,14 @@ namespace PhewaValley
                 if (speed > 0) { t.position += d.normalized * speed * Time.deltaTime; t.rotation = Quaternion.LookRotation(d); var tp = t.position; tp.y = World.TerrainHeight(tp.x, tp.z); t.position = tp; }
                 e.npc.Speed = speed;
                 var goal = G.data.PoiPosition(e.destination);
-                if (World.DistanceXZ(t.position, goal) < 10) { Reward(G, 60, 2, $"\"Dhanyabad, dai!\" The tourist made it to {G.data.Poi(e.destination).name}."); G.navTarget = null; Clear(); }
+                if (World.DistanceXZ(t.position, goal) < 10) { Reward(G, 60, 2, $"\"Much obliged, friend!\" The tourist made it to {G.data.Poi(e.destination).name}."); G.navTarget = null; Clear(); }
             }
             else if (e.kind == Kind.Shopping && e.accepted)
             {
                 e.timer -= Time.deltaTime;
                 for (int i = e.items.Count - 1; i >= 0; i--) if (World.DistanceXZ(p, e.items[i].transform.position) < 1.3f) { Destroy(e.items[i]); e.items.RemoveAt(i); }
-                if (e.items.Count == 0) { Reward(G, 25, 1, "\"Babu, timi jasto chhora sabai ko hos!\" Every orange is back in the bag."); Clear(); }
-                else if (e.timer <= 0) { G.Notify("The auntie gathered the rest herself. Maybe next time.", false); Clear(); }
+                if (e.items.Count == 0) { Reward(G, 25, 1, "\"Bless your heart, kid!\" Every orange is back in the bag."); Clear(); }
+                else if (e.timer <= 0) { G.Notify("The lady gathered the rest herself. Maybe next time.", false); Clear(); }
             }
             else if (e.kind == Kind.Cow && e.nudges >= 3)
             {
@@ -183,13 +183,13 @@ namespace PhewaValley
             {
                 var options = new[] { "waterfront", "park", "plaza", "market", "cafe" }.Where(id => World.DistanceXZ(e.position, G.data.PoiPosition(id)) > 120).ToArray();
                 e.destination = options.Length > 0 ? options[Random.Range(0, options.Length)] : "waterfront"; e.accepted = true; G.Navigate(e.destination);
-                G.Notify($"\"Namaste! Can you take me to {G.data.Poi(e.destination).name}?\" Walk with them. The micro bus works too.", false);
+                G.Notify($"\"Howdy! Could you show me the way to {G.data.Poi(e.destination).name}?\" Walk with them. The micro bus works too.", false);
             }
-            else if (e.kind == Kind.Shopping) { e.accepted = true; e.timer = 45; G.Notify("Collect the six oranges and potatoes before they roll into the drain (45 s).", false); }
+            else if (e.kind == Kind.Shopping) { e.accepted = true; e.timer = 45; G.Notify("Grab the six oranges and potatoes before they roll into the storm drain (45 s).", false); }
             else { e.nudges++; e.accepted = true; G.audioDirector.Effect("bell"); if (e.nudges >= 3) G.Notify("\"Hat, hat!\" The cow finally gets up.", false); }
         }
 
-        void Reward(Game G, int cash, int rep, string text) { int paid = G.progress.Pay(cash); G.progress.reputation += rep; G.Notify($"{text}  +Rs {paid}  +{rep} reputation", true); G.Save(); }
+        void Reward(Game G, int cash, int rep, string text) { int paid = G.progress.Pay(cash); G.progress.reputation += rep; G.Notify($"{text}  +${paid}  +{rep} reputation", true); G.Save(); }
 
         void Clear()
         {
@@ -204,9 +204,9 @@ namespace PhewaValley
         public int station; public float ShowUntil; AudioSource src; AudioClip staticClip; float tickerTimer; int tickerIndex;
         public static readonly (string name, string freq, float pitch, string[] ticker)[] Stations =
         {
-            ("Radio Phewa · Adhunik Geet", "90.4", 1f, new[] { "Next up: a request for Maya didi from Laxman dai at the chiya pasal.", "Purano geet, naya saathi: songs from the cassette shelf, all evening long.", "Shout-out to the Sarangkot kite gang, keep your manja sharp!" }),
-            ("Lok Dohori FM · Gaun Ghar", "98.2", 1.05f, new[] { "Dohori night at the Lakeside restaurant this Saturday, entry free.", "Listener letter from Newa Tole: 'Play something for the bandh day cricket team!'", "Madal, sarangi and a little bit of teasing. This is Lok Dohori FM." }),
-            ("Samachar 102.4 · News & Talk", "102.4", 1f, new[] { "Load shedding schedule: group three, six to nine this evening. Keep candles ready.", "SLC results next week. Best of luck, students, don't forget your symbol numbers.", "Petrol queue at Prithvi Chowk stretches two kilometres; tempo fares unchanged.", "Weather: hot and hazy by day, monsoon showers likely in the evening." }),
+            ("KAUR 98.7 · Country Gold", "90.4", 1f, new[] { "Next up: a request for Maya from Earl down at the Bluebonnet Diner.", "Old songs, new friends: country gold from the back of the record shelf, all evening long.", "Shout-out to the kite crew up on Water Tower Ridge. Mind those power lines!" }),
+            ("Tejano 104.1 · La Onda", "98.2", 1.05f, new[] { "Dohori night at the Lakeside restaurant this Saturday, entry free.", "Listener request from Oak Hollow: 'Play something for the Saturday dance at the VFW hall!'", "Accordion, bajo sexto and a whole lot of heart. This is Tejano 104." }),
+            ("KCMC 1340 AM · News & Talk", "102.4", 1f, new[] { "Severe weather watch for Cedar Mesa County tonight. Keep a flashlight handy.", "The Cedar Mesa County Fair opens next week. Pie contest entries close Friday.", "Gas is up four cents at the Route 9 station. Courier fares stay the same.", "Weather: hot and dry by day, thunderstorms possible after sundown." }),
             ("Radio off", "--", 1f, new[] { "" })
         };
         public string Ticker => Stations[station].ticker[tickerIndex % Stations[station].ticker.Length];
@@ -265,7 +265,7 @@ namespace PhewaValley
                     float distance = Vector3.Distance(pickup, dropoff), par = distance / 9f, time = Time.time - started;
                     int fare = 8 + Mathf.RoundToInt(distance / 12), tip = time < par ? 5 + Mathf.RoundToInt((par - time) * .5f) : 0;
                     int paid = G.progress.Pay(fare + tip); Fares++; G.progress.reputation += Fares % 4 == 0 ? 1 : 0;
-                    G.Notify($"Fare Rs {fare}{(tip > 0 ? $" + tip Rs {tip}" : "")}{(paid > fare + tip ? $" (honest-work bonus → Rs {paid})" : "")}. \"{Pick(Thanks)}\"", true);
+                    G.Notify($"Fare ${fare}{(tip > 0 ? $" + tip ${tip}" : "")}{(paid > fare + tip ? $" (honest-work bonus → ${paid})" : "")}. \"{Pick(Thanks)}\"", true);
                     carrying = false; NextPickup(G);
                 }
             }
@@ -298,32 +298,32 @@ namespace PhewaValley
             }
             return new Vector3(80 - 2.2f, 0, 40);
         }
-        static readonly string[] Board = { "Lakeside jane? Chito garnus, dai!", "Bazaar samma, please. I'm late for tuition.", "Hospital tira, bistarai hai, mero buba hunuhunchha.", "Ekdam chito! My bus to Kathmandu leaves soon." };
-        static readonly string[] Thanks = { "Dhanyabad! Here, keep the change.", "Ramro chalaunu bhayo, dai!", "Phone number dinus, I'll call you tomorrow too.", "Thank you! The radio song was nice." };
+        static readonly string[] Board = { "Cedar Lake Pier, please. The fish won't wait!", "Trade Days, please. I'm late opening my booth.", "The clinic, nice and easy. My daddy's riding with me.", "Step on it! My bus to Dallas leaves soon." };
+        static readonly string[] Thanks = { "Thank you kindly! Keep the change.", "Smooth driving, partner!", "Give me your number. I'll call you for a ride tomorrow too.", "Thank you! The radio song was nice." };
         static string Pick(string[] a) => a[Random.Range(0, a.Length)];
     }
 
-    // ───────────────────────── Samjhana: memories of 2000s Nepal ─────────────────────────
+    // ───────────────────────── Polaroids: hidden small-town memories ─────────────────────────
     public class Memories : MonoBehaviour
     {
         public static readonly (string id, Vector3 at, string title, string text)[] All =
         {
-            ("tv", new Vector3(22, 0, 18), "Sunday film", "The only TV in the tole. Sunday afternoon Hindi film, twenty people in one living room, the antenna turned by hand whenever the picture snowed."),
-            ("nokia", new Vector3(104, 0, 30), "The first mobile", "A Nokia with a torch on top. Rs 100 recharge cards scratched with a coin, and missed calls as a language of their own."),
-            ("waiwai", new Vector3(-56, 0, 116), "Crushed noodles", "Instant noodles crushed in the packet, masala shaken in, eaten on the walk home from school, crumbs everywhere."),
-            ("slc", new Vector3(184, 0, 96), "Result day", "SLC results printed in the newspaper. Whole families up before dawn, fingers running down columns of symbol numbers."),
-            ("candle", new Vector3(-216, 0, 30), "Homework by candlelight", "Load shedding at 6 PM. Homework by candlelight, wax dripping on the copy, and the cheer when the power came back."),
-            ("cricket", new Vector3(80, 0, 200), "Bandh-day cricket", "No traffic on bandh days, so the main road became a cricket pitch. A brick for the wicket, a plastic ball, endless arguments about LBW."),
-            ("cassette", new Vector3(344, 0, 96), "Pencil rewind", "Cassette tapes rewound with a pencil to save the walkman batteries. Every tape had a favourite song worn thin."),
-            ("kite", new Vector3(40, 0, 370), "Glass manja", "Dashain kites over Sarangkot. Manja coated with crushed glass, fingers cut, still shouting 'chet!' at every fallen kite."),
-            ("deusi", new Vector3(-120, 0, 186), "Deusi-bhailo", "Tihar nights going house to house singing deusi-bhailo, paid in sel roti, fruit and a few crisp rupees."),
-            ("videohall", new Vector3(260, 0, 40), "Video hall", "Rs 10 at the video hall. A ceiling fan that barely turned, a film everyone already knew by heart."),
-            ("penpal", new Vector3(-150, 0, 120), "Pen pals", "Greeting cards from the bookshop, pen-pal letters with stickers, and waiting weeks for a reply."),
-            ("microbus", new Vector3(0, 0, -150), "Standing room only", "A whole class squeezed into one micro bus, the conductor hanging out of the door shouting the route."),
-            ("hi5", new Vector3(140, 0, 72), "Profile songs", "Rs 20 an hour at the cyber. Messenger chats, a social profile with a song that played automatically, and printing photos you could not afford."),
-            ("lattu", new Vector3(56, 0, 22), "The iron tip", "Lattu tournaments in the courtyard. The iron tip sharpened on a stone, the string wound so tight it creaked."),
-            ("junkiri", new Vector3(-90, 0, 300), "A jar of light", "Junkiri caught in a glass jar by the paddy fields, watched for an hour, then let go before bedtime."),
-            ("kulfi", new Vector3(400, 0, 60), "The bell of the kulfi man", "A bicycle bell and 'Kulfi! Kulfi!' on a hot afternoon. Two rupees, and it melted down your wrist.")
+            ("tv", new Vector3(22, 0, 18), "Friday night lights", "The whole town in the bleachers, the band playing slightly off-key, and the scoreboard bulb that never quite worked."),
+            ("nokia", new Vector3(104, 0, 30), "The first flip phone", "A flip phone with a stubby antenna, prepaid minutes guarded like gold, and texting with T9 under the table."),
+            ("waiwai", new Vector3(-56, 0, 116), "Gas-station snacks", "Sunflower seeds and a cold soda from the Route 9 station on the walk home, shells spat all the way down the road."),
+            ("slc", new Vector3(184, 0, 96), "Graduation day", "Caps thrown on the football field, families in their Sunday best, and a pickup convoy honking down Main Street."),
+            ("candle", new Vector3(-216, 0, 30), "Storm-night candles", "Every spring storm took the power out. Board games by candlelight and a battery radio reading the tornado watch."),
+            ("cricket", new Vector3(80, 0, 200), "Street baseball", "A trash-can lid for home plate, a taped-up tennis ball, and endless arguments over whether it was fair or foul."),
+            ("cassette", new Vector3(344, 0, 96), "Mixtapes", "Mixtapes recorded off the radio, the DJ always talking over the first ten seconds of your favourite song."),
+            ("kite", new Vector3(40, 0, 370), "Kites on the ridge", "March wind on Water Tower Ridge, kites tangled in the power lines, and one cut string drifting all the way to the lake."),
+            ("deusi", new Vector3(-120, 0, 186), "Trick-or-treat", "Halloween on Oak Hollow's porches: pillowcases full of candy and the one house that gave out full-size bars."),
+            ("videohall", new Vector3(260, 0, 40), "The drive-in", "Five dollars a carload at the drive-in, the speaker hooked on the window, and a film everyone already knew by heart."),
+            ("penpal", new Vector3(-150, 0, 120), "Pen pals", "Letters to a pen pal three states away, stickers on the envelope, and weeks of waiting for a reply."),
+            ("microbus", new Vector3(0, 0, -150), "The school bus", "A whole grade on one yellow bus, the driver's mirror catching everything, and a back seat you had to earn."),
+            ("hi5", new Vector3(140, 0, 72), "The computer lab", "Thirty minutes on the library computer, a profile song that played automatically, and photos nobody could afford to print."),
+            ("lattu", new Vector3(56, 0, 22), "Spinning tops", "Spinning tops on the courthouse steps. The string wound so tight it creaked, the tip scuffed from a thousand throws."),
+            ("junkiri", new Vector3(-90, 0, 300), "A jar of light", "Fireflies caught in a mason jar down by the creek, watched for an hour, then let go before bedtime."),
+            ("kulfi", new Vector3(400, 0, 60), "The ice-cream truck", "That jingle on a hot afternoon, a dollar in your fist, and a rocket pop melting down your wrist.")
         };
         readonly Dictionary<string, GameObject> shown = new Dictionary<string, GameObject>(); Mesh mesh;
         public (string title, string text, float until) Popup;
@@ -337,44 +337,44 @@ namespace PhewaValley
             {
                 if (G.progress.memories.Contains(id)) continue;
                 float d = World.DistanceXZ(p, at.x, at.z); shown.TryGetValue(id, out var go);
-                if (d < 70 && go == null) { go = new GameObject($"Samjhana {id}"); go.transform.SetParent(transform, false); go.AddComponent<MeshFilter>().sharedMesh = mesh; go.AddComponent<MeshRenderer>().sharedMaterial = Materials.VertexLit; shown[id] = go; }
+                if (d < 70 && go == null) { go = new GameObject($"Polaroid {id}"); go.transform.SetParent(transform, false); go.AddComponent<MeshFilter>().sharedMesh = mesh; go.AddComponent<MeshRenderer>().sharedMaterial = Materials.VertexLit; shown[id] = go; }
                 else if (d >= 80 && go != null) { Destroy(go); shown.Remove(id); continue; }
                 if (go == null) continue;
                 go.transform.position = new Vector3(at.x, World.TerrainHeight(at.x, at.z) + 1.3f + Mathf.Sin(Time.time * 2 + at.x) * .15f, at.z); go.transform.Rotate(0, 90 * Time.deltaTime, 0);
                 if (d < 1.8f && !G.player.InCar)
                 {
                     G.progress.memories.Add(id); Destroy(go); shown.Remove(id); int paid = G.progress.Pay(5); G.progress.reputation += 1;
-                    Popup = (title, text, Time.time + 9); G.Notify($"Samjhana found ({G.progress.memories.Count}/{All.Length}): {title}  +Rs {paid}", true); G.Save();
-                    if (G.progress.memories.Count == All.Length) G.Notify("Every memory of the valley found. Khusi lagyo!", true);
+                    Popup = (title, text, Time.time + 9); G.Notify($"Polaroid found ({G.progress.memories.Count}/{All.Length}): {title}  +${paid}", true); G.Save();
+                    if (G.progress.memories.Count == All.Length) G.Notify("Every Polaroid found. Aurora has almost no secrets left from you.", true);
                 }
             }
         }
     }
 
-    // ───────────────────────── Lok Katha: folk tales at heritage sites ─────────────────────────
+    // ───────────────────────── Historical markers: local legends ─────────────────────────
     // Black Myth: Wukong builds its world on local folklore and real heritage architecture. Here the
-    // valley's temples, stupa and chautari carry carved stone tablets (shila-lekh) that tell
-    // Nepali legends. A tall bamboo pole of prayer flags marks each one so it can be spotted from afar.
+    // town's courthouse, cemetery hill, ridge and lake carry Texas historical markers that tell
+    // local legends, the 1897 airship above all. A flagpole marks each one so it can be spotted from afar.
     public class Folklore : MonoBehaviour
     {
         public static readonly (string id, Vector3 at, string title, string text)[] All =
         {
-            ("talbarahi", new Vector3(404, 0, 50), "The flood of Tal Barahi",
-             "Long ago a goddess came to a rich village in the shape of a ragged old woman, asking for food during a feast. Everyone turned her away except one poor couple, who shared what little they had. She warned them to run to the hill that night. By morning the rain had drowned the village, and the water never left. That is Phewa Tal, and her temple still sits on its island."),
-            ("kasthamandap", new Vector3(36, 0, 56), "A temple from one tree",
-             "The old pavilion at the heart of Kathmandu was said to be built from the wood of a single sal tree, given by a god who had been caught in disguise at a chariot festival. The city took its name from it: kastha, wood; mandap, pavilion. The pagodas of every Durbar Square remember that story."),
-            ("jyajima", new Vector3(-110, 0, 204), "The poultry woman's stupa",
-             "A poor woman who kept hens asked the king for as much land as a buffalo hide could cover, to build a stupa. He laughed and agreed. She cut the hide into one thin strip and laid it in a great circle. The king had given his word, so the stupa rose. Turn the wheels clockwise when you pass, as she would have."),
-            ("lakhey", new Vector3(96, 0, 22), "Lakhey, the dancing demon",
-             "Lakhey was a demon who fell in love with a girl of the city and took human form to be near her. When he was found out, the people did not drive him away; they asked him to guard their children instead. At Indra Jatra he still dances through the streets with his red face and wild hair, and children run screaming and laughing."),
-            ("gaijatra", new Vector3(-142, 0, 114), "Why Gai Jatra makes you laugh",
-             "A queen could not stop grieving for her son. The king asked every family that had lost someone that year to parade a cow through the city, so she would see she was not alone, and promised a reward to anyone who could make her smile. Jokes, costumes and satire filled the streets, and she laughed. Gai Jatra has been a day of mourning and mischief ever since."),
-            ("chautari", new Vector3(60, 0, 68), "The pipal and the bar",
-             "Every chautari is a gift. A family builds the stone platform in memory of someone they lost, so tired porters can rest their doko in the shade. The pipal and the bar trees planted together are married in a small ceremony, and nobody may cut them. Sit for a while: that is what it was built for."),
-            ("machhapuchhre", new Vector3(48, 0, 346), "The mountain no one stands on",
-             "Machhapuchhre, the fish-tail peak above Pokhara, is sacred to Shiva. A climbing team in 1957 stopped just below the summit out of respect, and the mountain was closed to climbers soon after. Its top has never been stood on. People say it is better that way."),
-            ("bhimsen", new Vector3(-208, 0, 48), "Bhimsen of the traders",
-             "Bhimsen, the strongest of the Pandava brothers, became the god of traders and travelling merchants. Newar shopkeepers from Kathmandu to Lhasa kept his image near the scales, so that every weight would be honest and every journey would come home safely."),
+            ("talbarahi", new Vector3(404, 0, 50), "The lights over Cedar Lake",
+             "Fishermen have reported soft, drifting lights above Cedar Lake for over a century. Some say marsh gas. Some say it is the airship's lantern, still looking for a place to land. On still nights the whole pier goes quiet and watches."),
+            ("kasthamandap", new Vector3(36, 0, 56), "The courthouse built twice",
+             "Aurora's first courthouse burned in 1891. The town rebuilt it in limestone hauled by ox cart from the Red Mesa quarry, and every family that helped carved an initial into the cornerstone. Look closely: the stones are still signed."),
+            ("jyajima", new Vector3(-110, 0, 204), "The airship of 1897",
+             "One April morning in 1897, the story goes, a cigar-shaped airship struck the windmill on a judge's farm and burst apart. The town buried its lone pilot up on this hill. Historians call it a newspaper hoax. Aurora still leaves flowers."),
+            ("lakhey", new Vector3(96, 0, 22), "The ghost light of Route 9",
+             "Drivers on old Route 9 tell of a single headlight that follows them to the county line and vanishes at the cattle guard. Locals say it is a mail rider who never finished his last route."),
+            ("gaijatra", new Vector3(-142, 0, 114), "The flood of 1908",
+             "When Cedar Creek jumped its banks in 1908, all of Oak Hollow spent three nights on the courthouse steps. Neighbours who had not spoken in years shared blankets and coffee. The town still holds a supper every anniversary."),
+            ("chautari", new Vector3(60, 0, 68), "The live oak promise",
+             "The great live oak on the square was planted by the town's first schoolteacher in 1872. Couples still make their promises beneath it, and nobody, not even the highway department, has ever been allowed to cut a branch."),
+            ("machhapuchhre", new Vector3(48, 0, 346), "The water tower that sang",
+             "In the dry summer of 1956 the new water tower on the ridge began to hum on windy nights. Engineers blamed the seams. Children swore it was singing. Come up when the wind is right and listen."),
+            ("bhimsen", new Vector3(-208, 0, 48), "First Monday Trade Days",
+             "Trade Days began in the 1870s, when ranchers drove cattle into the county seat on the first Monday of the month. The cattle are long gone, but the handshake deals, the boots and the barbecue never left."),
         };
 
         public (string title, string text, float until) Popup;
@@ -382,21 +382,27 @@ namespace PhewaValley
 
         public void Build()
         {
-            var stone = new Color(.42f, .41f, .38f); var bamboo = new Color(.62f, .55f, .36f);
+            // A Texas historical marker: a dark cast plaque with silver lettering on a post, and a tall
+            // flagpole beside it flying a red, white and blue flag so it can be spotted from afar.
+            var plaque = new Color(.08f, .09f, .1f); var silver = new Color(.78f, .8f, .82f); var post = new Color(.3f, .31f, .33f);
+            var red = new Color(.72f, .1f, .12f); var blue = new Color(.05f, .16f, .45f); var white = new Color(.93f, .93f, .9f);
             foreach (var (id, at, title, _) in All)
             {
                 float y = World.TerrainHeight(at.x, at.z);
                 var g = new MeshBuilder();
-                g.Box(0, .12f, 0, .7f, .12f, .45f, stone * .85f, new Surface(.95f));            // plinth
-                g.Box(0, .85f, 0, .45f, .65f, .1f, stone, new Surface(.9f));                    // carved slab
-                g.Pyramid(0, 1.5f, 0, .45f, .3f, .1f, stone * 1.1f, new Surface(.9f));           // gable top
-                g.Box(0, 1.05f, -.11f, .32f, .02f, .01f, stone * .6f, new Surface(.9f));        // inscription lines
-                g.Box(0, .9f, -.11f, .32f, .02f, .01f, stone * .6f, new Surface(.9f));
-                g.Box(0, .75f, -.11f, .32f, .02f, .01f, stone * .6f, new Surface(.9f));
-                g.Cylinder(1.4f, 4.5f, .6f, .06f, 4.5f, bamboo, new Surface(.7f), 6);          // tall lingdar pole
-                g.PrayerFlags(new Vector3(1.4f, 8.8f, .6f), new Vector3(-1.6f, .3f, 2.2f), .4f, .45f);
-                g.PrayerFlags(new Vector3(1.4f, 8.8f, .6f), new Vector3(3.8f, .3f, -1.2f), .4f, .45f);
-                var go = new GameObject($"Lok Katha {id}"); go.transform.SetParent(transform, false); go.transform.position = new Vector3(at.x, y, at.z);
+                g.Box(0, .55f, 0, .05f, .55f, .05f, post, Surface.Metal);                          // post
+                g.Box(0, 1.35f, 0, .42f, .34f, .04f, plaque, new Surface(.5f, .6f));               // plaque
+                g.Box(0, 1.35f, -.045f, .4f, .32f, .005f, silver, new Surface(.4f, .8f));          // raised rim
+                g.Box(0, 1.35f, -.05f, .38f, .3f, .005f, plaque, new Surface(.5f, .6f));
+                g.Cylinder(0, 1.56f, -.06f, .07f, .01f, silver, new Surface(.4f, .8f), 10);         // the star seal
+                for (int i = 0; i < 5; i++) g.Box(0, 1.42f - i * .07f, -.058f, .3f - (i == 0 ? .1f : 0), .012f, .004f, silver, new Surface(.4f, .8f)); // lettering
+                g.Cylinder(1.4f, 4.5f, .6f, .05f, 4.5f, silver, Surface.Metal, 8);                  // flagpole
+                g.Sphere(1.4f, 9.05f, .6f, .09f, .09f, .09f, new Color(.85f, .7f, .3f), Surface.Metal, 8); // gold finial
+                g.Box(2.2f, 8.55f, .6f, .75f, .16f, .01f, white, new Surface(.8f));                // flag: white over red, blue hoist
+                g.Box(2.2f, 8.23f, .6f, .75f, .16f, .01f, red, new Surface(.8f));
+                g.Box(1.72f, 8.39f, .6f, .27f, .32f, .012f, blue, new Surface(.8f));
+                g.Box(1.72f, 8.39f, .59f, .07f, .07f, .004f, white, new Surface(.8f));
+                var go = new GameObject($"Historical marker {id}"); go.transform.SetParent(transform, false); go.transform.position = new Vector3(at.x, y, at.z);
                 go.AddComponent<MeshFilter>().sharedMesh = g.Build(id); go.AddComponent<MeshRenderer>().sharedMaterial = Materials.VertexLit;
                 stones.Add(go);
             }
@@ -414,8 +420,8 @@ namespace PhewaValley
                 if (!G.progress.tales.Contains(id))
                 {
                     G.progress.tales.Add(id); int paid = G.progress.Pay(10); G.progress.reputation += 1;
-                    G.Notify($"Lok Katha learned ({G.progress.tales.Count}/{All.Length}): {title}  +Rs {paid}", true); G.Save();
-                    if (G.progress.tales.Count == All.Length) G.Notify("You know every tale of the valley. Hajurba would be proud.", true);
+                    G.Notify($"Historical marker read ({G.progress.tales.Count}/{All.Length}): {title}  +${paid}", true); G.Save();
+                    if (G.progress.tales.Count == All.Length) G.Notify("You know every legend in the county. The historical society would be proud.", true);
                 }
             }
         }

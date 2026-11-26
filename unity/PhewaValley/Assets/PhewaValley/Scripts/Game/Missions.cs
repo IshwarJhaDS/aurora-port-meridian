@@ -26,7 +26,7 @@ namespace PhewaValley
         public bool Accept(string id)
         {
             var def = Definition(id); var old = progress.Mission(id);
-            if (def == null || !Unlocked(id)) { notify("Build more reputation in the tole first.", false); return false; }
+            if (def == null || !Unlocked(id)) { notify("Build a little more reputation around town first.", false); return false; }
             if (id == "cafe" && (progress.minutes < 420 || progress.minutes >= 1320)) { notify("Tea shop shifts run from 07:00 to 22:00.", false); return false; }
             if (old?.status == "active") { progress.tracked = id; Changed?.Invoke(); return true; }
             if (old?.status == "completed" && !def.repeatable) { notify("You have already completed this story.", false); return false; }
@@ -66,7 +66,7 @@ namespace PhewaValley
                 if (step.kind == "work") match = kind == "work" && target == step.target && place == "cafe";
                 if (step.kind == "voices" && kind == "talk" && step.targets.Contains(target))
                 {
-                    if (!state.flags.Contains(target)) { state.flags.Add(target); notify($"Voices of the tole · {state.flags.Count}/3", false); progressed = true; }
+                    if (!state.flags.Contains(target)) { state.flags.Add(target); notify($"Voices of Aurora · {state.flags.Count}/3", false); progressed = true; }
                     match = step.targets.All(x => state.flags.Contains(x));
                 }
                 if (!match) continue;
@@ -84,7 +84,7 @@ namespace PhewaValley
             var def = Definition(state.id); state.status = "completed";
             int cycle = def.repeatable ? (state.id == "courier" ? progress.courierCycle++ : progress.jobCount++) : 0;
             float before = progress.cash; progress.Reward($"mission:{state.id}:{cycle}", def.reward, def.reputation);
-            notify($"Completed · {def.title}   +Rs {Mathf.RoundToInt(progress.cash - before)}   +{def.reputation} reputation", true);
+            notify($"Completed · {def.title}   +${Mathf.RoundToInt(progress.cash - before)}   +{def.reputation} reputation", true);
         }
 
         public void Update(float dt, Vector3 player, bool canAct)
@@ -97,7 +97,7 @@ namespace PhewaValley
                 if (state.id == "cafe" && canAct)
                 {
                     state.remaining -= dt;
-                    if (state.remaining <= 0) { progress.missions.Remove(state); notify("The tea shop shift ended. Talk to Laxman dai to try another shift.", false); progress.Save(); Changed?.Invoke(); }
+                    if (state.remaining <= 0) { progress.missions.Remove(state); notify("The diner shift ended. Talk to Earl to try another shift.", false); progress.Save(); Changed?.Invoke(); }
                 }
             }
         }

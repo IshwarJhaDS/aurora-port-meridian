@@ -120,7 +120,7 @@ namespace PhewaValley
             {
                 // Yellow STD/ISD telephone booth on the corner.
                 g.Box(12.2f, 1.15f, 14, .55f, 1.15f, .55f, C(.9f, .72f, .08f), new Surface(.5f)); g.Box(12.2f, 1.4f, 14 + .56f, .4f, .5f, .01f, C(.1f, .15f, .2f), new Surface(.2f, .4f));
-                result.signs.Add(new SignInfo { position = new Vector3(12.2f, 2.45f, 14 + .58f), yaw = 0, text = "STD · ISD", ink = C(.6f, .05f, .05f), size = .55f });
+                result.signs.Add(new SignInfo { position = new Vector3(12.2f, 2.45f, 14 + .58f), yaw = 0, text = "PAY PHONE", ink = C(.6f, .05f, .05f), size = .55f });
             }
             if (cx == 1 && cz == 0)
             {
@@ -130,7 +130,7 @@ namespace PhewaValley
                 g.Box(44, 3.65f, 61.5f, 2.4f, .08f, 2.6f, C(.4f, .4f, .38f), new Surface(.5f, .5f));
                 g.Box(44, 1.7f, 59.33f, 1.4f, .7f, .02f, C(.75f, .82f, .85f), new Surface(.05f, .9f)); g.Box(44, 1.15f, 59.45f, 1.6f, .04f, .18f, C(.35f, .22f, .12f));
                 g.Box(44, 4.15f, 64.0f, 2.3f, .42f, .05f, C(.1f, .3f, .65f));
-                result.signs.Add(new SignInfo { position = new Vector3(44, 4.15f, 64.06f), yaw = 0, text = "HARI SALON  हरि सैलुन", ink = C(.98f, .95f, .85f), size = .7f });
+                result.signs.Add(new SignInfo { position = new Vector3(44, 4.15f, 64.06f), yaw = 0, text = "HANK'S BARBERSHOP", ink = C(.98f, .95f, .85f), size = .7f });
                 result.colliders.Add(Col("salon-back", 44, 1.8f, 59.2f, 2.2f, 1.8f, .15f));
                 if (!replaced.Contains("salon_chair")) { g.Box(44, .55f, 61.4f, .35f, .08f, .35f, C(.6f, .08f, .08f)); g.Box(44, .9f, 61.75f, .35f, .35f, .06f, C(.6f, .08f, .08f)); g.Cylinder(44, .25f, 61.4f, .12f, .25f, C(.7f, .7f, .7f), Surface.Metal); }
                 if (!replaced.Contains("cassette")) { g.Box(45.6f, 1.32f, 60.4f, .22f, .11f, .07f, C(.6f, .6f, .62f), Surface.Metal); g.Box(13.4f, .82f, 55, .22f, .11f, .07f, C(.6f, .6f, .62f), Surface.Metal); }

@@ -355,7 +355,7 @@ namespace PhewaValley
             figure.Then("dive", 1.75f, 2.71f, .9f, Act.PinXZ | Act.WhileMoving | Act.NoPlant);       // the end of the roll: getting back up
             figure.Then("complain_02", .4f, 3.2f, 1.1f, Act.None);                                  // shaking a fist at the driver
             }
-            Game.Instance?.Notify("Oi! Herera chalau, dai! (Watch where you drive!)", false);
+            Game.Instance?.Notify("Hey! Watch where you're driving, partner!", false);
         }
 
         void UpdateKnocked(float dt)

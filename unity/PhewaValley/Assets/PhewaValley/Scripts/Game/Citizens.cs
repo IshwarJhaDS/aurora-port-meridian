@@ -90,9 +90,9 @@ namespace PhewaValley
         Transform player; Func3 carSpeed; SeededRandom random = new SeededRandom(811);
         public delegate (Vector3 position, float speed) Func3();
 
-        static readonly string[] Female = { "Sita", "Sarita", "Pema", "Anita", "Kabita", "Dolma", "Sunita", "Pratima" }, Male = { "Ram", "Hari", "Bishal", "Suman", "Prakash", "Dawa", "Rajesh", "Nabin" };
-        static readonly string[] Last = { "Shrestha", "Gurung", "Tamang", "Magar", "Adhikari", "Rai", "Karki", "Bajracharya" };
-        static readonly string[] Jobs = { "Office worker", "Shopkeeper", "Nurse", "Courier", "Boatman", "Student", "Trekking guide", "Tailor" };
+        static readonly string[] Female = { "Maria", "Sarah", "Jessica", "Ana", "Brittany", "Lupe", "Kayla", "Dolores" }, Male = { "Jose", "Bobby", "Travis", "Luis", "Wade", "Dale", "Ray", "Hector" };
+        static readonly string[] Last = { "Garcia", "Miller", "Nguyen", "Hernandez", "Johnson", "Patel", "Brooks", "Ramirez" };
+        static readonly string[] Jobs = { "Office worker", "Shopkeeper", "Nurse", "Courier", "Fishing guide", "Student", "Rancher", "Mechanic" };
         static readonly Color[] Skins = { new Color(.58f, .36f, .23f), new Color(.45f, .27f, .16f), new Color(.66f, .46f, .31f), new Color(.52f, .33f, .21f) };
         static readonly Color[] Outfits = { new Color(.12f, .22f, .3f), new Color(.35f, .19f, .12f), new Color(.26f, .29f, .14f), new Color(.25f, .17f, .3f), new Color(.55f, .08f, .12f), new Color(.57f, .44f, .25f) };
         static readonly Color[] Topis = { new Color(.42f, .1f, .09f), new Color(.04f, .04f, .045f), new Color(.22f, .14f, .3f) };

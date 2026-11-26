@@ -25,7 +25,7 @@ namespace PhewaValley
             RenderSettings.defaultReflectionMode = UnityEngine.Rendering.DefaultReflectionMode.Skybox;
 
             var holder = Resources.Load<PostFXResources>("PhewaPostFX");
-            if (holder == null || holder.resources == null) { Apply(quality); Debug.LogWarning("[graphics] Post-processing resources missing: use Phewa Valley â–¸ Repair project setup."); return; }
+            if (holder == null || holder.resources == null) { Apply(quality); Debug.LogWarning("[graphics] Post-processing resources missing: use Phewa Valley ▸ Repair project setup."); return; }
             layer = cam.gameObject.AddComponent<PostProcessLayer>(); layer.Init(holder.resources);
             layer.volumeLayer = 1 << 0; layer.volumeTrigger = cam.transform; layer.antialiasingMode = PostProcessLayer.Antialiasing.SubpixelMorphologicalAntialiasing;
 
@@ -41,7 +41,7 @@ namespace PhewaValley
             Apply(quality);
         }
 
-        /// <summary>0 Performance Â· 1 Balanced (default) Â· 2 Cinematic.</summary>
+        /// <summary>0 Performance · 1 Balanced (default) · 2 Cinematic.</summary>
         public void Apply(int q)
         {
             // Four presets (Low · Medium · High · Ultra). Lens fringing stays off and grain is reserved for the B&W film look.

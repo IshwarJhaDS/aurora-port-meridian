@@ -83,17 +83,17 @@ export function terrainHeight(x, z) {
 
 // Place ids are stable save-game keys; names and descriptions carry the setting.
 export const POIS = Object.freeze([
-  { id: 'plaza', name: 'Durbar Square', kind: 'community', x: 40, z: 40, description: 'The old palace square, its pagoda, and the heart of the tole.' },
-  { id: 'cafe', name: 'Himalayan Chiya Pasal', kind: 'work', x: 104, z: 40, description: 'A busy tea shop. Brew milk chiya, pack momos and chat with Laxman dai.', open: [7, 22] },
-  { id: 'clinic', name: 'Valley Health Post', kind: 'clinic', x: -56, z: 106, description: 'Dr. Anjali is waiting for essential medicine deliveries.', open: [6, 23] },
-  { id: 'depot', name: 'Sajha Courier', kind: 'work', x: 184, z: 106, description: 'Pick up a parcel and earn an honest delivery fee.', open: [0, 24] },
-  { id: 'harbor', name: 'Ghat Workshop', kind: 'work', x: 344, z: 106, description: 'Sanjay dai fixes boats, wiring and anything else by the ghats.', open: [6, 22] },
-  { id: 'warehouse', name: 'Godam 08', kind: 'story', x: 344, z: -56, description: 'There is more to a missing shipment than a misplaced label.' },
-  { id: 'market', name: 'Asan Haat Bazaar', kind: 'shop', x: -216, z: 40, description: 'Spices, brass pots, fresh vegetables and every bit of neighborhood gossip.' },
-  { id: 'park', name: 'Shanti Stupa Garden', kind: 'park', x: -120, z: 200, description: 'Walk clockwise around the stupa and spin the prayer wheels.' },
-  { id: 'lookout', name: 'Sarangkot Viewpoint', kind: 'vista', x: 40, z: 360, description: 'Climb the south road for the Himalaya at sunrise and the valley below.' },
-  { id: 'waterfront', name: 'Phewa Ghat', kind: 'vista', x: 410, z: 40, description: 'Painted doongas, still water and the mountains reflected at dusk.' },
-  { id: 'garage', name: 'Valley Motorworks', kind: 'garage', x: 104, z: -56, description: 'Your car is parked near Durbar Square.' }
+  { id: 'plaza', name: 'Courthouse Square', kind: 'community', x: 40, z: 40, description: 'The old limestone courthouse, its clock tower, and the heart of Aurora.' },
+  { id: 'cafe', name: 'Bluebonnet Diner', kind: 'work', x: 104, z: 40, description: 'Neon sign, bottomless coffee and pecan pie. Earl always needs a hand at the counter.', open: [7, 22] },
+  { id: 'clinic', name: 'Prairie Rose Clinic', kind: 'clinic', x: -56, z: 106, description: 'Dr. Annie Shaw is waiting on an essential medicine delivery.', open: [6, 23] },
+  { id: 'depot', name: 'Lone Star Courier', kind: 'work', x: 184, z: 106, description: 'Pick up a parcel and earn an honest delivery fee.', open: [0, 24] },
+  { id: 'harbor', name: 'Lakeside Boat Works', kind: 'work', x: 344, z: 106, description: 'Sam Rourke fixes outboards, wiring and anything else on the water.', open: [6, 22] },
+  { id: 'warehouse', name: 'Grain Elevator No. 8', kind: 'story', x: 344, z: -56, description: 'There is more to a missing shipment than a misplaced label.' },
+  { id: 'market', name: 'Oak Hollow Trade Days', kind: 'shop', x: -216, z: 40, description: 'Boots, brisket, old records and every bit of town gossip, every Saturday.' },
+  { id: 'park', name: 'Cemetery Hill', kind: 'park', x: -120, z: 200, description: 'A live-oak hill above town. Locals say the airship pilot of 1897 is buried up here.' },
+  { id: 'lookout', name: 'Water Tower Ridge', kind: 'vista', x: 40, z: 360, description: 'Take the ridge road to the water tower for the whole town and the lake at sunset.' },
+  { id: 'waterfront', name: 'Cedar Lake Pier', kind: 'vista', x: 410, z: 40, description: 'Fishing boats, still water, and strange lights over the lake on certain nights.' },
+  { id: 'garage', name: 'Route 9 Motors', kind: 'garage', x: 104, z: -56, description: 'Your pickup is parked near Courthouse Square.' }
 ]);
 export const poiById = id => POIS.find(p => p.id === id);
 export const poiPosition = id => { const p = poiById(id); if (!p) throw new Error(`Unknown place: ${id}`); return new Vec3(p.x, terrainHeight(p.x, p.z), p.z); };

@@ -17,14 +17,14 @@ namespace PhewaValley
         static readonly (string id, string customer, string location, string story, string greeting, string thanks,
             float x, float z, int reward, int reputation, float timeLimit)[] Starter =
         {
-            ("candy-01", "Lila Patel", "Bluebonnet Village", "Your first candy parcel is for a village picnic. Lila has promised to share it with the children after school.", "The whole lane has been waiting for the candy cart.", "The kids say this is the best delivery in the valley!", 40, 360, 85, 1, 0),
+            ("candy-01", "Lila Patel", "Bluebonnet Village", "Your first candy parcel is for a village picnic. Lila has promised to share it with the children after school.", "The whole lane has been waiting for the candy cart.", "The kids say this is the best delivery in the county!", 40, 360, 85, 1, 0),
             ("candy-02", "Mateo Ruiz", "Cedar Lake Cabin", "Mateo is repairing his fishing boat and asked for a box of caramel chews to keep the crew cheerful.", "You made it across town before the afternoon breeze.", "These will be perfect for the boat crew. Thanks, courier!", 410, 40, 105, 2, 150),
             ("candy-03", "Nora Kim", "Oak Hollow Market", "Nora runs a tiny fruit stall. She is adding cinnamon candy to her family recipe and needs a fresh sample.", "I saved the best place on the counter for your parcel.", "The cinnamon candy is a hit already. Come by again!", -216, 40, 115, 2, 0),
             ("candy-04", "Ravi Singh", "Bluebonnet River Crossing", "A bridge crew is working late on the river road. Ravi ordered a tin of peppermints for the night shift.", "The bridge crew could use a little sweetness tonight.", "The whole crew says thank you. That was a tricky route.", 320, 270, 145, 3, 240),
             ("candy-05", "Elena Torres", "Red Mesa Lodge", "Elena manages a mountain lodge and wants a welcome basket for hikers reaching the ridge.", "The lodge guests have been asking about the local candy.", "The hikers found the basket right as the sun came out.", 120, 430, 165, 3, 0),
             ("candy-06", "Benji Walker", "Shoreline Cabin", "Benji's family is celebrating their first summer at Cedar Lake. A box of fruit drops is the surprise dessert.", "We can see the lake from the porch. What a day for a delivery.", "The kids are already choosing their favorite colors. Much appreciated!", 410, 190, 175, 4, 210),
             ("candy-07", "Asha Rai", "Tycoon Estate Gate", "Asha works at the old candy factory and has a private invitation for the estate. The gold gate is rarely opened for couriers.", "The tycoon's staff said to expect a careful delivery.", "A perfect box. The gatekeeper even smiled at a courier.", 112, 520, 240, 5, 0),
-            ("candy-08", "Victor Vale", "Summit Candy Mansion", "The candy tycoon himself ordered a tasting box. A flawless delivery could earn you a place among the valley's famous couriers.", "You reached the summit. The tycoon is ready for the tasting.", "Impressive work. You have the instincts of a famous courier.", 280, 520, 360, 8, 300)
+            ("candy-08", "Victor Vale", "Summit Candy Mansion", "The candy tycoon himself ordered a tasting box. A flawless delivery could earn you a place among the county's famous couriers.", "You reached the summit. The tycoon is ready for the tasting.", "Impressive work. You have the instincts of a famous courier.", 280, 520, 360, 8, 300)
         };
 
         public MissionManager(Game game) { this.game = game; }
@@ -270,7 +270,7 @@ namespace PhewaValley
             int reward = job.reward + qualityTip + speedTip;
             int reputation = job.reputation + (state.quality >= 85 ? 1 : 0);
             game.economy.AwardDelivery($"delivery:{job.id}", reward, reputation);
-            game.Notify($"{job.customer}: {job.thanks} · quality {state.quality}% · tip Rs {qualityTip + speedTip}", false);
+            game.Notify($"{job.customer}: {job.thanks} · quality {state.quality}% · tip ${qualityTip + speedTip}", false);
             Save();
         }
 

@@ -15,7 +15,7 @@ namespace PhewaValley
         public MissionManager candyMissions; public EconomyManager economy;
         public Citizens citizens; public PlayerController player; public CarController car; public CameraRig rig;
         public DayNight dayNight; public AudioDirector audioDirector; public Activities activities; public StreetLife streetLife; public CinematicLook look; public Protagonists heroes; public StreetEvents events; public CarRadio radio; public PassengerJob job; public Memories memories; public Folklore folklore; Activity nearActivity; float lastMinutes = -1; bool lastPowerCut; public ChunkStreamer streamer; public ModelLibrary models; public GameUI ui; public WaterSystem water;
-        public bool Ready { get; private set; } public bool Started { get; private set; } public string LoadingText = "Preparing the valley…";
+        public bool Ready { get; private set; } public bool Started { get; private set; } public string LoadingText = "Rolling into town…";
         public (Interaction kind, string label, string target) interaction;
         public Vector3? navTarget; public string navLabel, navId;
         public (string action, float time, float duration)? work; public (string target, float time, float duration)? hold;
@@ -100,13 +100,16 @@ namespace PhewaValley
         }
 
         /// <summary>Automated check: enters the valley, frames Durbar Square, saves a screenshot and quits.</summary>
-        public float SmokeMinutes = 9 * 60 + 30; bool smokeTest; readonly List<Figure> lineup = new List<Figure>();
+        public float SmokeMinutes = 9 * 60 + 30; bool smokeTest;
+        /// <summary>True while an automated smoke test drives the game (stray key presses are ignored).</summary>
+        public bool SmokeTesting => smokeTest; readonly List<Figure> lineup = new List<Figure>();
         System.Collections.IEnumerator SmokeTest(string file)
         {
             smokeTest = true;
             // Optional test framing: -phewa-time 20.5 -phewa-day 2 -phewa-at x z yaw -phewa-play lattu
             var args = System.Environment.GetCommandLineArgs(); string Arg(string name, int k = 1) { int i = System.Array.IndexOf(args, name); return i >= 0 && i + k < args.Length ? args[i + k] : null; }
             float F(string s) => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture);
+            if (Arg("-phewa-title") != null) { yield return new WaitForSecondsRealtime(3); ScreenCapture.CaptureScreenshot(file); yield return new WaitForSecondsRealtime(1.5f); Debug.Log("[smoke] ok title screen"); Application.Quit(); yield break; }
             Begin(); progress.minutes = Arg("-phewa-time") != null ? F(Arg("-phewa-time")) * 60 : SmokeMinutes; lastMinutes = progress.minutes;
             if (Arg("-phewa-day") != null) progress.day = int.Parse(Arg("-phewa-day"));
             if (Arg("-phewa-graphics") != null) { progress.graphics = int.Parse(Arg("-phewa-graphics")); look.Apply(progress.graphics); }
@@ -158,10 +161,11 @@ namespace PhewaValley
             if (Arg("-phewa-dive") != null) { player.diveNow = true; yield return new WaitForSeconds(F(Arg("-phewa-dive"))); }
             if (Arg("-phewa-knock") != null) { player.Knock(-player.transform.forward * 9); yield return new WaitForSeconds(F(Arg("-phewa-knock"))); }
             if (Arg("-phewa-jump") != null) { player.jumpNow = true; yield return new WaitForSeconds(F(Arg("-phewa-jump"))); }
+            if (Arg("-phewa-panel") != null) ui.OpenPanel(Arg("-phewa-panel")); // opened last: panels can pause game time
             yield return null; yield return null;
             if (Arg("-phewa-render-camera") != null) CaptureCamera(file);
             else ScreenCapture.CaptureScreenshot(file);
-            yield return new WaitForSeconds(1.5f);
+            yield return new WaitForSecondsRealtime(1.5f);
             if ((data.audio?.music?.Length ?? 0) > 0)
                 Debug.Log($"[smoke] audio ambience={audioDirector.LoadedAmbience}/{data.audio.ambience.Length} scores={audioDirector.LoadedScores}/{data.audio.music.Length} effects={audioDirector.LoadedEffects}/{data.audio.effects.Length}");
             Debug.Log($"[smoke] player speed={player.Speed:0.00} airborne={player.figure.Airborne} grounded={player.body.isGrounded} y={player.transform.position.y:0.00}");
@@ -218,7 +222,7 @@ namespace PhewaValley
             var floor = new GameObject("Safety floor"); floor.transform.SetParent(transform, false); floor.transform.position = new Vector3(289, -8, 40); floor.AddComponent<BoxCollider>().size = new Vector3(1542, 1, 1440);
         }
 
-        public void Begin() { if (!Ready) return; Started = true; audioDirector?.Effect("ui_confirm", .4f); Notify("Swagatam! Welcome to Phewa Valley. Maya didi is waiting in Durbar Square.", false); }
+        public void Begin() { if (!Ready) return; Started = true; audioDirector?.Effect("ui_confirm", .4f); Notify("Welcome to Aurora, Texas. Maya is waiting for you on Courthouse Square.", false); }
 
         public void Notify(string text, bool success) { ui.Toast(text, success); if (success) audioDirector?.Effect("success"); }
 
@@ -262,7 +266,7 @@ namespace PhewaValley
             var damaged = RepairLamps().Where(id => !progress.repaired.Contains(id)).ToList();
             dayNight.Tick(progress.minutes, progress.day, p, streamer.lamps.Values, damaged);
             look.film = progress.film; look.Tick(dayNight.Night, dayNight.Rain, p, progress.minutes, dayNight.PowerCut);
-            if (Started && dayNight.PowerCut != lastPowerCut) Notify(dayNight.PowerCut ? $"Batti gayo! Load shedding until {dayNight.PowerCutUntil}. Light a candle…" : "Batti aayo! The power is back.", false);
+            if (Started && dayNight.PowerCut != lastPowerCut) Notify(dayNight.PowerCut ? $"Storm knocked the power out until {dayNight.PowerCutUntil}. Find a flashlight…" : "Power's back on across town.", false);
             lastPowerCut = dayNight.PowerCut;
             audioDirector.Enabled = progress.ambience;
             audioDirector.Tick(World.DistrictAt(p.x, p.z).id, p, dayNight.Rain, dayNight.Night, Paused);
@@ -287,7 +291,7 @@ namespace PhewaValley
             if (Input.GetKeyDown(KeyCode.G) && !player.InCar && activities.Current == null) NextEmote();
             if (Input.GetKeyDown(KeyCode.B) && !player.InCar && activities.Current == null) candyMissions.DropPackage();
             WaveAtFriends();
-            if (Input.GetKeyDown(KeyCode.R)) { car.Recover(player.transform.position); Notify("Your Maruti is ready on the nearest road.", false); }
+            if (Input.GetKeyDown(KeyCode.R)) { car.Recover(player.transform.position); Notify("Your pickup is waiting on the nearest road.", false); }
             if (Input.GetKeyDown(KeyCode.H) && player.InCar) audioDirector.Effect("bus_horn");
         }
 
@@ -342,7 +346,7 @@ namespace PhewaValley
             if (cafe?.status == "active" && World.DistanceXZ(p, data.PoiPosition("cafe")) < 7) { var steps = missions.Steps("cafe"); return (Interaction.Work, cafe.step < steps.Length ? steps[cafe.step].text : "Tea shop counter", null); }
             var c = citizens.Nearest(p); if (c) return (Interaction.Talk, $"Talk to {c.displayName}", c.Id);
             nearActivity = activities.Near(p); if (nearActivity != null) return (Interaction.Activity, nearActivity.Prompt, nearActivity.id);
-            if (World.DistanceXZ(p, car.transform.position) < 4) return (Interaction.EnterCar, "Drive your Maruti", null);
+            if (World.DistanceXZ(p, car.transform.position) < 4) return (Interaction.EnterCar, "Drive your pickup", null);
             var poi = data.pois.FirstOrDefault(x => World.DistanceXZ(p, x.x, x.z) < 3.8f);
             if (poi != null) return (Interaction.Place, $"{(poi.id == "warehouse" ? "Inspect" : "Visit")} {poi.name}", poi.id);
             return (Interaction.None, null, null);
@@ -359,7 +363,7 @@ namespace PhewaValley
                     if (Mathf.Abs(car.speed) > 2) { Notify("Wait for the car to stop.", false); break; }
                     player.Teleport(player.transform.position);
                     car.driver = player; player.body.enabled = false; player.figure.gameObject.SetActive(false); player.car = car; rig.SetTarget(car.transform); rig.distance = 8;
-                    Notify("Maruti · WASD to drive, Space handbrake, H horn, E to get out.", false); break;
+                    Notify("Pickup · WASD to drive, Space handbrake, H horn, E to get out.", false); break;
                 case Interaction.ExitCar:
                     if (Mathf.Abs(car.speed) > 2) { Notify("Slow down before getting out.", false); break; }
                     if (!car.TryExit(player, out var exit)) { Notify("Both doors are blocked. Move to a clear spot.", false); break; }
@@ -380,7 +384,7 @@ namespace PhewaValley
         {
             var state = progress.Mission("cafe"); if (work.HasValue || state?.status != "active") return;
             var poi = data.Poi("cafe"); float hour = progress.minutes / 60;
-            if (World.DistanceXZ(player.transform.position, data.PoiPosition("cafe")) > 7 || hour < poi.openFrom || hour >= poi.openTo) { Notify("Go to Himalayan Chiya Pasal while the tea shop is open.", false); return; }
+            if (World.DistanceXZ(player.transform.position, data.PoiPosition("cafe")) > 7 || hour < poi.openFrom || hour >= poi.openTo) { Notify("Head to the Bluebonnet Diner while it is open.", false); return; }
             var steps = missions.Steps("cafe"); if (state.step < 0 || state.step >= steps.Length) return;
             var step = steps[state.step];
             if (step.target != action) { Notify($"Next, {step.text.Split('·').Last().Trim()}", false); return; }
@@ -394,11 +398,11 @@ namespace PhewaValley
             var destination = data.Poi(id); var p = player.transform.position;
             if (destination == null) { Notify("Select a named place first.", false); return false; }
             if (player.InCar || !data.pois.Any(x => World.DistanceXZ(p, x.x, x.z) < 16)) { Notify("Board the micro bus near a named stop, on foot.", false); return false; }
-            if (progress.cash < 10) { Notify("A micro bus ride costs Rs 10.", false); return false; }
+            if (progress.cash < 10) { Notify("A county bus ride costs $10.", false); return false; }
             progress.cash -= 10; var to = data.PoiPosition(id); if (id == "plaza") to = new Vector3(34, 0, 29);
             streamer.Prime(to); player.Teleport(to + Vector3.up * .1f);
             progress.minutes = (progress.minutes + 8) % 1440; dialogue.Close(); navTarget = null;
-            missions.Update(0, to, false); Save(); audioDirector.Effect("bus_horn"); Notify($"Micro bus · {destination.name}   −Rs 10", false); return true;
+            missions.Update(0, to, false); Save(); audioDirector.Effect("bus_horn"); Notify($"County bus · {destination.name}   −$10", false); return true;
         }
 
         void OnDialogue(Conversation c)

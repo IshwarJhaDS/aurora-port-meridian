@@ -39,23 +39,23 @@ namespace PhewaValley
         {
             FirstStep.Move => "Get your bearings",
             FirstStep.MeetMaya => "A friendly face",
-            FirstStep.FindTeaShop => "Follow the tea-shop route",
-            FirstStep.MeetLaxman => "Meet Buck at the diner",
+            FirstStep.FindTeaShop => "Follow the sidewalk route",
+            FirstStep.MeetLaxman => "Meet Earl at the diner",
             FirstStep.ReturnToMaya => "Bring the news home",
             FirstStep.FindCar => "Take your first drive",
-            FirstStep.Drive => "A gentle lap of the tole",
+            FirstStep.Drive => "An easy lap around town",
             FirstStep.Park => "Park and step outside",
-            _ => "The valley is yours"
+            _ => "Aurora is yours"
         };
         public string Hint(bool inCar) => Stage(inCar) switch
         {
             FirstStep.Move => "WASD to walk; move the mouse to look around. Hold Shift to run. Tap Space for a hop; hold it for a full jump.",
-            FirstStep.MeetMaya => "Find Maya didi in Durbar Square. Walk up to her and press E; choose a reply with 1-6 or the mouse.",
-            FirstStep.FindTeaShop => "Follow the objective toward Himalayan Chiya Pasal. Stay on the footpath. M opens the map; J shows your story.",
-            FirstStep.MeetLaxman => "Press E beside Laxman dai and say hello. His tea shop also offers paid shifts when you are ready.",
-            FirstStep.ReturnToMaya => "Return to Maya in the square and press E. Finish the introduction to earn Rs 120 and reputation.",
-            FirstStep.FindCar => "Optional driving lesson: walk to your Maruti and press E. If it is far away, press R to bring it to a nearby road.",
-            FirstStep.Drive => $"W accelerates, A/D steer, B brakes. Keep left and give people room. Travel {Mathf.CeilToInt(40 - visit.introDriveDistance)} more metres.",
+            FirstStep.MeetMaya => "Find Maya on Courthouse Square. Walk up to her and press E; choose a reply with 1-6 or the mouse.",
+            FirstStep.FindTeaShop => "Follow the objective to the Bluebonnet Diner. Stay on the sidewalk. M opens the map; J shows your story.",
+            FirstStep.MeetLaxman => "Press E beside Earl and say howdy. His diner also offers paid shifts when you are ready.",
+            FirstStep.ReturnToMaya => "Return to Maya on the square and press E. Finish the introduction to earn $120 and reputation.",
+            FirstStep.FindCar => "Optional driving lesson: walk to your pickup and press E. If it is far away, press R to bring it to a nearby road.",
+            FirstStep.Drive => $"W accelerates, A/D steer, B brakes. Keep right and give people room. Travel {Mathf.CeilToInt(40 - visit.introDriveDistance)} more metres.",
             FirstStep.Park => "Release W and hold B to stop in a clear spot. Press E to get out. Then choose work or a story in J.",
             _ => "Explore, meet people and choose your next story."
         };
