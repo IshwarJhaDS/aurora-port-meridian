@@ -1,4 +1,4 @@
-// Vintage Nepali game UI (immediate mode, no prefabs): a crimson film-poster title
+// Texas small-town game UI (immediate mode, no prefabs): vintage county-postcard styling
 // screen, dhaka-bordered paper panels, a school-notebook objective, a Casio LCD clock,
 // rupee stamp, FM-radio toasts, ticket-style choices and a hand-drawn tole map.
 using System.Collections.Generic;
@@ -10,7 +10,7 @@ namespace PhewaValley
 {
     public class GameUI : MonoBehaviour
     {
-        enum Panel { None, Map, Journal, Menu }
+        enum Panel { None, Map, Journal, Menu, CandyShop }
         Panel panel; bool photo, confirmReset, wheel; public bool ShowWork;
         readonly List<(string text, bool success, float born)> toasts = new List<(string, bool, float)>();
         string say = ""; Vector2 journalScroll, mapScroll; string selectedPlace;
@@ -64,6 +64,7 @@ namespace PhewaValley
             if (Input.GetKeyDown(KeyCode.F1)) { hudHidden = !hudHidden; if (hudHidden) Toast("HUD hidden · F1 to bring it back", false); }
             if (Input.GetKeyDown(KeyCode.M)) panel = panel == Panel.Map ? Panel.None : Panel.Map;
             if (Input.GetKeyDown(KeyCode.J)) panel = panel == Panel.Journal ? Panel.None : Panel.Journal;
+            if (Input.GetKeyDown(KeyCode.U)) panel = panel == Panel.CandyShop ? Panel.None : Panel.CandyShop;
             if (Input.GetKeyDown(KeyCode.P) && panel == Panel.None) { photo = !photo; G.rig.photo = photo; if (photo && World.DistanceXZ(G.player.transform.position, G.data.PoiPosition("lookout")) < 25) G.missions.Event("photo", "lookout"); }
             if (Input.GetKeyDown(KeyCode.V) && panel == Panel.None && !photo) Wipe(() => { G.rig.CycleMode(); Toast($"Camera · {G.rig.ModeName}", false); });
             if (Input.GetKeyDown(KeyCode.Tab) && panel == Panel.None) wheel = true;
@@ -72,7 +73,7 @@ namespace PhewaValley
         void Capture()
         {
             var dir = Path.Combine(Application.persistentDataPath, "Postcards"); Directory.CreateDirectory(dir);
-            var file = Path.Combine(dir, $"Postcard_from_Phewa_Valley_{System.DateTime.Now:yyyyMMdd_HHmmss}.png");
+            var file = Path.Combine(dir, $"Postcard_from_Cedar_Mesa_{System.DateTime.Now:yyyyMMdd_HHmmss}.png");
             ScreenCapture.CaptureScreenshot(file); Toast($"Postcard saved · {file}", true);
         }
 
@@ -90,7 +91,7 @@ namespace PhewaValley
             if (G.activities.Current != null) G.activities.DrawCurrent(W, H);
             else if (G.InDialogue) DialogueBox(W, H);
             if (ShowWork) WorkPanel(W, H);
-            if (panel == Panel.Journal) Journal(W, H); else if (panel == Panel.Map) Map(W, H); else if (panel == Panel.Menu) Menu(W, H);
+            if (panel == Panel.Journal) Journal(W, H); else if (panel == Panel.Map) Map(W, H); else if (panel == Panel.Menu) Menu(W, H); else if (panel == Panel.CandyShop) CandyShop(W, H);
             if (wheel) Wheel(W, H);
         }
 
@@ -104,8 +105,8 @@ namespace PhewaValley
             var paperText = new GUIStyle(Retro.Eyebrow) { normal = { textColor = Retro.Gold }, fontSize = 18 };
             DevaText.Label(new Rect(110, 70, 1200, 30), "AURORA PICTURES PRESENTS  ·  एक नेपाली कथा", paperText);
             DevaText.Label(new Rect(104, 104, 1400, 170), "फेवा उपत्यका", new GUIStyle(Retro.Deva20) { fontSize = 120, normal = { textColor = Retro.Paper } });
-            GUI.Label(new Rect(110, 262, 1400, 100), "PHEWA VALLEY", new GUIStyle(Retro.Title) { fontSize = 84, normal = { textColor = Retro.Gold } });
-            GUI.Label(new Rect(114, 360, 1000, 80), "Chiya, chungi, load shedding and a whole tole of stories.\nA nostalgic open world in 2000s Nepal.", new GUIStyle(Retro.Body) { fontSize = 24, normal = { textColor = Retro.Paper } });
+            GUI.Label(new Rect(110, 262, 1400, 100), "CEDAR MESA COUNTY", new GUIStyle(Retro.Title) { fontSize = 84, normal = { textColor = Retro.Gold } });
+            GUI.Label(new Rect(114, 360, 1000, 80), "BBQ smoke, open roads and a lake under the mesas.\nA realistic small-town Texas open world.", new GUIStyle(Retro.Body) { fontSize = 24, normal = { textColor = Retro.Paper } });
             if (G == null || !G.Ready) { GUI.Label(new Rect(114, 480, 900, 40), G?.LoadingText ?? "Preparing the valley…", new GUIStyle(Retro.Body) { fontSize = 22, normal = { textColor = Retro.Gold } }); return; }
             if (GUI.Button(new Rect(114, 470, 420, 76), "ENTER THE VALLEY  ↗", new GUIStyle(Retro.TicketGold) { fontSize = 26 })) G.Begin();
             DevaText.Label(new Rect(560, 486, 400, 44), "खेल सुरु गरौं", new GUIStyle(Retro.Deva20) { fontSize = 28, normal = { textColor = Retro.Gold } });
@@ -132,11 +133,13 @@ namespace PhewaValley
             // Rupee stamp and reputation.
             var cash = new Rect(W - 300, 18, 282, 82); Retro.PaperPanel(cash, false);
             GUI.Label(new Rect(cash.x + 12, cash.y + 8, cash.width - 26, 44), $"रु {Mathf.FloorToInt(G.progress.cash):N0}", Retro.Stamp);
-            DevaText.Label(new Rect(cash.x + 12, cash.y + 50, cash.width - 26, 24), $"इज्जत · reputation {G.progress.reputation}", new GUIStyle(Retro.Small) { alignment = TextAnchor.UpperRight });
+            DevaText.Label(new Rect(cash.x + 12, cash.y + 50, cash.width - 26, 24), $"{G.economy.ReputationTitle} · reputation {G.progress.reputation}", new GUIStyle(Retro.Small) { alignment = TextAnchor.UpperRight });
             // Objective written in a school notebook.
             var t = G.missions.Tracked(); Vector3? goal = CurrentGoal();
             var card = new Rect(W - 450, 118, 432, 168); Retro.Notebook(card);
             string label = G.navTarget.HasValue ? G.navLabel : t?.def.title ?? "Explore the valley", text = G.navTarget.HasValue ? "Custom waypoint" : t?.step?.text ?? "Play, work and visit every tole.";
+            var candyJob = G.candyMissions?.ActiveJob; var candyState = G.candyMissions?.ActiveState;
+            if (candyJob && candyState != null) { label = $"Candy delivery · {candyJob.customer}"; text = G.candyMissions.Objective; }
             if (G.job.OnDuty) { label = $"Passenger shift · {G.job.Fares} fares"; text = G.job.Status; }
             else if (G.events.Current is var ev && ev != null && ev.accepted && ev.kind == StreetEvents.Kind.Shopping) { label = "Spilled shopping"; text = $"{ev.items.Count} left to pick up · {Mathf.CeilToInt(ev.timer)}s"; }
             string dist = "";
@@ -160,7 +163,8 @@ namespace PhewaValley
             var pen = new GUIStyle(Retro.Body) { normal = { textColor = new Color(.1f, .15f, .45f) }, fontSize = 18 };
             DevaText.Label(new Rect(card.x + 46, card.y + 12, 260, 24), "गृहकार्य · TODAY'S TASK", Retro.Eyebrow); GUI.Label(new Rect(card.x + 280, card.y + 12, 140, 24), dist, new GUIStyle(Retro.Eyebrow) { alignment = TextAnchor.UpperRight });
             GUI.Label(new Rect(card.x + 46, card.y + 38, 376, 30), label, new GUIStyle(Retro.Heading) { fontSize = 22, normal = { textColor = new Color(.1f, .15f, .45f) } });
-            GUI.Label(new Rect(card.x + 46, card.y + 72, 376, 90), text, pen);
+            GUI.Label(new Rect(card.x + 46, card.y + 72, 376, candyState != null ? 60 : 90), text, pen);
+            if (candyState != null) Retro.Meter(new Rect(card.x + 46, card.y + 145, 376, 9), candyState.quality / 100f, fill: new Color(.9f, .34f, .16f));
             // Night: jar of junkiri.
             if (G.dayNight.Night > .5f && G.progress.fireflies > 0) GUI.Label(new Rect(W - 450, 292, 432, 26), $"✦ junkiri in the jar: {G.progress.fireflies % 10}/10 · total {G.progress.fireflies}", new GUIStyle(Retro.Label) { alignment = TextAnchor.UpperRight, normal = { textColor = new Color(.8f, 1, .4f) } });
             // Interaction prompt as an old keyboard key.
@@ -171,7 +175,16 @@ namespace PhewaValley
                 DevaText.Label(new Rect(r.x + 68, r.y + 10, 480, 44), ilabel, new GUIStyle(Retro.Body) { alignment = TextAnchor.MiddleLeft });
                 if (G.hold.HasValue) Retro.Meter(new Rect(r.x + 68, r.y + 50, 470, 10), G.hold.Value.time / G.hold.Value.duration);
             }
-            var hint = G.player.InCar ? "W/S drive · A/D steer · SPACE handbrake · H horn · Q radio · T passenger shift · V camera · E get out" : "WASD move · SHIFT run · E interact · G emote · V camera · TAB switch · M map · J stories · P postcard · F1 hide HUD";
+            var hint = G.player.InCar ? "W/S drive · A/D steer · SPACE handbrake · H horn · Q radio · T passenger shift · V camera · E get out" : "WASD move · SHIFT run · E interact · B drop candy box · U upgrades · M map · J stories · V camera · F1 hide HUD";
+            if (G.player.IsSwimming)
+            {
+                var swim = new Rect(W / 2 - 180, H - 116, 360, 48); Retro.PaperPanel(swim, false);
+                var waterName = "Swimming";
+                if (G.water && WaterSystem.TrySample(G.player.transform.position, out var water)) waterName = water.name;
+                var swimAction = G.player.Swim.IsDiving ? $"Breath {G.player.Swim.Breath:0}s" : "Space rise · Ctrl dive · Shift sprint";
+                GUI.Label(new Rect(swim.x + 12, swim.y + 4, 336, 22), $"{waterName}  ·  {swimAction}", Retro.Small);
+                Retro.Meter(new Rect(swim.x + 12, swim.y + 29, 336, 10), G.player.Swim.Stamina / G.player.Swim.StaminaCapacity, fill: new Color(.15f, .52f, .68f));
+            }
             var bar = new Rect(18, H - 52, 960, 36); Retro.Fill(bar, new Color(.1f, .05f, .04f, .8f)); Retro.Dhaka(new Rect(bar.x, bar.y, 8, bar.height));
             GUI.Label(new Rect(bar.x + 18, bar.y + 7, 940, 26), hint, new GUIStyle(Retro.Small) { normal = { textColor = Retro.Paper } });
         }
@@ -191,6 +204,7 @@ namespace PhewaValley
         {
             if (G.job.Target.HasValue) return G.job.Target;
             if (G.navTarget.HasValue) return G.navTarget;
+            if (G.candyMissions?.Target.HasValue == true) return G.candyMissions.Target;
             if (G.events.Current is var ev && ev != null && ev.accepted && ev.kind == StreetEvents.Kind.Shopping) return ev.position;
             if (G.progress.showFirstVisitHints && G.progress.tracked == "arrival" && G.guide?.Stage(G.player.InCar) == FirstStep.FindCar) return G.car.transform.position;
             return G.missions.ObjectivePosition(G.citizens);
@@ -335,7 +349,7 @@ namespace PhewaValley
             foreach (var t in toasts)
             {
                 var r = new Rect(W - 560, y, 542, 62); Retro.PaperPanel(r, false); Retro.Fill(new Rect(r.x + 3, r.y + 3, 6, r.height - 6), t.success ? Retro.Gold : Retro.Crimson);
-                GUI.Label(new Rect(r.x + 20, r.y + 6, 300, 18), t.success ? "◉ RADIO PHEWA 90.4 FM · KHUSI KHABAR" : "◉ RADIO PHEWA 90.4 FM", new GUIStyle(Retro.Eyebrow) { fontSize = 11 });
+                GUI.Label(new Rect(r.x + 20, r.y + 6, 300, 18), t.success ? "◉ 106.3 FM · COUNTY NEWS" : "◉ 106.3 FM · HILL COUNTRY", new GUIStyle(Retro.Eyebrow) { fontSize = 11 });
                 GUI.Label(new Rect(r.x + 20, r.y + 22, r.width - 34, 38), t.text, new GUIStyle(Retro.Small) { fontSize = 15, normal = { textColor = Retro.Ink } });
                 y += 70;
             }
@@ -358,7 +372,7 @@ namespace PhewaValley
             GUI.SetNextControlName("say"); say = GUILayout.TextField(say, 200, Retro.Field, GUILayout.Height(34));
             bool send = GUILayout.Button("Say ↵", Retro.TicketGold, GUILayout.Width(150), GUILayout.Height(34)) || Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Return && GUI.GetNameOfFocusedControl() == "say";
             GUILayout.EndHorizontal();
-            GUILayout.Label("Type a topic (work, weather, directions, the ghat…) or pick a reply with 1–6.", Retro.Small);
+            GUILayout.Label("Type a topic (work, weather, directions, the lake…) or pick a reply with 1–6.", Retro.Small);
             GUILayout.EndArea();
             if (send && say.Trim().Length > 0) { var text = say; say = ""; G.dialogue.Say(text); }
         }
@@ -373,6 +387,44 @@ namespace PhewaValley
             if (G.work.HasValue) { var bar = GUILayoutUtility.GetRect(300, 14); Retro.Meter(bar, G.work.Value.time / G.work.Value.duration); }
             foreach (var (action, label) in new[] { ("brew", "☕  Brew milk chiya"), ("pack", "▣  Pack the momos"), ("serve", "↗  Serve the customer") }) { if (GUILayout.Button(label, Retro.Ticket, GUILayout.Height(42))) G.StartWork(action); GUILayout.Space(3); }
             if (GUILayout.Button("Step away (Esc)", Retro.TicketGold)) ShowWork = false;
+            GUILayout.EndArea();
+        }
+
+        void CandyShop(float W, float H)
+        {
+            var r = Centered(W, H, 760, 650); Retro.PaperPanel(r);
+            GUILayout.BeginArea(new Rect(r.x + 42, r.y + 30, r.width - 84, r.height - 60));
+            GUILayout.Label("SWEET START · COURIER UPGRADES", Retro.Eyebrow);
+            GUILayout.Label("A little investment goes a long way.", Retro.Heading);
+            GUILayout.Label($"Available money · रु {Mathf.FloorToInt(G.progress.cash):N0}", Retro.Small);
+            GUILayout.Space(16);
+            foreach (var item in new[]
+            {
+                ("scooter", "Faster delivery ride", "Move faster on foot while making deliveries."),
+                ("backpack", "Insulated backpack", "Candy loses quality more slowly on long routes."),
+                ("waterproof", "Waterproof candy box", "Protects candy quality while swimming."),
+                ("stamina", "Swim stamina boost", "Raises your swimming stamina capacity to 150.")
+            })
+            {
+                GUILayout.BeginHorizontal();
+                GUILayout.BeginVertical();
+                GUILayout.Label(item.Item2, Retro.Body);
+                GUILayout.Label(item.Item3, Retro.Small);
+                GUILayout.EndVertical();
+                GUILayout.FlexibleSpace();
+                if (G.economy.Has(item.Item1)) GUILayout.Label("OWNED ✓", Retro.Eyebrow, GUILayout.Width(130));
+                else
+                {
+                    GUI.enabled = G.progress.cash >= G.economy.UpgradeCost(item.Item1);
+                    if (GUILayout.Button($"Buy · Rs {G.economy.UpgradeCost(item.Item1)}", Retro.TicketGold, GUILayout.Width(180), GUILayout.Height(42)))
+                        G.economy.Purchase(item.Item1);
+                    GUI.enabled = true;
+                }
+                GUILayout.EndHorizontal();
+                GUILayout.Space(12);
+            }
+            GUILayout.FlexibleSpace();
+            if (GUILayout.Button("Close (U)", Retro.Ticket, GUILayout.Height(44))) panel = Panel.None;
             GUILayout.EndArea();
         }
 
@@ -397,8 +449,21 @@ namespace PhewaValley
                 if (GUILayout.Button(done ? "Complete" : active ? (G.progress.tracked == def.id ? "Tracking ✓" : "Track") : "Start ↗", Retro.Ticket, GUILayout.Width(170))) { G.navTarget = null; if (active) G.progress.tracked = def.id; else G.missions.Accept(def.id); }
                 GUI.enabled = true; GUILayout.EndHorizontal();
             }
+            GUILayout.Space(14); GUILayout.Label("CANDY COURIER · THE VALLEY ROUTE", Retro.Eyebrow);
+            foreach (var job in G.candyMissions.Jobs)
+            {
+                var state = G.progress.candyJobs.FirstOrDefault(candidate => candidate.id == job.id);
+                string status = state?.status ?? "not started";
+                GUILayout.Label($"{job.sequence:00} · {job.customer} — {job.location} · {status.ToUpperInvariant()} · Rs {job.reward}", Retro.Body);
+                GUILayout.Label(job.story, pen);
+            }
+            foreach (var state in G.progress.candyJobs.Where(candidate => candidate.id.StartsWith("random-", System.StringComparison.Ordinal)))
+            {
+                var job = G.candyMissions.FindJob(state.id);
+                if (job) GUILayout.Label($"RANDOM · {job.customer} — {job.location} · {state.status.ToUpperInvariant()} · Rs {job.reward}", Retro.Body);
+            }
             GUILayout.Space(14); GUILayout.Label("PASTIMES · KHEL", Retro.Eyebrow);
-            GUILayout.Label("Lattu, chungi and luki-chhupi with the kids in Durbar Square · Changa chet at Sarangkot (and the square during Dashain) · Ping during Dashain · Haircut at Hari Salon · Phewa Cyber · Cassette at the chiya pasal · Junkiri on dark nights by the stupa, lake and hills · Passenger shifts with T in any vehicle.", pen);
+            GUILayout.Label("County fair, fishing at Cedar Lake, rodeo practice, roadside BBQ, Bluebonnet Diner, Oak Hollow barber, highway deliveries and Red Mesa trail runs.", pen);
             GUILayout.Space(14); GUILayout.Label($"SAMJHANA · MEMORIES FOUND {G.progress.memories.Count}/{Memories.All.Length}", Retro.Eyebrow);
             foreach (var mem in Memories.All) GUILayout.Label(G.progress.memories.Contains(mem.id) ? $"✦ {mem.title}: {mem.text}" : "✧ ……… still hidden somewhere in the valley", pen);
             GUILayout.Space(14); GUILayout.Label($"LOK KATHA · FOLK TALES {G.progress.tales.Count}/{Folklore.All.Length}  (look for stone tablets under tall prayer-flag poles)", Retro.Eyebrow);
@@ -411,12 +476,12 @@ namespace PhewaValley
         void Map(float W, float H)
         {
             var r = Centered(W, H, 1520, 880); Retro.PaperPanel(r);
-            DevaText.Label(new Rect(r.x + 30, r.y + 24, 600, 24), "TOLE KO NAKSA · टोलको नक्सा", Retro.Eyebrow); GUI.Label(new Rect(r.x + 30, r.y + 46, 600, 44), "Phewa Valley", Retro.Heading);
+            GUI.Label(new Rect(r.x + 30, r.y + 24, 600, 24), "CEDAR MESA COUNTY", Retro.Eyebrow); GUI.Label(new Rect(r.x + 30, r.y + 46, 600, 44), "Cedar Lake & Red Mesa", Retro.Heading);
             // Hand-drawn map on paper: x → right, z → down, the lake on the right.
             var m = new Rect(r.x + 30, r.y + 100, 760, 740); GUI.DrawTexture(m, Retro.PaperTex); Retro.Fill(new Rect(m.x, m.y, m.width, 2), Retro.Ink);
             Vector2 ToMap(float x, float z) => new Vector2(m.x + (x + 480) / 1040 * m.width, m.y + (560 - z) / 1040 * m.height); // north up
             var lake = ToMap(436, -480); Retro.Fill(new Rect(lake.x, m.y, m.xMax - lake.x, m.height), new Color(.35f, .55f, .62f, .75f));
-            DevaText.Label(new Rect(lake.x + 10, m.y + m.height / 2, 160, 30), "फेवा ताल", new GUIStyle(Retro.Deva20) { normal = { textColor = Retro.FlagBlue } });
+            GUI.Label(new Rect(lake.x + 10, m.y + m.height / 2, 160, 30), "CEDAR LAKE", new GUIStyle(Retro.Small) { normal = { textColor = Retro.FlagBlue } });
             for (int cx = World.Min; cx <= World.Max; cx++) for (int cz = World.Min; cz <= World.Max; cz++)
             {
                 if (cx * 80 > 400) continue; var a = ToMap(cx * 80 + 10, cz * 80 + 10); var b = ToMap(cx * 80 + 70, cz * 80 + 70);
@@ -426,6 +491,7 @@ namespace PhewaValley
             foreach (var a in G.activities.all) if (a.Available && !(a is FireflyCatch.CatchActivity)) { var q = ToMap(a.position.x, a.position.z); GUI.Label(new Rect(q.x - 7, q.y - 9, 20, 20), "✿", new GUIStyle(Retro.Body) { fontSize = 14, normal = { textColor = new Color(.2f, .45f, .2f) } }); }
             var pp = G.player.transform.position; var me = ToMap(pp.x, pp.z); Retro.Fill(new Rect(me.x - 7, me.y - 7, 14, 14), Retro.FlagBlue); DevaText.Label(new Rect(me.x + 9, me.y - 12, 80, 24), "तपाईं", new GUIStyle(Retro.Deva20) { fontSize = 15, normal = { textColor = Retro.FlagBlue } });
             if (G.navTarget.HasValue) { var n = ToMap(G.navTarget.Value.x, G.navTarget.Value.z); GUI.Label(new Rect(n.x - 10, n.y - 30, 30, 30), "◆", new GUIStyle(Retro.Heading) { normal = { textColor = Retro.Crimson } }); }
+            if (G.candyMissions?.Target is Vector3 delivery) { var n = ToMap(delivery.x, delivery.z); GUI.Label(new Rect(n.x - 10, n.y - 32, 30, 30), "🍬", new GUIStyle(Retro.Body) { fontSize = 17, normal = { textColor = new Color(.9f, .2f, .2f) } }); }
             GUILayout.BeginArea(new Rect(r.x + 820, r.y + 100, 670, 750));
             GUILayout.Label("PLACES   (✿ = pastimes)", Retro.Eyebrow);
             mapScroll = GUILayout.BeginScrollView(mapScroll, GUILayout.Height(570));
@@ -448,9 +514,10 @@ namespace PhewaValley
         {
             var r = Centered(W, H, 660, 760); Retro.PaperPanel(r);
             GUILayout.BeginArea(new Rect(r.x + 36, r.y + 30, r.width - 72, r.height - 56));
-            GUILayout.Label("AURORA / PHEWA VALLEY", Retro.Eyebrow); GUILayout.Label("Chiya break · a tea break.", Retro.Heading);
-            GUILayout.Label("Chiya, chungi, load shedding and a whole tole of stories.", Retro.Small); GUILayout.Space(12);
+            GUILayout.Label("AURORA / CEDAR MESA COUNTY", Retro.Eyebrow); GUILayout.Label("Lake water · BBQ smoke · open roads.", Retro.Heading);
+            GUILayout.Label("A small Texas town beneath mesas, with work and stories around every corner.", Retro.Small); GUILayout.Space(12);
             if (GUILayout.Button("Return to the valley  ↗", Retro.TicketGold, GUILayout.Height(48))) panel = Panel.None;
+            GUILayout.Space(4); if (GUILayout.Button("Candy courier upgrades (U)", Retro.Ticket, GUILayout.Height(40))) panel = Panel.CandyShop;
             GUILayout.Space(4); if (GUILayout.Button("Save progress", Retro.Ticket, GUILayout.Height(40))) { G.Save(); Toast("Your visit has been saved.", true); }
             GUILayout.Space(4); if (GUILayout.Button("Recover your car", Retro.Ticket, GUILayout.Height(40))) { G.car.Recover(G.player.transform.position); panel = Panel.None; }
             GUILayout.Space(10);
@@ -458,7 +525,7 @@ namespace PhewaValley
             G.progress.showFirstVisitHints = GUILayout.Toggle(G.progress.showFirstVisitHints, "  First-visit guidance (F2)", Retro.Body);
             G.progress.ambience = GUILayout.Toggle(G.progress.ambience, "  Music, radio, cassettes & ambience", Retro.Body);
             GUILayout.BeginHorizontal(); GUILayout.Label("Traffic & crowds", Retro.Body, GUILayout.Width(250)); if (GUILayout.Button(new[] { "Low", "Normal", "High" }[G.progress.density], Retro.Ticket, GUILayout.Width(150))) G.progress.density = (G.progress.density + 1) % 3; GUILayout.EndHorizontal();
-            GUILayout.BeginHorizontal(); GUILayout.Label("Graphics", Retro.Body, GUILayout.Width(250)); if (GUILayout.Button(CinematicLook.QualityNames[G.progress.graphics], Retro.Ticket, GUILayout.Width(150))) { G.progress.graphics = (G.progress.graphics + 1) % 3; G.look.Apply(G.progress.graphics); } GUILayout.EndHorizontal();
+            GUILayout.BeginHorizontal(); GUILayout.Label("Graphics", Retro.Body, GUILayout.Width(250)); if (GUILayout.Button(CinematicLook.QualityNames[G.progress.graphics], Retro.Ticket, GUILayout.Width(150))) { G.progress.graphics = (G.progress.graphics + 1) % CinematicLook.QualityNames.Length; G.look.Apply(G.progress.graphics); } GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal(); GUILayout.Label("Draw distance", Retro.Body, GUILayout.Width(250)); if (GUILayout.Button(new[] { "Near", "Normal", "Far" }[G.progress.drawDistance], Retro.Ticket, GUILayout.Width(150))) { G.progress.drawDistance = (G.progress.drawDistance + 1) % 3; G.streamer.radius = new[] { 2, 3, 4 }[G.progress.drawDistance]; } GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal(); GUILayout.Label("Film look", Retro.Body, GUILayout.Width(250)); if (GUILayout.Button(CinematicLook.FilmNames[G.progress.film], Retro.Ticket, GUILayout.Width(220))) { G.progress.film = (G.progress.film + 1) % CinematicLook.FilmNames.Length; G.look.film = G.progress.film; G.look.Apply(G.progress.graphics); } GUILayout.EndHorizontal();
             GUILayout.BeginHorizontal(); GUILayout.Label("Guidance", Retro.Body, GUILayout.Width(250)); if (GUILayout.Button(new[] { "Radar & distance", "Explorer (kite)" }[G.progress.guidance], Retro.Ticket, GUILayout.Width(220))) { G.progress.guidance = 1 - G.progress.guidance; Toast(G.progress.guidance == 1 ? "Explorer: no radar. Follow the red kite and read the land." : "Radar and distances are back.", false); } GUILayout.EndHorizontal();

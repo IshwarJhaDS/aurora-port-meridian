@@ -36,10 +36,10 @@ namespace PhewaValley
         public class Hero { public string id, name, role, model, bio; public Color outfit; public Vector3 home; public GameObject idle; }
         public static readonly List<Hero> Roster = new List<Hero>
         {
-            new Hero { id = "kiran", name = "Kiran Gurung", role = "College student", model = "player", outfit = new Color(.17f, .23f, .26f), home = new Vector3(34, 0, 29), bio = "Plays chungi between classes, owes Laxman dai for three chiya, dreams of Lakeside." },
-            new Hero { id = "dawa", name = "Dawa Sherpa", role = "Tempo driver", model = "resident_m", outfit = new Color(.2f, .25f, .3f), home = new Vector3(100, 0, 74), bio = "Knows every gali of the valley. Press T in any vehicle to start a passenger shift." },
-            new Hero { id = "sunita", name = "Sunita Shrestha", role = "Kirana pasal owner", model = "resident_f", outfit = new Color(.15f, .45f, .25f), home = new Vector3(-226, 0, 52), bio = "Sharpest bargainer in Newa Tole. Hears every rumour before the radio does." },
-            new Hero { id = "dhane", name = "Dhane", role = "Trail scout", model = "dhane", outfit = new Color(.27f, .34f, .21f), home = new Vector3(44, 0, 29), bio = "Walks the valley trails before the market opens." }
+            new Hero { id = "kiran", name = "Wyatt Carter", role = "College student", model = "player", outfit = new Color(.17f, .23f, .26f), home = new Vector3(34, 0, 29), bio = "Works weekends at the diner and dreams of fixing up a first truck." },
+            new Hero { id = "dawa", name = "Boone Mitchell", role = "Delivery driver", model = "resident_m", outfit = new Color(.2f, .25f, .3f), home = new Vector3(100, 0, 74), bio = "Knows every county road. Press T in any vehicle to start a delivery shift." },
+            new Hero { id = "sunita", name = "Riley Jenkins", role = "General store owner", model = "resident_f", outfit = new Color(.15f, .45f, .25f), home = new Vector3(-226, 0, 52), bio = "Runs the busiest shop in Oak Hollow and knows every county rumour." },
+            new Hero { id = "dhane", name = "Caleb Reyes", role = "Trail guide", model = "dhane", outfit = new Color(.27f, .34f, .21f), home = new Vector3(44, 0, 29), bio = "Opens the lake and mesa trails before sunrise." }
         };
         public List<Hero> heroes => Roster;
         public bool Switching { get; private set; }

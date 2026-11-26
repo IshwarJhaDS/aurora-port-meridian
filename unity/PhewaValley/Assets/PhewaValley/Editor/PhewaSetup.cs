@@ -70,13 +70,19 @@ namespace PhewaValley.EditorTools
             var dir = Path.Combine(Application.streamingAssetsPath, "PhewaValley", "models"); Directory.CreateDirectory(dir); EditorUtility.RevealInFinder(dir);
         }
 
-        // Noninteractive build used for repeatable controller checks and visual smoke tests.
+        // Noninteractive build for the editor's active standalone platform.
         public static void BuildValidation()
         {
             EnsureProject();
+            var target = EditorUserBuildSettings.activeBuildTarget;
+            string output = target == BuildTarget.StandaloneOSX
+                ? "Builds/Validation/PhewaValley.app"
+                : target == BuildTarget.StandaloneWindows64
+                    ? "Builds/Validation/PhewaValley.exe"
+                    : "Builds/Validation/PhewaValley";
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-                scenes = new[] { ScenePath }, locationPathName = "Builds/Validation/PhewaValley.exe",
-                target = BuildTarget.StandaloneWindows64, options = BuildOptions.Development });
+                scenes = new[] { ScenePath }, locationPathName = output,
+                target = target, options = BuildOptions.Development });
             EditorApplication.Exit(report.summary.result == UnityEditor.Build.Reporting.BuildResult.Succeeded ? 0 : 1);
         }
 

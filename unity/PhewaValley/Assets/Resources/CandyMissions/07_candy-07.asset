@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1047e00803f764b62a157c997655b19d, type: 3}
+  m_Name: 07_candy-07
+  m_EditorClassIdentifier: Assembly-CSharp::PhewaValley.DeliveryJob
+  sequence: 7
+  id: candy-07
+  customer: Asha Rai
+  location: Tycoon Estate Gate
+  story: Asha works at the old candy factory and has a private invitation for the estate. The gold gate is rarely opened for couriers.
+  greeting: The tycoon's staff said to expect a careful delivery.
+  thanks: A perfect box. The gatekeeper even smiled at a courier.
+  destinationX: 112
+  destinationZ: 520
+  reward: 240
+  reputation: 5
+  timeLimitSeconds: 0

@@ -57,23 +57,28 @@ namespace PhewaValley
 
         public static District DistrictAt(float x, float z)
         {
-            if (x > 420) return new District { id = "coast", name = "Phewa Lakeside", color = new Color(.37f, .65f, .72f) };
-            if (z > 230) return new District { id = "rural", name = "Sarangkot Hills", color = new Color(.55f, .67f, .45f) };
-            if (x > 180) return new District { id = "industrial", name = "Ghat Bazaar", color = new Color(.84f, .67f, .47f) };
-            if (x < -150) return new District { id = "suburbs", name = "Newa Tole", color = new Color(.79f, .72f, .63f) };
-            if (z < -190) return new District { id = "highway", name = "Prithvi Highway", color = new Color(.57f, .64f, .72f) };
-            return new District { id = "downtown", name = "Durbar Tole", color = new Color(.82f, .6f, .48f) };
+            if (x > 420) return new District { id = "coast", name = "Cedar Lake Shores", color = new Color(.37f, .65f, .72f) };
+            if (z > 230) return new District { id = "rural", name = "Red Mesa Hills", color = new Color(.55f, .67f, .45f) };
+            if (x > 180) return new District { id = "industrial", name = "Highway 290", color = new Color(.84f, .67f, .47f) };
+            if (x < -150) return new District { id = "suburbs", name = "Oak Hollow", color = new Color(.79f, .72f, .63f) };
+            if (z < -190) return new District { id = "highway", name = "I-10 Corridor", color = new Color(.57f, .64f, .72f) };
+            return new District { id = "downtown", name = "Cedar Crossing", color = new Color(.82f, .6f, .48f) };
         }
 
         public static float TerrainHeight(float x, float z)
         {
-            if (x > LakeEdge) return -3.5f;
+            if (x > LakeEdge)
+            {
+                float shore = Mathf.Clamp01((x - LakeEdge) / 12f);
+                return Mathf.Lerp(0, -3.5f, shore);
+            }
             float field = Mathf.Clamp01((z - 230f) / 100f);
             if (field <= 0) return 0;
             float RoadDistance(float n) { float m = ((n % 80f) + 80f) % 80f; return Mathf.Min(m, 80f - m); }
             float roadMask = Mathf.Clamp01((Mathf.Min(RoadDistance(x), RoadDistance(z)) - 12f) / 13f);
             float hills = 2.2f + 2.1f * Mathf.Sin(x * .018f) * Mathf.Cos(z * .021f);
-            return hills * field * roadMask;
+            float foothill = TerrainGenerator.AddMountains(x, z, hills * field * roadMask, roadMask);
+            return WaterSystem.CarveRiver(x, z, foothill);
         }
 
         public static uint Hash(int x, int z = 0, int salt = 0)

@@ -10,6 +10,8 @@ namespace PhewaValley
             float x = Mathf.Sin(angle), z = Mathf.Cos(angle);
             float broad = Mathf.PerlinNoise(x * 2.7f + 17 + layer * 11, z * 2.7f + 31);
             float detail = Mathf.PerlinNoise(x * 10 + 63, z * 10 + 19 + layer * 7);
+            float ridgeDetail = Mathf.PerlinNoise(x * 31 + 47, z * 31 + 73 + layer * 5);
+            detail = Mathf.Lerp(detail, ridgeDetail, .45f);
             float north = Mathf.Exp(-Mathf.Pow(Mathf.DeltaAngle(angle * Mathf.Rad2Deg, 178) / 37, 2));
             float east = Mathf.Exp(-Mathf.Pow(Mathf.DeltaAngle(angle * Mathf.Rad2Deg, 96) / 32, 2));
             float crest = layer == 0 ? 70 + 115 * broad + 30 * detail
@@ -40,12 +42,14 @@ namespace PhewaValley
                 {
                     var a = Point(i, j); var b = Point(i + 1, j); var c = Point(i + 1, j + 1); var d = Point(i, j + 1);
                     float height = (a.y + b.y + c.y + d.y) * .25f;
-                    float snowLine = 430 + 60 * Mathf.Sin(i * .17f + layer);
-                    var forest = Color.Lerp(new Color(.12f, .2f, .14f), new Color(.23f, .3f, .25f), Mathf.Clamp01(height / 210));
-                    var rock = new Color(.33f, .37f, .4f);
-                    var color = Color.Lerp(forest, rock, Mathf.InverseLerp(170, 340, height));
-                    color = Color.Lerp(color, new Color(.8f, .85f, .88f), Mathf.InverseLerp(snowLine, snowLine + 90, height));
-                    color = Color.Lerp(color, new Color(.4f, .48f, .55f), layer * .14f);
+                    float stoneLine = 210 + 45 * Mathf.Sin(i * .17f + layer);
+                    var forest = Color.Lerp(new Color(.16f, .24f, .12f), new Color(.31f, .36f, .19f), Mathf.Clamp01(height / 210));
+                    var sandstone = new Color(.52f, .34f, .22f);
+                    var limestone = new Color(.66f, .58f, .43f);
+                    var color = Color.Lerp(forest, sandstone, Mathf.InverseLerp(160, 320, height));
+                    color = Color.Lerp(color, limestone, Mathf.InverseLerp(stoneLine, stoneLine + 115, height));
+                    color = Color.Lerp(color, new Color(.84f, .87f, .9f), Mathf.SmoothStep(0, 1, Mathf.InverseLerp(TerrainGenerator.SnowLine, TerrainGenerator.SnowLine + 110, height)));
+                    color = Color.Lerp(color, new Color(.31f, .25f, .18f), layer * .09f);
                     var centre = (a + b + c + d) * .25f;
                     mesh.Facing(new Vector3(centre.x, -100, centre.z), a, b, c, d, color, new Surface(.95f));
                 }

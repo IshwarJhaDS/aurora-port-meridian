@@ -6,14 +6,15 @@ using UnityEngine;
 
 namespace PhewaValley
 {
-    public enum Interaction { None, ExitCar, Repair, Work, Talk, EnterCar, Place, Activity }
+    public enum Interaction { None, ExitCar, Repair, Work, Talk, EnterCar, Place, Activity, Candy }
 
     public class Game : MonoBehaviour
     {
         public static Game Instance { get; private set; }
         public WorldData data; public Progress progress; public Missions missions; public Dialogue dialogue;
+        public MissionManager candyMissions; public EconomyManager economy;
         public Citizens citizens; public PlayerController player; public CarController car; public CameraRig rig;
-        public DayNight dayNight; public AudioDirector audioDirector; public Activities activities; public StreetLife streetLife; public CinematicLook look; public Protagonists heroes; public StreetEvents events; public CarRadio radio; public PassengerJob job; public Memories memories; public Folklore folklore; Activity nearActivity; float lastMinutes = -1; bool lastPowerCut; public ChunkStreamer streamer; public ModelLibrary models; public GameUI ui;
+        public DayNight dayNight; public AudioDirector audioDirector; public Activities activities; public StreetLife streetLife; public CinematicLook look; public Protagonists heroes; public StreetEvents events; public CarRadio radio; public PassengerJob job; public Memories memories; public Folklore folklore; Activity nearActivity; float lastMinutes = -1; bool lastPowerCut; public ChunkStreamer streamer; public ModelLibrary models; public GameUI ui; public WaterSystem water;
         public bool Ready { get; private set; } public bool Started { get; private set; } public string LoadingText = "Preparing the valley…";
         public (Interaction kind, string label, string target) interaction;
         public Vector3? navTarget; public string navLabel, navId;
@@ -41,7 +42,7 @@ namespace PhewaValley
         void Awake()
         {
             if (Instance && Instance != this) { Destroy(gameObject); return; }
-            Instance = this; Application.targetFrameRate = 120;
+            Instance = this; Application.targetFrameRate = 60;
             foreach (var c in FindObjectsByType<Camera>()) if (c.gameObject != gameObject) c.gameObject.SetActive(false);
             foreach (var l in FindObjectsByType<Light>()) if (l.type == LightType.Directional) l.gameObject.SetActive(false);
             ui = gameObject.AddComponent<GameUI>();
@@ -59,6 +60,7 @@ namespace PhewaValley
             var landmarks = new GameObject("Landmarks").transform; landmarks.SetParent(transform, false);
             var replaced = models.PlaceLandmarks(data, landmarks);
 
+            water = new GameObject("Water System").AddComponent<WaterSystem>(); water.transform.SetParent(transform, false);
             BuildEnvironment(!replaced.Contains("boats"));
             dayNight = new GameObject("Day & Night").AddComponent<DayNight>(); dayNight.transform.SetParent(transform, false); dayNight.Init();
 
@@ -74,6 +76,7 @@ namespace PhewaValley
             streamer.Init(new CityGenerator(data, replaced), player.transform, models, data); streamer.Prime(player.transform.position);
 
             missions = new Missions(data, progress, Notify); guide = new FirstVisitGuide(progress); lastGuidePosition = player.transform.position; missions.Changed += () => ui.MissionsChanged();
+            economy = new EconomyManager(this); candyMissions = new MissionManager(this); candyMissions.Init();
             citizens = new GameObject("Citizens").AddComponent<Citizens>(); citizens.transform.SetParent(transform, false);
             citizens.Init(data, player.transform, () => (car.transform.position, Mathf.Abs(car.speed)), models);
             activities = new GameObject("Pastimes").AddComponent<Activities>(); activities.transform.SetParent(transform, false); activities.Init();
@@ -187,14 +190,32 @@ namespace PhewaValley
             var land = new GameObject("Himalaya & Valley"); land.transform.SetParent(transform, false);
             land.AddComponent<MeshFilter>().sharedMesh = Landmarks.Landscape(proceduralBoats);
             var r = land.AddComponent<MeshRenderer>(); r.sharedMaterial = Materials.VertexLit; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            var lake = GameObject.CreatePrimitive(PrimitiveType.Plane); lake.name = "Phewa Lake"; lake.transform.SetParent(transform, false);
-            lake.transform.position = new Vector3(740, -1.05f, 40); lake.transform.localScale = new Vector3(61, 1, 140); Destroy(lake.GetComponent<Collider>());
-            lake.GetComponent<MeshRenderer>().sharedMaterial = Materials.Water;
+            var lake = new GameObject("Cedar Lake"); lake.transform.SetParent(transform, false);
+            lake.transform.position = new Vector3(740, 0, 40);
+            var lakeMesh = new MeshBuilder();
+            const int columns = 24, rows = 56;
+            for (int z = 0; z < rows; z++) for (int x = 0; x < columns; x++)
+            {
+                float x0 = -305 + x * 610f / columns, x1 = -305 + (x + 1) * 610f / columns;
+                float z0 = -700 + z * 1400f / rows, z1 = -700 + (z + 1) * 1400f / rows;
+                float shade = (x + z) % 3 == 0 ? .018f : (x + z) % 3 == 1 ? .025f : .012f;
+                lakeMesh.Facing(new Vector3(0, -10, 0), new Vector3(x0, 0, z0), new Vector3(x0, 0, z1), new Vector3(x1, 0, z1), new Vector3(x1, 0, z0), new Color(.018f, .09f + shade, .12f + shade), new Surface(.12f, .45f));
+            }
+            lake.AddComponent<MeshFilter>().sharedMesh = lakeMesh.Build("Cedar Lake Grid");
+            lake.AddComponent<MeshRenderer>().sharedMaterial = Materials.Water;
+            water.BuildRivers(transform);
+            var shoreMesh = new MeshBuilder();
+            shoreMesh.Facing(new Vector3(1042, -6, 40), new Vector3(1034, -3.5f, -660), new Vector3(1034, -3.5f, 740), new Vector3(1050, 0, 740), new Vector3(1050, 0, -660), new Color(.42f, .34f, .23f), Surface.Matte);
+            var shore = new GameObject("East lake bank"); shore.transform.SetParent(transform, false);
+            var shoreFilter = shore.AddComponent<MeshFilter>(); shoreFilter.sharedMesh = shoreMesh.Build("Lake Shore Ramp");
+            shore.AddComponent<MeshRenderer>().sharedMaterial = Materials.VertexLit;
+            shore.AddComponent<MeshCollider>().sharedMesh = shoreFilter.sharedMesh;
             // Invisible edges of the playable valley (the lake shore and the outer limits).
             void Wall(Vector3 c, Vector3 size) { var w = new GameObject("Boundary"); w.transform.SetParent(transform, false); w.transform.position = c; w.AddComponent<BoxCollider>().size = size; }
-            Wall(new Vector3(436, 5, 40), new Vector3(1, 20, 1100)); Wall(new Vector3(-482, 5, 40), new Vector3(1, 20, 1100));
-            Wall(new Vector3(-22, 5, -482), new Vector3(920, 20, 1)); Wall(new Vector3(-22, 5, 562), new Vector3(920, 20, 1));
-            var floor = new GameObject("Safety floor"); floor.transform.SetParent(transform, false); floor.transform.position = new Vector3(-22, -.6f, 40); floor.AddComponent<BoxCollider>().size = new Vector3(920, 1, 1100);
+            Wall(new Vector3(1060, 5, 40), new Vector3(1, 20, 1400)); Wall(new Vector3(-482, 5, 40), new Vector3(1, 20, 1400));
+            Wall(new Vector3(289, 5, -682), new Vector3(1542, 20, 1)); Wall(new Vector3(289, 5, 762), new Vector3(1542, 20, 1));
+            var farShore = new GameObject("Far lake shore"); farShore.transform.SetParent(transform, false); farShore.transform.position = new Vector3(1053, -.5f, 40); farShore.AddComponent<BoxCollider>().size = new Vector3(14, 1, 1400);
+            var floor = new GameObject("Safety floor"); floor.transform.SetParent(transform, false); floor.transform.position = new Vector3(289, -8, 40); floor.AddComponent<BoxCollider>().size = new Vector3(1542, 1, 1440);
         }
 
         public void Begin() { if (!Ready) return; Started = true; audioDirector?.Effect("ui_confirm", .4f); Notify("Swagatam! Welcome to Phewa Valley. Maya didi is waiting in Durbar Square.", false); }
@@ -220,6 +241,7 @@ namespace PhewaValley
                 if (lastMinutes >= 0 && progress.minutes < lastMinutes - 1) { progress.day++; Notify($"Day {progress.day} · {World.Clock(progress.minutes)}", false); }
                 lastMinutes = progress.minutes;
                 missions.Update(dt, p, !InDialogue);
+                candyMissions.Tick(dt);
                 HandleKeys();
                 if (hold.HasValue)
                 {
@@ -263,6 +285,7 @@ namespace PhewaValley
             }
             if (InDialogue) return;
             if (Input.GetKeyDown(KeyCode.G) && !player.InCar && activities.Current == null) NextEmote();
+            if (Input.GetKeyDown(KeyCode.B) && !player.InCar && activities.Current == null) candyMissions.DropPackage();
             WaveAtFriends();
             if (Input.GetKeyDown(KeyCode.R)) { car.Recover(player.transform.position); Notify("Your Maruti is ready on the nearest road.", false); }
             if (Input.GetKeyDown(KeyCode.H) && player.InCar) audioDirector.Effect("bus_horn");
@@ -313,6 +336,8 @@ namespace PhewaValley
             if (activities.Current != null) return (Interaction.None, null, null);
             if (player.InCar) return (Interaction.ExitCar, "Get out of the car", null);
             var repair = missions.RepairNear(p); if (repair != null) return (Interaction.Repair, "Repair streetlight · hold", repair.target);
+            var candyPrompt = candyMissions?.PromptAt(p);
+            if (!string.IsNullOrEmpty(candyPrompt)) return (Interaction.Candy, candyPrompt, null);
             var cafe = progress.Mission("cafe");
             if (cafe?.status == "active" && World.DistanceXZ(p, data.PoiPosition("cafe")) < 7) { var steps = missions.Steps("cafe"); return (Interaction.Work, cafe.step < steps.Length ? steps[cafe.step].text : "Tea shop counter", null); }
             var c = citizens.Nearest(p); if (c) return (Interaction.Talk, $"Talk to {c.displayName}", c.Id);
@@ -343,6 +368,7 @@ namespace PhewaValley
                     guide.Parked(); break;
                 case Interaction.Repair: hold = (target, 0, 2.2f); break;
                 case Interaction.Activity: activities.Play(nearActivity); break;
+                case Interaction.Candy: candyMissions.Interact(player.transform.position); break;
                 case Interaction.Work: ui.ShowWork = true; break;
                 case Interaction.Place:
                     if (target == "plaza" || target == "park") audioDirector.Effect("bell");
