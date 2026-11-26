@@ -48,7 +48,7 @@ namespace PhewaValley
                     !G.ui.ShowWork && !G.work.HasValue && G.activities.Current == null && !G.heroes.Switching &&
                     !(G.dhaneActions && G.dhaneActions.Open))
                 {
-                    if (G.heroes.Current.id != "dhane") G.Notify("Switch to Dhane with Tab, then 4, to play Harbor Shadows.", false);
+                    if (G.heroes.Current.id != "dhane") G.Notify("Switch to Caleb with Tab, then 4, to play Harbor Shadows.", false);
                     else if (!G.player.InCar && !G.player.Busy) BriefOpen = !BriefOpen;
                 }
                 if (BriefOpen && Input.GetKeyDown(KeyCode.Escape)) BriefOpen = false;
@@ -93,7 +93,7 @@ namespace PhewaValley
                 if (Input.GetKeyDown(KeyCode.T)) TryStealth();
             }
             if (G.player.transform.position.y < origin.y - 4 || Vector3.Distance(G.player.transform.position, origin) > 55)
-                Fail("You left the courtyard. Retry the mission or return to the city.");
+                Fail("You left the yard. Retry the mission or return to town.");
         }
 
         public bool BeginMission()
@@ -102,6 +102,9 @@ namespace PhewaValley
             BriefOpen = false; ReturnPosition = G.player.transform.position; returnRotation = G.player.transform.rotation;
             BuildArena(); Restart(); return true;
         }
+
+        /// <summary>Smoke tests: skip straight to the fight with the two guards.</summary>
+        public void TestConfront() { if (!arena) return; Stage = MissionStage.Confront; courier.gameObject.SetActive(false); G.player.Teleport(origin + new Vector3(0, .06f, 12.5f)); }
 
         public void Restart()
         {
@@ -303,7 +306,7 @@ namespace PhewaValley
             hurtTime = Vitals.GuardBroken ? .85f : .28f; immuneUntil = Time.time + .22f;
             G.player.figure.PlayClip("hit_light", ActionFlags);
             G.audioDirector.Effect("land_heavy", .35f); Say(Vitals.GuardBroken ? "Guard broken. Recover stamina." : "Hit. Guard or dodge the next attack.");
-            if (Vitals.Health <= 0) Fail("Dhane was overwhelmed. Retry with guard, dodge, bow, or a stealth approach.");
+            if (Vitals.Health <= 0) Fail("Caleb was overwhelmed. Retry with guard, dodge, bow, or a stealth approach.");
             return taken;
         }
 
@@ -405,10 +408,11 @@ namespace PhewaValley
         void OnGUI()
         {
             if (!G || !G.Ready || !G.Started || G.ui.PanelOpen) return;
+            Retro.Init();
             var previous = GUI.matrix; float scale = Screen.height / 900f;
             GUI.matrix = Matrix4x4.Scale(Vector3.one * scale); float width = Screen.width / scale;
-            var style = new GUIStyle(GUI.skin.label) { fontSize = 18, wordWrap = true, normal = { textColor = Color.white } };
-            var button = new GUIStyle(GUI.skin.button) { fontSize = 20 };
+            var style = new GUIStyle(Retro.Body) { fontSize = 17 };
+            var button = new GUIStyle(Retro.TicketGold) { fontSize = 19 };
             if (!Active && !BriefOpen)
             {
                 if (G.heroes.Current.id == "dhane") Panel(new Rect(width / 2 - 180, 820, 360, 45), "F5  Harbor Shadows mission", style);
@@ -417,33 +421,36 @@ namespace PhewaValley
             {
                 var rect = new Rect(width / 2 - 310, 210, 620, 430); Backdrop(rect);
                 GUILayout.BeginArea(new Rect(rect.x + 24, rect.y + 20, rect.width - 48, rect.height - 40));
-                GUILayout.Label("HARBOR SHADOWS", new GUIStyle(style) { fontSize = 30, fontStyle = FontStyle.Bold });
-                GUILayout.Label("A forged shipping seal leads Dhane to a guarded warehouse courtyard. Follow the courier, recover the ledger, and make it back to the gate.", style);
+                GUILayout.Label("SIDE STORY  ·  CALEB REYES", Retro.Eyebrow);
+                GUILayout.Label("Harbor Shadows", new GUIStyle(Retro.Title) { fontSize = 34 });
+                GUILayout.Label("A forged shipping seal leads Caleb to a guarded warehouse yard down at the Cedar Lake docks. Follow the courier, recover the ledger, and make it back to the gate.", style);
                 GUILayout.Space(18); GUILayout.Label("WASD move • Mouse aim\nLeft / right click light / heavy attack\nQ guard • Left Alt dodge • F bow shot\nHold C + T behind an unaware guard\nE inspect / extract • Esc pause", style);
                 GUILayout.Space(18);
                 if (GUILayout.Button(G.progress.receipts.Contains(Receipt) ? "Replay mission" : "Start mission", button, GUILayout.Height(42))) BeginMission();
-                if (GUILayout.Button("Keep exploring", button, GUILayout.Height(36))) BriefOpen = false;
+                if (GUILayout.Button("Keep exploring", Retro.Ticket, GUILayout.Height(36))) BriefOpen = false;
                 GUILayout.EndArea();
             }
             else
             {
-                Backdrop(new Rect(20, 20, 610, 150));
-                GUI.Label(new Rect(36, 28, 580, 30), "HARBOR SHADOWS", new GUIStyle(style) { fontSize = 24, fontStyle = FontStyle.Bold });
+                Retro.PaperPanel(new Rect(20, 20, 610, 160));
+                GUI.Label(new Rect(38, 30, 580, 20), "SIDE STORY  ·  CEDAR LAKE DOCKS", Retro.Eyebrow);
+                GUI.Label(new Rect(38, 48, 580, 30), "Harbor Shadows", new GUIStyle(Retro.Heading) { fontSize = 24 });
                 string objective = Stage == MissionStage.Inspect ? "Inspect the seal on the marked crate. Press E nearby." :
                     Stage == MissionStage.Follow ? "Follow the courier. Stay within 13 metres." :
                     Stage == MissionStage.Confront ? "Recover the ledger. Defeat or silently disable both guards." :
                     Stage == MissionStage.Escape ? "Reach the south gate and press E to deliver the ledger." :
-                    Stage == MissionStage.Complete ? "Mission complete. Press Enter to return to the city." : "Mission failed. Press Enter to retry.";
-                GUI.Label(new Rect(36, 64, 575, 54), objective, style);
-                GUI.Label(new Rect(36, 123, 570, 30), $"Health {Vitals.Health:0}/100     Stamina {Vitals.Stamina:0}/100", style);
+                    Stage == MissionStage.Complete ? "Mission complete. Press Enter to return to town." : "Mission failed. Press Enter to retry.";
+                GUI.Label(new Rect(38, 82, 575, 48), objective, new GUIStyle(style) { normal = { textColor = Retro.Mist } });
+                GUI.Label(new Rect(38, 134, 70, 20), "HEALTH", Retro.Eyebrow); Retro.Meter(new Rect(108, 138, 200, 12), Vitals.Health / 100f, fill: new Color(.95f, .32f, .28f));
+                GUI.Label(new Rect(330, 134, 80, 20), "STAMINA", Retro.Eyebrow); Retro.Meter(new Rect(410, 138, 200, 12), Vitals.Stamina / 100f, fill: Retro.Teal);
                 if (feedbackTime > 0) Panel(new Rect(width / 2 - 330, 740, 660, 65), feedback, style);
                 Panel(new Rect(20, 830, width - 40, 50), "LMB light • RMB heavy • Q guard • Alt dodge • F bow • C + T stealth • E objective • Esc pause", style);
                 if (Stage == MissionStage.Failed)
                 {
                     if (GUI.Button(new Rect(width / 2 - 210, 380, 200, 48), "Retry", button)) Restart();
-                    if (GUI.Button(new Rect(width / 2 + 10, 380, 200, 48), "Return to city", button)) Leave();
+                    if (GUI.Button(new Rect(width / 2 + 10, 380, 200, 48), "Return to town", Retro.Ticket)) Leave();
                 }
-                if (Stage == MissionStage.Complete && GUI.Button(new Rect(width / 2 - 130, 380, 260, 48), "Return to city", button)) Leave();
+                if (Stage == MissionStage.Complete && GUI.Button(new Rect(width / 2 - 130, 380, 260, 48), "Return to town", button)) Leave();
                 DrawWorldLabels(width, style);
             }
             GUI.matrix = previous;
@@ -477,7 +484,7 @@ namespace PhewaValley
 
         static void Backdrop(Rect rect)
         {
-            var color = GUI.color; GUI.color = new Color(.025f, .035f, .05f, .94f); GUI.DrawTexture(rect, Texture2D.whiteTexture); GUI.color = color;
+            Retro.PaperPanel(rect, false);
         }
         static void Panel(Rect rect, string text, GUIStyle style) { Backdrop(rect); GUI.Label(new Rect(rect.x + 10, rect.y + 5, rect.width - 20, rect.height - 10), text, style); }
     }

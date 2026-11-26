@@ -12,7 +12,7 @@ namespace PhewaValley.EditorTools
     public static class PhewaSetup
     {
         const string ScenePath = "Assets/PhewaValley/Scenes/Main.unity";
-        static readonly string[] RuntimeShaders = { "PhewaValley/VertexColorStandard", "PhewaValley/SignText", "PhewaValley/Lake", "Standard", "Skybox/Procedural", "Sprites/Default", "glTF/PbrMetallicRoughness", "glTF/PbrSpecularGlossiness", "glTF/Unlit" };
+        static readonly string[] RuntimeShaders = { "PhewaValley/VertexColorStandard", "PhewaValley/SignText", "PhewaValley/Lake", "PhewaValley/AuroraSky", "Standard", "Skybox/Procedural", "Sprites/Default", "glTF/PbrMetallicRoughness", "glTF/PbrSpecularGlossiness", "glTF/Unlit" };
 
         static PhewaSetup() { EditorApplication.delayCall += EnsureProject; }
 

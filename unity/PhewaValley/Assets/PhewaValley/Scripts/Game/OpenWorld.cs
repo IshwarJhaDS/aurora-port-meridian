@@ -417,6 +417,7 @@ namespace PhewaValley
                 if (World.DistanceXZ(p, at.x, at.z) > 2.6f) continue;
                 if (Time.time < Popup.until && Popup.title == title) continue;
                 Popup = (title, text, Time.time + 16);
+                G.missions.Event("marker", id); // story steps that ask you to read this marker
                 if (!G.progress.tales.Contains(id))
                 {
                     G.progress.tales.Add(id); int paid = G.progress.Pay(10); G.progress.reputation += 1;

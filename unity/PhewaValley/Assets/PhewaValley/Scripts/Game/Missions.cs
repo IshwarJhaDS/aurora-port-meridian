@@ -15,7 +15,15 @@ namespace PhewaValley
         }
 
         public MissionData Definition(string id) => data.Mission(id);
-        public bool Unlocked(string id) => id != "shipment" || progress.reputation >= 4;
+        public bool Unlocked(string id)
+        {
+            var def = Definition(id);
+            if (def != null && !string.IsNullOrEmpty(def.after) && progress.Mission(def.after)?.status != "completed") return false; // story chapters unlock in order
+            return id != "shipment" || progress.reputation >= 4;
+        }
+
+        /// <summary>Story steps that need darkness: 21:00 to 04:00.</summary>
+        public bool IsNight => progress.minutes >= 21 * 60 || progress.minutes < 4 * 60;
         public StepData[] Steps(string id)
         {
             var def = Definition(id); if (def == null) return Array.Empty<StepData>();
@@ -85,6 +93,13 @@ namespace PhewaValley
             int cycle = def.repeatable ? (state.id == "courier" ? progress.courierCycle++ : progress.jobCount++) : 0;
             float before = progress.cash; progress.Reward($"mission:{state.id}:{cycle}", def.reward, def.reputation);
             notify($"Completed · {def.title}   +${Mathf.RoundToInt(progress.cash - before)}   +{def.reputation} reputation", true);
+            // The next story chapter opens: say who to talk to.
+            foreach (var next in data.missions)
+                if (next.after == state.id && progress.Mission(next.id) == null)
+                {
+                    var giver = System.Array.Find(data.citizens, c => c.id == next.giver);
+                    notify($"New story · {next.title}. Talk to {giver?.name ?? "someone in town"}.", true);
+                }
         }
 
         public void Update(float dt, Vector3 player, bool canAct)
@@ -94,6 +109,7 @@ namespace PhewaValley
                 if (state.status != "active") continue;
                 var steps = Steps(state.id); if (state.step >= steps.Length) continue; var step = steps[state.step];
                 if (step.kind == "reach" && World.DistanceXZ(player, data.PoiPosition(step.target)) < 8) Event("reach", step.target);
+                if (step.kind == "night" && IsNight && World.DistanceXZ(player, data.PoiPosition(step.target)) < 14) Event("night", step.target);
                 if (state.id == "cafe" && canAct)
                 {
                     state.remaining -= dt;

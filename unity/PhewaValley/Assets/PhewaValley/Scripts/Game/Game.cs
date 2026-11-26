@@ -14,7 +14,7 @@ namespace PhewaValley
         public WorldData data; public Progress progress; public Missions missions; public Dialogue dialogue;
         public MissionManager candyMissions; public EconomyManager economy;
         public Citizens citizens; public PlayerController player; public CarController car; public CameraRig rig;
-        public DayNight dayNight; public AudioDirector audioDirector; public Activities activities; public StreetLife streetLife; public CinematicLook look; public Protagonists heroes; public StreetEvents events; public CarRadio radio; public PassengerJob job; public Memories memories; public Folklore folklore; Activity nearActivity; float lastMinutes = -1; bool lastPowerCut; public ChunkStreamer streamer; public ModelLibrary models; public GameUI ui; public WaterSystem water;
+        public DayNight dayNight; public AudioDirector audioDirector; public Activities activities; public StreetLife streetLife; public CinematicLook look; public Protagonists heroes; public StreetEvents events; public CarRadio radio; public PassengerJob job; public Memories memories; public HarborCombat harbor; public Folklore folklore; Activity nearActivity; float lastMinutes = -1; bool lastPowerCut; public ChunkStreamer streamer; public ModelLibrary models; public GameUI ui; public WaterSystem water;
         public bool Ready { get; private set; } public bool Started { get; private set; } public string LoadingText = "Rolling into town…";
         public (Interaction kind, string label, string target) interaction;
         public Vector3? navTarget; public string navLabel, navId;
@@ -83,6 +83,8 @@ namespace PhewaValley
             streetLife = new GameObject("Street Life").AddComponent<StreetLife>(); streetLife.transform.SetParent(transform, false);
             heroes = new GameObject("Protagonists").AddComponent<Protagonists>(); heroes.transform.SetParent(transform, false); heroes.Init();
             dhaneActions = gameObject.AddComponent<DhaneActions>();
+            harbor = gameObject.AddComponent<HarborCombat>(); // Harbor Shadows: F5 as Caleb
+            var aurora = new GameObject("Aurora over Cedar Lake").AddComponent<AuroraSky>(); aurora.transform.SetParent(transform, false); aurora.Init();
             events = new GameObject("Street Events").AddComponent<StreetEvents>(); events.transform.SetParent(transform, false);
             radio = new GameObject("Car Radio").AddComponent<CarRadio>(); radio.transform.SetParent(transform, false);
             job = new GameObject("Passenger Job").AddComponent<PassengerJob>(); job.transform.SetParent(transform, false);
@@ -158,6 +160,8 @@ namespace PhewaValley
                 }
             }
             if (Arg("-phewa-wipe") != null) { ui.Wipe(() => rig.CycleMode()); yield return new WaitForSeconds(F(Arg("-phewa-wipe"))); }
+            if (Arg("-phewa-aurora") != null) { AuroraSky.ForceOn = true; yield return new WaitForSecondsRealtime(F(Arg("-phewa-aurora"))); }
+            if (Arg("-phewa-harbor") != null) { bool ok = harbor.BeginMission(); Debug.Log($"[smoke] harbor mission started={ok}"); if (ok && Arg("-phewa-harbor") == "fight") harbor.TestConfront(); yield return new WaitForSecondsRealtime(3.5f); }
             if (Arg("-phewa-dive") != null) { player.diveNow = true; yield return new WaitForSeconds(F(Arg("-phewa-dive"))); }
             if (Arg("-phewa-knock") != null) { player.Knock(-player.transform.forward * 9); yield return new WaitForSeconds(F(Arg("-phewa-knock"))); }
             if (Arg("-phewa-jump") != null) { player.jumpNow = true; yield return new WaitForSeconds(F(Arg("-phewa-jump"))); }
@@ -233,7 +237,7 @@ namespace PhewaValley
         {
             if (!Ready) return;
             float dt = Time.deltaTime; var p = player.transform.position;
-            player.inputEnabled = !smokeTest && !Paused && !ui.PhotoActive && !(dhaneActions && dhaneActions.Open) && !InDialogue && !ui.ShowWork && work == null && !(activities.Current?.Freeze ?? false) && !(heroes != null && heroes.Switching);
+            player.inputEnabled = !smokeTest && !Paused && !(harbor && harbor.MovementLocked) && !ui.PhotoActive && !(dhaneActions && dhaneActions.Open) && !InDialogue && !ui.ShowWork && work == null && !(activities.Current?.Freeze ?? false) && !(heroes != null && heroes.Switching);
             if (!Paused)
             {
                 bool driving = player.InCar;

@@ -16,7 +16,7 @@ namespace PhewaValley
     [Serializable] public class DialogueData { public GreetingData greetings; public LineData lines; public IdText[] voices; public JobData[] jobs; }
     [Serializable] public class StepData { public string kind, target, place, text; public string[] targets; public float x, z; public bool hasPosition; }
     [Serializable] public class VariantData { public StepData[] steps; }
-    [Serializable] public class MissionData { public string id, title, category, description, giver, requirement; public int reward, reputation; public bool repeatable; public VariantData[] variants; }
+    [Serializable] public class MissionData { public string id, title, category, description, giver, requirement, after; public int reward, reputation; public bool repeatable; public VariantData[] variants; }
     [Serializable] public class PlacementData { public float x, z, yaw, y = -999; }
     [Serializable] public class ModelData { public string id, replaces, building, file; public float height; public bool solid, water; public PlacementData[] placements; }
     [Serializable] public class CharacterData { public string id; public float height; }

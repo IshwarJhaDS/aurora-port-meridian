@@ -18,7 +18,7 @@ namespace PhewaValley
         Game G => Game.Instance;
         public bool PhotoActive => photo;
         public bool PanelOpen => panel != Panel.None || wheel;
-        public bool BlocksCamera => G && G.dhaneActions && G.dhaneActions.Open || PanelOpen || ShowWork || G != null && (G.InDialogue || G.activities?.Current is CyberCafe || G.heroes != null && G.heroes.Switching) || !(G?.Started ?? false);
+        public bool BlocksCamera => G && G.dhaneActions && G.dhaneActions.Open || G && G.harbor && G.harbor.BriefOpen || PanelOpen || ShowWork || G != null && (G.InDialogue || G.activities?.Current is CyberCafe || G.heroes != null && G.heroes.Switching) || !(G?.Started ?? false);
 
 
         /// <summary>Opens a panel by name (map, journal, menu, shop); used by smoke tests.</summary>
@@ -66,7 +66,7 @@ namespace PhewaValley
             if (Input.GetKeyDown(KeyCode.M)) panel = panel == Panel.Map ? Panel.None : Panel.Map;
             if (Input.GetKeyDown(KeyCode.J)) panel = panel == Panel.Journal ? Panel.None : Panel.Journal;
             if (Input.GetKeyDown(KeyCode.U)) panel = panel == Panel.CandyShop ? Panel.None : Panel.CandyShop;
-            if (Input.GetKeyDown(KeyCode.P) && panel == Panel.None) { photo = !photo; G.rig.photo = photo; if (photo && World.DistanceXZ(G.player.transform.position, G.data.PoiPosition("lookout")) < 25) G.missions.Event("photo", "lookout"); }
+            if (Input.GetKeyDown(KeyCode.P) && panel == Panel.None) { photo = !photo; G.rig.photo = photo; if (photo) foreach (var poi in G.data.pois) if (World.DistanceXZ(G.player.transform.position, poi.x, poi.z) < 30) G.missions.Event("photo", poi.id); }
             if (Input.GetKeyDown(KeyCode.V) && panel == Panel.None && !photo) Wipe(() => { G.rig.CycleMode(); Toast($"Camera · {G.rig.ModeName}", false); });
             if (Input.GetKeyDown(KeyCode.Tab) && panel == Panel.None) wheel = true;
         }
@@ -87,7 +87,8 @@ namespace PhewaValley
             if (G.dhaneActions && G.dhaneActions.Open) return;
             DrawWipe(W, H);
             if (photo) { Retro.Fill(new Rect(0, 0, W, 70), Color.black); Retro.Fill(new Rect(0, H - 70, W, 70), Color.black); GUI.Label(new Rect(40, H - 52, 1100, 40), "POSTCARD · move the mouse to frame, scroll to zoom · ENTER to capture · P to return", new GUIStyle(Retro.Eyebrow) { normal = { textColor = Retro.Paper } }); return; }
-            if (!hudHidden) { WorldLabels(scale); Hud(W, H); FirstVisitHints(); Radar(W, H); RadioPanel(W); }
+            bool mission = G.harbor && G.harbor.Active; // Harbor Shadows draws its own HUD
+            if (!hudHidden && !mission) { WorldLabels(scale); Hud(W, H); FirstVisitHints(); Radar(W, H); RadioPanel(W); }
             MemoryPopup(W); TalePopup(W); Toasts(W, H);
             if (G.activities.Current != null) G.activities.DrawCurrent(W, H);
             else if (G.InDialogue) DialogueBox(W, H);
@@ -375,7 +376,7 @@ namespace PhewaValley
             for (int i = 0; i < c.options.Count; i++)
             {
                 var o = c.options[i]; GUI.enabled = !o.disabled;
-                if (GUILayout.Button($"{Retro.Devanagari(i + 1)}   {o.text}{(o.disabled ? "   · needs 4 reputation" : "")}", Retro.Ticket, GUILayout.Height(38))) { G.dialogue.Choose(o.id); GUI.enabled = true; GUILayout.EndArea(); return; }
+                if (GUILayout.Button($"{Retro.Devanagari(i + 1)}   {o.text}{(o.disabled ? "   · " + LockedReason(o.id) : "")}", Retro.Ticket, GUILayout.Height(38))) { G.dialogue.Choose(o.id); GUI.enabled = true; GUILayout.EndArea(); return; }
                 GUI.enabled = true; GUILayout.Space(3);
             }
             GUILayout.Space(6); GUILayout.BeginHorizontal();
@@ -437,6 +438,8 @@ namespace PhewaValley
             if (GUILayout.Button("Close (U)", Retro.Ticket, GUILayout.Height(44))) panel = Panel.None;
             GUILayout.EndArea();
         }
+
+        string LockedReason(string option) { var def = option.StartsWith("mission:") ? G.missions.Definition(option.Substring(8)) : null; return string.IsNullOrEmpty(def?.requirement) ? "not yet" : def.requirement; }
 
         Rect Centered(float W, float H, float w, float h) => new Rect(W / 2 - w / 2, H / 2 - h / 2, w, h);
 

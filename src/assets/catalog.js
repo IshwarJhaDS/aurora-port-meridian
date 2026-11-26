@@ -6,7 +6,7 @@
 export const MANIFEST_URL = './assets/generated/manifest.json';
 
 // Shared style suffix keeps Tripo output consistent across the set.
-const STYLE = 'Nepal, Kathmandu valley architecture, hand-crafted, weathered, realistic materials, game-ready prop, single object, no ground plane, no background';
+const STYLE = 'small-town Texas, American Southwest, sun-bleached and weathered, realistic materials, game-ready prop, single object, no ground plane, no background';
 
 /**
  * Tripo models. `height` is the in-game height in metres the model is scaled to.
@@ -16,79 +16,79 @@ const STYLE = 'Nepal, Kathmandu valley architecture, hand-crafted, weathered, re
 export const MODELS = Object.freeze([
   {
     id: 'pagoda', height: 15, solid: true, replaces: 'pagoda', faceLimit: 60000,
-    prompt: `Three-tiered Newari pagoda temple like those in Kathmandu Durbar Square: stepped red-brick and stone plinth with nine steps, carved dark sal-wood struts and lattice windows, three sloping copper-gold roofs with upturned corners and hanging bells, golden gajur finial on top. ${STYLE}`,
+    label: 'Cedar Mesa County Courthouse (Courthouse Square)', prompt: `Small-town Texas county courthouse from the 1890s: three storeys of pale limestone blocks on a raised base with a wide front staircase, tall arched windows, a central square clock tower with four white clock faces and a copper dome, a Texas flag on a pole at the top. ${STYLE}`,
     placements: [{ x: 47, z: 47, yaw: Math.PI / 4 }]
   },
   {
     id: 'stupa', height: 17, solid: true, replaces: 'stupa', faceLimit: 60000,
-    prompt: `Buddhist stupa like Boudhanath and Swayambhunath: wide white-washed dome on a three-level square mandala base, golden square harmika painted with the all-seeing Buddha eyes on each side, thirteen golden tiered rings up to a gilded parasol spire, strings of colourful prayer flags running from the spire. ${STYLE}`,
+    label: 'Old chapel on Cemetery Hill', prompt: `Small 1880s white clapboard country chapel with a pointed bell steeple, a wooden front porch with two steps, narrow arched windows, a weathered shingle roof, sitting on a low limestone foundation. ${STYLE}`,
     placements: [{ x: -120, z: 214, yaw: 0 }]
   },
   {
     id: 'prayer_wheels', height: 2.3, solid: false, faceLimit: 15000,
-    prompt: `Row of six brass and copper Tibetan Buddhist prayer wheels engraved with Om Mani Padme Hum, mounted in a red-painted wooden frame with a small green-tiled roof. ${STYLE}`,
+    label: 'Town-square bench', prompt: `Cast-iron and oak park bench with a small round brass dedication plaque on the backrest, beside a square stone planter with wildflowers. ${STYLE}`,
     placements: [{ x: -131, z: 214, yaw: Math.PI / 2 }, { x: -109, z: 214, yaw: -Math.PI / 2 }, { x: -120, z: 226, yaw: Math.PI }, { x: 30, z: 52, yaw: 0 }]
   },
   {
     id: 'chautari', height: 9, solid: true, replaces: 'chautari', faceLimit: 40000,
-    prompt: `Nepali chautari resting place: square two-tier stone platform with steps, a large leafy peepal tree growing from the middle, worn stone edges for sitting. ${STYLE}`,
+    label: 'The great live oak (square and ridge)', prompt: `Huge old Texas live oak tree with a wide twisted trunk and long sprawling low branches, dense dark-green canopy, surrounded by a ring of low limestone blocks people sit on. ${STYLE}`,
     placements: [{ x: 54, z: 352, yaw: 0 }, { x: 55, z: 64, yaw: .4 }]
   },
   {
     id: 'shrine', height: 2.6, solid: false, faceLimit: 15000,
-    prompt: `Small Nepali roadside Hindu shrine: red brick and carved stone base, little one-tier pagoda roof, stone Ganesh idol inside smeared with red tika powder, orange marigold garlands and brass oil lamps. ${STYLE}`,
+    label: 'Street-corner newsstand', prompt: `Street-corner cluster: a vintage red soda vending machine, two coin-operated newspaper boxes (blue and yellow) and a metal trash can, slightly rusty. ${STYLE}`,
     placements: [{ x: 24, z: 58, yaw: Math.PI / 2 }, { x: 92, z: 28, yaw: Math.PI / 2 }, { x: -148, z: 120, yaw: Math.PI / 2 }]
   },
   {
-    id: 'tea_stall', height: 3.8, solid: false, faceLimit: 25000,
-    prompt: `Small Nepali roadside tea shop (chiya pasal): wooden counter with steel kettles and glass jars of biscuits, rusty corrugated tin roof, hand-painted colourful signboard, wooden bench in front. ${STYLE}`,
+    id: 'tea_stall', height: 4.5, solid: false, faceLimit: 25000,
+    label: 'Bluebonnet Diner', prompt: `1950s roadside Texas diner: stainless-steel and chrome railcar body with a long row of windows, a neon sign reading BLUEBONNET DINER with a painted bluebonnet flower, red vinyl booths visible inside, a small entrance vestibule with a glass door. ${STYLE}`,
     placements: [{ x: 96, z: 55, yaw: Math.PI / 2 }]
   },
   {
     id: 'doonga', height: 1.3, solid: false, replaces: 'boats', faceLimit: 15000, water: true,
-    prompt: `Traditional wooden rowing boat (doonga) from Phewa Lake, Pokhara: long narrow hull painted in bright red, blue and yellow stripes, two wooden oars resting inside. ${STYLE}`,
+    label: 'Fishing boat on Cedar Lake', prompt: `Small aluminium flat-bottom fishing boat (jon boat) with a little outboard motor, two bench seats, a tackle box and fishing rods resting inside, faded green paint. ${STYLE}`,
     placements: [{ x: 468, z: -40, yaw: .3 }, { x: 476, z: 22, yaw: -.5 }, { x: 462, z: 92, yaw: 1.2 }, { x: 492, z: 160, yaw: .1 }, { x: 455, z: 48, yaw: 2.6 }]
   },
   // ── 2000s nostalgia set: the bazaar row east of the tea shop, and props used by minigames.
   {
     id: 'cyber_cafe', height: 4.2, solid: true, replaces: 'cyber', faceLimit: 40000,
-    prompt: 'Small 2000s Nepali cyber cafe shopfront: rows of beige CRT computers in plywood cubicles, plastic chairs, hand-painted "CYBER" signboard, rolling shutter. Nepal, early 2000s, realistic materials, game-ready prop, no background',
+    label: 'Starlight Internet Café', prompt: 'Small-town Texas storefront internet cafe from the early 2000s: brick facade, big front window showing beige CRT computers on desks, a hand-lettered "STARLIGHT INTERNET CAFE" sign, a striped awning. small-town Texas, realistic materials, game-ready prop, no background',
     placements: [{ x: 140, z: 62, yaw: 0 }]
   },
   {
     id: 'salon_chair', height: 1.25, solid: false, replaces: 'salon_chair', faceLimit: 20000,
-    prompt: 'Vintage red leather barber chair with chrome hydraulic base and footrest, from a 2000s Nepali roadside salon, single object. Nepal, early 2000s, realistic materials, game-ready prop, no background',
+    label: 'Hank\'s Barbershop chair', prompt: 'Vintage red leather barber chair with a chrome hydraulic base and footrest, from an old small-town Texas barbershop, single object. realistic materials, game-ready prop, no background',
     placements: [{ x: 124, z: 61.4, yaw: Math.PI }]
   },
   {
-    id: 'cassette_player', height: .34, solid: false, replaces: 'cassette', faceLimit: 8000,
-    prompt: '2000s Chinese portable cassette player boombox, silver plastic, two speakers, antenna, single object. Nepal, early 2000s, realistic materials, game-ready prop, no background',
+    id: 'cassette_player', height: 0.34, solid: false, replaces: 'cassette', faceLimit: 8000,
+    label: 'Boombox on the diner counter', prompt: '1990s silver portable boombox stereo with two big speakers, a cassette deck, a carry handle and an antenna, single object. realistic materials, game-ready prop, no background',
     placements: [{ x: 125.6, z: 60.4, yaw: Math.PI, y: 1.32 }, { x: 93.4, z: 55, yaw: Math.PI / 2, y: .82 }]
   },
   {
     id: 'lattu', height: .12, solid: false, faceLimit: 8000,
-    prompt: 'Traditional Nepali wooden spinning top (lattu) with a pointed iron tip, painted red and green rings, with a coiled cotton string, single object. Nepal, early 2000s, realistic materials, game-ready prop, no background',
+    label: 'Spinning top', prompt: 'Old-fashioned wooden spinning top with a metal tip, painted red and blue rings, with a coiled cotton string, single object. realistic materials, game-ready prop, no background',
     placements: []
   },
   // Whole buildings: when present they replace the procedural blocks lot by lot.
   {
-    id: 'building_newari', height: 13, solid: false, building: 'town', faceLimit: 45000,
-    prompt: 'Four-storey traditional Newari townhouse from Kathmandu valley: exposed red brick walls, ornate carved dark sal-wood windows (ankhi jhyal) on every floor, a wooden balcony, sloping tiled roof with wide eaves, small shop with rolling metal shutter on the ground floor, weathered. Single building, game-ready, no ground plane, no background',
+    id: 'building_newari', height: 8, solid: false, building: 'town', faceLimit: 45000,
+    label: 'Downtown brick storefront', prompt: 'Two-storey 1900s Texas downtown commercial building: red brick facade with a decorative cornice and the date 1907 at the top, tall upper windows, a ground-floor shopfront with big glass windows, a recessed door and a canvas awning. realistic materials, game-ready building, no background',
     placements: []
   },
   {
-    id: 'building_concrete', height: 16, solid: false, building: 'town', faceLimit: 45000,
-    prompt: 'Five-storey 2000s Nepali concrete house in a crowded bazaar: pastel painted plaster (pink or mint), small balconies with iron grills, black plastic water tank and TV antenna on the flat roof, rebar sticking out of an unfinished top floor, two shopfronts with rolling shutters and painted signboards. Single building, game-ready, no ground plane, no background',
+    id: 'building_concrete', height: 5.5, solid: false, building: 'town', faceLimit: 45000,
+    label: 'Small-town house', prompt: 'Single-storey 1950s Texas ranch house: painted wood siding (pale blue or cream), a low-pitched roof, a front porch with a swing, a window AC unit, a mailbox on a post. realistic materials, game-ready building, no background',
     placements: []
   },
   {
     id: 'building_village', height: 6.5, solid: false, building: 'village', faceLimit: 30000,
-    prompt: 'Two-storey Nepali hill village house: mud-plastered stone walls painted red-ochre below and white above, small wooden windows, corrugated tin roof weighted with stones, maize cobs hanging to dry under the eaves, a small porch. Single building, game-ready, no ground plane, no background',
+    label: 'Hill Country farmhouse', prompt: 'Texas Hill Country farmhouse: limestone lower walls, white wooden upper storey, a wraparound porch with rocking chairs, a red metal roof, a windmill water pump beside it. realistic materials, game-ready building, no background',
     placements: []
   },
   {
     id: 'kite_changa', height: 1.0, solid: false, faceLimit: 8000,
-    prompt: 'Nepali changa kite, diamond shape, bright red and yellow paper, bamboo frame, with a wooden spool of manja string (lattai), single object. Nepal, early 2000s, realistic materials, game-ready prop, no background',
+    label: 'Kite', prompt: 'Diamond-shaped paper kite, bright red and yellow with a white star, light wooden cross frame, a ribbon tail and a wooden spool of string, single object. realistic materials, game-ready prop, no background',
     placements: []
   }
 ]);
@@ -100,19 +100,19 @@ export const MODELS = Object.freeze([
  */
 const CHARACTER_STYLE = 'full body, standing in T-pose, arms out, stylized realistic game character, clean topology, neutral background';
 export const CHARACTERS = Object.freeze([
-  { id: 'player', height: 1.75, prompt: `Young Nepali man in his twenties, short black hair, faded blue jeans, plain white t-shirt under an open checked flannel shirt, worn sneakers, small backpack. ${CHARACTER_STYLE}` },
-  { id: 'mira', height: 1.6, prompt: `Nepali woman in her thirties, community organizer, long black hair in a braid, maroon kurta suruwal with a cream shawl, small red tika on forehead, sandals. ${CHARACTER_STYLE}` },
-  { id: 'leo', height: 1.7, prompt: `Friendly Nepali tea-shop owner in his fifties, thin moustache, colourful patterned dhaka topi cap, brown sweater over a collared shirt, grey trousers, rolled-up sleeves, apron. ${CHARACTER_STYLE}` },
-  { id: 'anika', height: 1.62, prompt: `Nepali woman doctor in her forties, hair in a bun, white doctor coat over a green kurta, stethoscope around neck, glasses. ${CHARACTER_STYLE}` },
-  { id: 'tess', height: 1.72, prompt: `Sherpa man in his thirties, courier dispatcher, short hair, red down puffer jacket, cargo trousers, hiking boots, clipboard in hand. ${CHARACTER_STYLE}` },
-  { id: 'sanjay', height: 1.7, prompt: `Nepali electrician in his forties, Rai ethnicity, short hair, orange work overalls, tool belt with pliers and tape, rubber boots. ${CHARACTER_STYLE}` },
-  { id: 'rosa', height: 1.58, prompt: `Newari woman shopkeeper in her fifties, black hair, traditional red and black haku patasi sari, shawl, gold earrings, sandals. ${CHARACTER_STYLE}` },
-  { id: 'eli', height: 1.68, prompt: `Tamang gardener in his sixties, weathered face, woollen cap, brown jacket, khaki trousers, rubber boots, gardening gloves. ${CHARACTER_STYLE}` },
-  { id: 'juno', height: 1.6, prompt: `Limbu woman photographer in her twenties, shoulder-length hair, denim jacket, yellow scarf, jeans, sneakers, DSLR camera on a strap. ${CHARACTER_STYLE}` },
-  { id: 'dhane', height: 1.75, prompt: `Dhane, a Nepali trail scout. ${CHARACTER_STYLE}` },
-  { id: 'resident_m', height: 1.7, prompt: `Ordinary Nepali man in his forties, black dhaka topi cap, grey suit jacket over a sweater, dark trousers, leather shoes. ${CHARACTER_STYLE}` },
-  { id: 'resident_f', height: 1.58, prompt: `Ordinary Nepali woman in her forties, black hair tied back, bright green kurta suruwal with a dupatta scarf, sandals, cloth shopping bag. ${CHARACTER_STYLE}` },
-  { id: 'car', height: 1.5, prompt: 'Small white 2000s Maruti Suzuki 800 style hatchback car as seen on Nepali streets, slightly dusty, Nepali red number plate, realistic, single vehicle, no background' }
+  { id: 'player', height: 1.75, label: 'Wyatt Carter (you)', prompt: `Young Texan man in his early twenties, college student, short dark hair, faded blue jeans, plain white t-shirt under an open checked flannel shirt, worn sneakers, small backpack. ${CHARACTER_STYLE}` },
+  { id: 'mira', height: 1.6, label: 'Maya Reyes, town organizer', prompt: `Mexican-American woman in her thirties, town organizer, long dark hair in a braid, denim shirt with rolled sleeves over a white top, khaki trousers, brown cowboy boots, a clipboard. ${CHARACTER_STYLE}` },
+  { id: 'leo', height: 1.7, label: 'Earl Whitaker, Bluebonnet Diner owner', prompt: `Friendly Texan diner owner in his late fifties, grey moustache, white paper diner cap, short-sleeved white shirt with a red apron, black trousers, a dish towel over one shoulder. ${CHARACTER_STYLE}` },
+  { id: 'anika', height: 1.62, label: 'Dr. Annie Shaw, town doctor', prompt: `Woman doctor in her forties from small-town Texas, auburn hair in a bun, white doctor coat over a teal blouse, stethoscope around the neck, reading glasses, comfortable shoes. ${CHARACTER_STYLE}` },
+  { id: 'tess', height: 1.72, label: 'Tess Delgado, courier dispatcher', prompt: `Latina woman in her thirties, courier dispatcher, short hair under a ball cap, red quilted vest over a grey hoodie, cargo trousers, work boots, a clipboard in hand. ${CHARACTER_STYLE}` },
+  { id: 'sanjay', height: 1.7, label: 'Sam Rourke, marina electrician', prompt: `Texan electrician in his forties, short beard, sun-faded orange work overalls, tool belt with pliers and tape, rubber boots, cap pushed back. ${CHARACTER_STYLE}` },
+  { id: 'rosa', height: 1.58, label: 'Rosa Montoya, Trade Days vendor', prompt: `Mexican-American market vendor in her fifties, dark hair with grey streaks, embroidered colourful blouse, long skirt, turquoise jewellery, sandals, a woven market bag. ${CHARACTER_STYLE}` },
+  { id: 'eli', height: 1.68, label: 'Eli Hargrove, cemetery caretaker', prompt: `Weathered Texan caretaker in his sixties, white stubble, straw cowboy hat, brown work jacket, khaki trousers, worn boots, gardening gloves. ${CHARACTER_STYLE}` },
+  { id: 'juno', height: 1.6, label: 'Juno Park, photographer', prompt: `Korean-American woman photographer in her twenties, shoulder-length hair, denim jacket, yellow scarf, black jeans, sneakers, a film camera on a strap. ${CHARACTER_STYLE}` },
+  { id: 'dhane', height: 1.75, label: 'Caleb Reyes, trail guide (Harbor Shadows)', prompt: `Caleb Reyes, a young Texan trail guide, lean build, short dark hair, olive canvas jacket, rugged trousers, hiking boots, a leather belt with a knife sheath. ${CHARACTER_STYLE}` },
+  { id: 'resident_m', height: 1.7, label: 'Townsmen (wandering residents)', prompt: `Ordinary Texan man in his forties, ball cap, plaid button-up shirt tucked into jeans, big belt buckle, work boots. ${CHARACTER_STYLE}` },
+  { id: 'resident_f', height: 1.58, label: 'Townswomen (wandering residents)', prompt: `Ordinary Texan woman in her forties, hair tied back, light summer blouse, jeans, sneakers, cloth shopping bag. ${CHARACTER_STYLE}` },
+  { id: 'car', height: 1.5, label: 'Your pickup truck', prompt: 'Early-2000s American full-size pickup truck, two-tone white and maroon paint, chrome bumpers and grille, slightly dusty, Texas licence plate, realistic, single vehicle, no background' }
 ]);
 
 /** ElevenLabs sound effects. Loops crossfade by district, weather and time of day. */

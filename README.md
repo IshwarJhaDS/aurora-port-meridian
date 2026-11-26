@@ -88,6 +88,21 @@ A native Unity 6 build lives in `unity/PhewaValley` (built-in render pipeline, g
   - an aurora-over-the-prairie title screen.
 - Traffic drives on the right.
 
+**Main story: The Lights over Cedar Lake.** Five chapters unlock in order after "First day in Aurora":
+1. Juno at the pier.
+2. Eli and the 1897 airship markers.
+3. Sam's riveted metal and Grain Elevator No. 8.
+4. A night watch from Water Tower Ridge.
+5. A gathering on Cemetery Hill.
+
+Some steps need darkness (21:00–04:00) or reading a particular historical marker. Photos (P) count near any landmark. When a chapter ends, a notice says who to talk to next.
+
+**The aurora.** On story nights, and about one night in three, aurora curtains light the northern sky (`Shaders/AuroraSky.shader`, `Scripts/World/AuroraSky.cs`).
+
+**Harbor Shadows.** Playing as Caleb (Tab, then 4), press **F5** for a side mission: a warehouse yard with two guards. Its controls are light and heavy attacks, Q to guard, Alt to dodge, F for the bow, and C + T for stealth.
+
+**New models.** `docs/TRIPO_PROMPTS.md` (`npm run tripo:prompts`) lists Texas prompts for every model slot, such as the courthouse, Bluebonnet Diner, live oak, townspeople and pickup truck, plus upcoming props.
+
 1. Run `npm run unity:data` after changing game content or generating ElevenLabs audio. It exports `world.json` and copies `assets/generated` into Unity's StreamingAssets.
 2. Open `unity/PhewaValley` in Unity Hub (6000.6.6f1) and open **Assets/PhewaValley/Scenes/Main.unity**, then press **Play**. The scene is empty on purpose: the game builds itself at runtime.
 3. For Tripo models downloaded by hand, follow `docs/TRIPO_PROMPTS.md`. Save each `.glb` in `Assets/StreamingAssets/PhewaValley/models/` using the file name given there.

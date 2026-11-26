@@ -292,7 +292,8 @@
         "id": "mira",
         "missions": [
           "arrival",
-          "voices"
+          "voices",
+          "lights5"
         ]
       },
       {
@@ -309,13 +310,15 @@
         "id": "tess",
         "missions": [
           "courier",
-          "shipment"
+          "shipment",
+          "lights4"
         ]
       },
       {
         "id": "sanjay",
         "missions": [
-          "repair"
+          "repair",
+          "lights3"
         ]
       },
       {
@@ -324,12 +327,15 @@
       },
       {
         "id": "eli",
-        "missions": []
+        "missions": [
+          "lights2"
+        ]
       },
       {
         "id": "juno",
         "missions": [
-          "lookout"
+          "lookout",
+          "lights1"
         ]
       }
     ]
@@ -345,6 +351,7 @@
       "giver": "mira",
       "repeatable": false,
       "requirement": "",
+      "after": "",
       "variants": [
         {
           "steps": [
@@ -402,6 +409,7 @@
       "giver": "tess",
       "repeatable": true,
       "requirement": "",
+      "after": "",
       "variants": [
         {
           "steps": [
@@ -487,6 +495,7 @@
       "giver": "leo",
       "repeatable": true,
       "requirement": "",
+      "after": "",
       "variants": [
         {
           "steps": [
@@ -594,6 +603,7 @@
       "giver": "mira",
       "repeatable": false,
       "requirement": "",
+      "after": "",
       "variants": [
         {
           "steps": [
@@ -635,6 +645,7 @@
       "giver": "sanjay",
       "repeatable": false,
       "requirement": "",
+      "after": "",
       "variants": [
         {
           "steps": [
@@ -702,6 +713,7 @@
       "giver": "tess",
       "repeatable": false,
       "requirement": "Build 4 reputation to earn Tess’s trust.",
+      "after": "",
       "variants": [
         {
           "steps": [
@@ -759,6 +771,7 @@
       "giver": "juno",
       "repeatable": false,
       "requirement": "",
+      "after": "",
       "variants": [
         {
           "steps": [
@@ -778,6 +791,270 @@
               "targets": [],
               "place": "lookout",
               "text": "Press V at the lookout to frame a postcard.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lights1",
+      "title": "The Lights over Cedar Lake",
+      "category": "MAIN STORY",
+      "description": "Juno swears she photographed lights hanging over the lake last night. Help her prove it.",
+      "reward": 160,
+      "reputation": 4,
+      "giver": "juno",
+      "repeatable": false,
+      "requirement": "Finish “First day in Aurora” first.",
+      "after": "arrival",
+      "variants": [
+        {
+          "steps": [
+            {
+              "kind": "talk",
+              "target": "juno",
+              "targets": [],
+              "place": "waterfront",
+              "text": "Ask Juno about the lights at Cedar Lake Pier.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "night",
+              "target": "waterfront",
+              "targets": [],
+              "place": "waterfront",
+              "text": "Wait at Cedar Lake Pier after dark (21:00 to 04:00).",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "photo",
+              "target": "waterfront",
+              "targets": [],
+              "place": "waterfront",
+              "text": "Press P on the pier and photograph the lights over the water.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "talk",
+              "target": "juno",
+              "targets": [],
+              "place": "waterfront",
+              "text": "Show Juno your photograph.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lights2",
+      "title": "The Airship of 1897",
+      "category": "MAIN STORY",
+      "description": "Eli knows the old story better than anyone. Read what the town wrote down about it.",
+      "reward": 180,
+      "reputation": 4,
+      "giver": "eli",
+      "repeatable": false,
+      "requirement": "Finish “The Lights over Cedar Lake” first.",
+      "after": "lights1",
+      "variants": [
+        {
+          "steps": [
+            {
+              "kind": "talk",
+              "target": "eli",
+              "targets": [],
+              "place": "park",
+              "text": "Ask Eli about the 1897 airship on Cemetery Hill.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "marker",
+              "target": "jyajima",
+              "targets": [],
+              "place": "park",
+              "text": "Read the historical marker about the airship of 1897 on Cemetery Hill.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "marker",
+              "target": "talbarahi",
+              "targets": [],
+              "place": "waterfront",
+              "text": "Read the marker about the lights at Cedar Lake Pier.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "talk",
+              "target": "eli",
+              "targets": [],
+              "place": "park",
+              "text": "Tell Eli what the markers say.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lights3",
+      "title": "Rivets in the Lake",
+      "category": "MAIN STORY",
+      "description": "Sam dragged a piece of riveted metal out of Cedar Lake. By morning, somebody had already shipped it away.",
+      "reward": 220,
+      "reputation": 5,
+      "giver": "sanjay",
+      "repeatable": false,
+      "requirement": "Finish “The Airship of 1897” first.",
+      "after": "lights2",
+      "variants": [
+        {
+          "steps": [
+            {
+              "kind": "talk",
+              "target": "sanjay",
+              "targets": [],
+              "place": "harbor",
+              "text": "Ask Sam what he pulled out of the lake.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "place",
+              "target": "warehouse",
+              "targets": [],
+              "place": "warehouse",
+              "text": "Search Grain Elevator No. 8 for the crate it was shipped in.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "talk",
+              "target": "tess",
+              "targets": [],
+              "place": "depot",
+              "text": "Ask Tess who signed for the crate.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lights4",
+      "title": "Night Watch",
+      "category": "MAIN STORY",
+      "description": "Tess thinks the lights come back on the clear nights. From Water Tower Ridge you can see the whole lake.",
+      "reward": 240,
+      "reputation": 5,
+      "giver": "tess",
+      "repeatable": false,
+      "requirement": "Finish “Rivets in the Lake” first.",
+      "after": "lights3",
+      "variants": [
+        {
+          "steps": [
+            {
+              "kind": "night",
+              "target": "lookout",
+              "targets": [],
+              "place": "lookout",
+              "text": "Climb Water Tower Ridge after dark (21:00 to 04:00).",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "photo",
+              "target": "lookout",
+              "targets": [],
+              "place": "lookout",
+              "text": "Press P and photograph the lights over Cedar Lake from the ridge.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "talk",
+              "target": "mira",
+              "targets": [],
+              "place": "plaza",
+              "text": "Bring everything you found to Maya on Courthouse Square.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lights5",
+      "title": "The Town Remembers",
+      "category": "MAIN STORY",
+      "description": "Maya calls the people who know the story together. Whatever the lights are, Aurora should see them together.",
+      "reward": 400,
+      "reputation": 8,
+      "giver": "mira",
+      "repeatable": false,
+      "requirement": "Finish “Night Watch” first.",
+      "after": "lights4",
+      "variants": [
+        {
+          "steps": [
+            {
+              "kind": "voices",
+              "target": "",
+              "targets": [
+                "eli",
+                "juno",
+                "sanjay"
+              ],
+              "place": "plaza",
+              "text": "Ask Eli, Juno and Sam to come to Cemetery Hill tonight.",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "night",
+              "target": "park",
+              "targets": [],
+              "place": "park",
+              "text": "Meet everyone on Cemetery Hill after dark (21:00 to 04:00).",
+              "x": 0,
+              "z": 0,
+              "hasPosition": false
+            },
+            {
+              "kind": "talk",
+              "target": "mira",
+              "targets": [],
+              "place": "plaza",
+              "text": "Hear what Maya has to say.",
               "x": 0,
               "z": 0,
               "hasPosition": false
@@ -911,7 +1188,7 @@
     },
     {
       "id": "tea_stall",
-      "height": 3.8,
+      "height": 4.5,
       "solid": false,
       "replaces": "",
       "building": "",
@@ -1036,7 +1313,7 @@
     },
     {
       "id": "building_newari",
-      "height": 13,
+      "height": 8,
       "solid": false,
       "replaces": "",
       "building": "town",
@@ -1046,7 +1323,7 @@
     },
     {
       "id": "building_concrete",
-      "height": 16,
+      "height": 5.5,
       "solid": false,
       "replaces": "",
       "building": "town",

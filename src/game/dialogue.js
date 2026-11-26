@@ -26,7 +26,7 @@ export const LINES = Object.freeze({
   topics: 'You can ask me about work, directions, the weather, or the lights over the lake.',
   unknown: 'I mostly know this town and the places I work.'
 });
-const JOBS = { mira: ['arrival', 'voices'], leo: ['cafe'], tess: ['courier', 'shipment'], sanjay: ['repair'], juno: ['lookout'] };
+const JOBS = { mira: ['arrival', 'voices', 'lights5'], leo: ['cafe'], tess: ['courier', 'shipment', 'lights4'], sanjay: ['repair', 'lights3'], juno: ['lookout', 'lights1'], eli: ['lights2'] };
 export const jobsFor = id => JOBS[id] || [];
 
 export class DialogueSystem {

@@ -208,6 +208,9 @@ namespace PhewaValley
             foreach (var def in data.missions)
             {
                 var visit = new Progress { sessionOnly = true, reputation = 10, minutes = 600 };
+                // Story chapters unlock in order: an eligible visit has finished every earlier chapter.
+                for (var prev = def.after; !string.IsNullOrEmpty(prev); prev = data.Mission(prev)?.after)
+                    visit.missions.Add(new MissionState { id = prev, status = "completed" });
                 var missions = new Missions(data, visit, (text, success) => { });
                 Check(missions.Accept(def.id), $"{def.id} accepts eligible visit");
                 var steps = missions.Steps(def.id);

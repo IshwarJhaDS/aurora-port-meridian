@@ -27,7 +27,7 @@ const missionData = MISSION_DEFINITIONS.map(def => {
     variants.push({ steps: missions.steps(def.id).map(step) });
   }
   delete store.state.missions[def.id];
-  return { id: def.id, title: def.title, category: def.category, description: def.description, reward: def.reward, reputation: def.reputation, giver: def.giver, repeatable: !!def.repeatable, requirement: def.requirement || '', variants };
+  return { id: def.id, title: def.title, category: def.category, description: def.description, reward: def.reward, reputation: def.reputation, giver: def.giver, repeatable: !!def.repeatable, requirement: def.requirement || '', after: def.after || '', variants };
 });
 
 // Only clips that exist on disk are exported, keyed by the exact sentence text.
